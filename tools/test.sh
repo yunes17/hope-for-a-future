@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+GODOT="${GODOT:-godot}"
+run_check() {
+  local output
+  output="$(mktemp)"
+  if ! "$GODOT" "$@" 2>&1 | tee "$output"; then
+    rm -f "$output"
+    return 1
+  fi
+  if grep -Eq '^(SCRIPT ERROR:|ERROR:)' "$output"; then
+    rm -f "$output"
+    return 1
+  fi
+  rm -f "$output"
+}
+run_check --headless --import
+run_check --headless --script tests/foundation.gd
+run_check --headless --script tests/run.gd

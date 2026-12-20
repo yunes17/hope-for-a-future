@@ -1,0 +1,2 @@
+# People and narrative
+The current 15 prompts record indexed memories and a small four-axis profile. The owner felt this was a questionnaire. Future scenes should offer actions with real personal context, separate observations from true facts, and derive personality gradually. Relationships are directional. Affection and political agreement may diverge. Personal moments need not reward the player. Dossiers, meetings and callbacks should react to actually verified outcomes. See V4 A, C, D, §§3, 6, 17 and 31.

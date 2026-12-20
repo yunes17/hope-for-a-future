@@ -1,0 +1,2 @@
+# The Crown
+The kingdom is unitary, parliamentary and semi-constitutional. Authority follows active Charter articles and responsible ministers, with Crown confidence separate from government popularity. Royal agenda and personal attendance should constrain major engagements, not reading. A high control score alone cannot establish full authority. Preserve regency, succession, lawful changes, abdication and loss of the throne as separate future conditions. See V4 §§20–22, 28, 30.

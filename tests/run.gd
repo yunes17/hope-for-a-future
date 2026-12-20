@@ -12,7 +12,7 @@ func _initialize():
 func run():
  var ui=load("res://main.tscn").instantiate()
  root.add_child(ui)
- ui.slot="user://test_save.json"
+ ui.slot="user://narrows_smoke_test_"+str(OS.get_process_id())+".json"
  ui.start()
  var g=ui.game
  for k in Reign.SEQ: g.state.answers[k]=-1

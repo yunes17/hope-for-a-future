@@ -1,2 +1,0 @@
-# Runtime
-main.tscn loads a Control root. main.gd builds a fixed logical canvas with scrolling panels and bound callbacks. sim/reign.gd is a scene-independent RefCounted session. It loads content/kingdom.json, exposes a preview and resolves a copied dictionary. State is swapped after the three monthly balances reconcile. The UI owns navigation and the temporary biography flow. SaveStore and domain separation remain future refactors.

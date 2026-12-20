@@ -1,0 +1,2 @@
+# Government and politics
+The king appoints a PM with parliamentary confidence. Civic Renewal (86) plus Greens (26) has 112/210 at game opening, with threshold 106. The Greens' Venn contract requirement is distinct from actual commissioning. A change of ministry is not deposition. The prototype records only a few objections and replies. Add proposal authority, cabinet consent, pledge deadline, votes and ministry change before a broad party engine. V4 sections 11, 19–20, 28 define target rules.

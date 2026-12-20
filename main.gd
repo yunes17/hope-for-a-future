@@ -113,7 +113,7 @@ func menu():
  btn(v,"Begin a reign      →",start,true)
  if FileAccess.file_exists(slot): btn(v,"Continue from save",load_slot)
  btn(v,"Exit",get_tree().quit)
- line(v,notice if notice else "The first quarter     /     v0.1.0",15,MUTED)
+ line(v,notice if notice else ("The first quarter     /     v"+str(ProjectSettings.get_setting("application/config/version"))),15,MUTED)
 
 func start():
  game=Reign.new()

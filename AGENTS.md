@@ -1,0 +1,25 @@
+# Working on The Narrows — Crown & Kingdom
+
+## Start here
+1. Read docs/development/CURRENT_STATE.md, BACKLOG.md and ROADMAP.md.
+2. Read docs/architecture/ENGINE.md and the relevant mechanics page.
+3. Consult docs/vision/NARROWS_MASTER_V4.md for the authoritative creative design. Its original release timeline and implementation snapshot are historical. The development backlog tracks actual progress.
+4. Inspect the live repository and run tools/test.sh (or tools/test.ps1 on Windows) before modifying a completed system.
+
+## Product constraints
+- Original fictional contemporary Kingdom of Varenna. The player is the king of a unitary parliamentary semi-constitutional monarchy. Parliament and cabinet retain lawful independent powers.
+- Godot 4.8 standard, GDScript, native offline single player. Prewritten options and authored branching dialogue; no runtime LLM.
+- Keep the existing navy/brass palace style until visual improvements are needed for usability. The player liked the visuals but found the prologue a questionnaire, decisions insufficiently informed and Q1 too short. Build for those experiences, and preserve the open-ended vision.
+- Immediate shipping target is a convincing first year (2027), developed in small playable increments. Do not implement distant-country geography or a full banking model before the core clock and recurring obligations work.
+
+## Engineering
+- Domain logic must remain independent of the scene tree. A reviewer should be able to run the simulation without opening a single scene. UI reads projections and submits commands; never move authoritative money or apply a consequence in a button callback.
+- All money is integer thousands of crowns. Keep periods, amounts and IDs explicit. Preserve order/biography identity across versions and freeze the schema-1 mapping. A signed obligation or historical receipt must not be silently changed.
+- Preview and candidate calculation are side-effect-free. Invalid/repeated commands must not advance time or post a transaction. Validate data and handle failed saves without replacing the active world.
+- No new dependencies or schema changes without a clear need, tests, and a documented migration. Never discard a legitimate player save to resolve an error.
+- New implementation should use typed GDScript. Reuse existing modules until a demonstrated need warrants change. Avoid speculative scaffolding.
+
+## Tests and delivery
+- Keep the v0.1.0 baseline fixture immutable. If intended gameplay changes a reference result, retain the old test under legacy mode and add explicit new expectations.
+- Run both the independent foundation suite and UI smoke suite. A new mechanic needs positive, blocked and interrupted/resumed cases where applicable. No test claimed passed if not run.
+- Use Git branches for discrete increments. Keep main releasable. Record change, test evidence, version, save compatibility and next task in CHANGELOG.md and docs/development/. Keep the source and private saves separate; do not add a remote or publish without the owner's authorization.

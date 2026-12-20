@@ -1,0 +1,2 @@
+# Coding conventions
+Use typed GDScript for new interfaces, stable IDs, integer thousand-crown amounts and explicit dates. Keep previews pure. Post actual rather than promised work. Assemble the candidate and validate it before commit. A failed or repeated command has no extra effect. Use deterministic ordering. Document any save shape change and preserve valid old data. Add narrowly focused tests before expanding scope. Existing legacy scripts may retain their indentation and style until touched.
