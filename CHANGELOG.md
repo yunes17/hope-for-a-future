@@ -1,3 +1,6 @@
+# 0.2.0 — 2050 succession crisis
+Authored Ink scenes with an offline InkGD bridge, four quarters, royal seals, votes, a regional board, relief politics, dynastic conflict, treasury forecasts, newspaper, Codex and F8 debug inspector. New slot isolated from the historical campaign. See docs/architecture/CRISIS.md.
+
 # 0.1.1.1 — Narrative opening preview
 - Introduces Varenna and the succession before asking for a regnal name. Replaces the fixed 15-question flow with 27 authored scene nodes, optional memories, immediate in-scene reactions, contextual callbacks and a first briefing before the oath.
 - Name, family, public service, crisis experience and private commitments are established through authored choices. The brief route never requires the personal flashbacks. Back restores the previous answer state.

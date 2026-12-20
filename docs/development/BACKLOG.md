@@ -1,3 +1,5 @@
+> Historical 2027 material. For the current 2050 game see CURRENT_STATE.md and ../architecture/CRISIS.md.
+
 # Next: 0.1.2 — calendar and second quarter
 
 Start here. Keep 0.1.1.1 runnable; preserve original v0.1.1 and v0.1.0 tags. Preserve optional completed prologue route and its original answer mappings in migration. The initial goal is a coherent April through June with the same reign, not a displayed date change.

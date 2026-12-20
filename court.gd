@@ -1,0 +1,353 @@
+extends "res://main.gd"
+const Crown=preload("res://sim/crown.gd")
+const Map=preload("res://province.gd")
+var realm:=Crown.new()
+var ink:InkStory
+var lex:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/lexicon.json"))
+var chapter:String
+var region:String="Venn"
+var story_text:String=""
+var save_path:String=Crown.SLOT
+var board_open:=false
+
+func fixed(x:int,y:int,w:int,h:int,text:String,action:Callable,primary:=false):
+ var b=btn(self,text,action,primary)
+ b.autowrap_mode=TextServer.AUTOWRAP_OFF
+ b.position=Vector2(x,y)
+ b.size=Vector2(w,h)
+ b.alignment=HORIZONTAL_ALIGNMENT_CENTER
+ b.add_theme_font_size_override("font_size",18)
+ return b
+
+func menu():
+ board_open=false
+ clear()
+ art(555,805)
+ var v=column(58,95,455,650)
+ line(v,"V A R E N N A      /      2 0 5 0",17,GOLD)
+ line(v,"The Narrows",68,WHITE,true)
+ line(v,"C R O W N   &   K I N G D O M",18,GOLD)
+ line(v,"\nThe flags above the harbour are at half-mast. Before the day is over, the royal seal will be yours.\n",21)
+ btn(v,"Begin a reign    →",start,true)
+ if FileAccess.file_exists(save_path): btn(v,"Continue  •  2050",resume)
+ if FileAccess.file_exists(slot): btn(v,"Open original 2027 save",legacy)
+ btn(v,"Exit",get_tree().quit)
+ line(v,notice if notice else "The succession crisis    /    0.2.0",17,MUTED)
+
+func legacy():
+ clear()
+ var old=load("res://legacy.tscn").instantiate()
+ add_child(old)
+ old.load_slot()
+
+func start():
+ realm=Crown.new()
+ notice=""
+ begin("winter")
+
+func begin(k:String):
+ chapter=k
+ board_open=false
+ ink=InkStory.new(FileAccess.get_file_as_string("res://content/reign.json").trim_prefix("\ufeff"),get_node("/root/__InkRuntime"))
+ for key in ["GetVar","SetFlag","TriggerDecree","Shift"]:
+  ink.bind_external_function(key,realm,key.to_snake_case(),false)
+ ink.choose_path_string(k)
+ advance()
+
+func advance():
+ story_text=ink.continue_story_maximally().strip_edges()
+ if story_text.is_empty() and ink.current_choices.is_empty(): finish_chapter()
+ else: read_page()
+
+func prose(v,body:String):
+ var l=RichTextLabel.new()
+ l.fit_content=true
+ l.scroll_active=false
+ l.add_theme_font_override("normal_font",BODY)
+ l.add_theme_font_size_override("normal_font_size",21)
+ l.add_theme_constant_override("line_separation",5)
+ v.add_child(l)
+ var rx=RegEx.new()
+ rx.compile("\\b("+"|".join(lex.keys())+")\\b")
+ var pos=0
+ for hit in rx.search_all(body):
+  l.add_text(body.substr(pos,hit.get_start()-pos))
+  var word=hit.get_string()
+  l.push_color(Color(GOLD))
+  l.push_hint(lex[word])
+  l.add_text(word)
+  l.pop()
+  l.pop()
+  pos=hit.get_end()
+ l.add_text(body.substr(pos))
+
+func read_page():
+ clear()
+ art(890,470)
+ var v=column(54,42,790,678)
+ line(v,({"quay":"CAVO","bedside":"VENN"}.get(chapter,"LYR"))+"    /    "+date().to_upper(),17,GOLD)
+ line(v,{"quay":"The freight office","bedside":"The night shift","winter":"The morning ferry","study":"The royal seal","spring":"The hearing","summer":"The heat wave","autumn":"The family accounts"}[chapter],44,WHITE,true)
+ prose(v,story_text.replace("\n","\n\n"))
+ if ink.current_choices.is_empty():
+  btn(v,"Continue    →",finish_chapter,true)
+ else:
+  for i in ink.current_choices.size():
+   btn(v,ink.current_choices[i].text,choose.bind(i),ink.current_choices.size()==1)
+ footer()
+
+func footer():
+ fixed(54,746,185,54,"Return to menu",confirm_leave)
+ fixed(256,746,150,54,"Codex",glossary)
+
+func choose(i:int):
+ ink.choose_choice_index(i)
+ advance()
+
+func finish_chapter():
+ if chapter=="winter":
+  clear()
+  art(890,470)
+  var v=column(54,95,775,600)
+  line(v,"ACCESSION    /    JANUARY 2050",17,GOLD)
+  line(v,"The proclamation",44,WHITE,true)
+  prose(v,"The clerk has left one line blank. “Your mother kept her own name when she took the throne. Write yours here as you want it read before the Assembly.”")
+  var field=LineEdit.new()
+  field.max_length=40
+  field.text=realm.s.king
+  field.custom_minimum_size.y=56
+  v.add_child(field)
+  field.grab_focus()
+  field.select_all()
+  btn(v,"Sign and join Elin in the study",func():
+   realm.s.king=field.text.strip_edges() if field.text.strip_edges() else "Sam"
+   begin("study"),true)
+  footer()
+ else:
+  board()
+
+func date()->String:
+ return realm.SEASONS[realm.s.turn-1]+" 2050"
+
+func glossary():
+ var d=AcceptDialog.new()
+ d.title="Royal almanac    /    Varenna, 2050"
+ add_child(d)
+ var sc=ScrollContainer.new()
+ sc.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+ d.add_child(sc)
+ var v=VBoxContainer.new()
+ v.size_flags_horizontal=SIZE_EXPAND_FILL
+ sc.add_child(v)
+ for k in lex:
+  line(v,k,24,GOLD,true)
+  line(v,lex[k]+"\n",19)
+ d.confirmed.connect(d.queue_free)
+ d.popup_centered(Vector2i(750,620))
+
+func shell(title:String):
+ board_open=true
+ clear()
+ var v=column(38,20,1290,83)
+ v.get_parent().size.x=730
+ line(v,title+"    /    "+date(),32,WHITE,true)
+ var tabs=["Kingdom","Treasury","Council","Gazette","Codex","Save","Menu"]
+ for i in tabs.size():
+  fixed(38+i*151,749,143,52,tabs[i],[board,treasury_view,council,gazette,glossary,save2050,confirm_leave][i])
+ if realm.s.turn<=4: fixed(1100,749,219,52,"Review quarter   →",review2050,true)
+ var top=column(790,28,528,62)
+ line(top,"Authority   %d / 6      •      Support   %d / 106      •      %s"%[realm.get_var("Authority"),realm.votes(),money(realm.get_var("Cash"))],18,GREEN)
+ content=column(39,105,1280,613)
+
+func board():
+ shell("Kingdom of Varenna")
+ var m=Map.new()
+ place(m,40,114,705,500)
+ var names=["Daran","Venn","Cavo","Lyr"]
+ var loc=[[122,146],[446,152],[144,335],[440,327]]
+ for i in 4:
+  var town=names[i]
+  var done=false
+  for k in realm.s.signed:
+   if realm.rules[k][1]==town: done=true
+  var b=fixed(40+loc[i][0],114+loc[i][1],151,56,("✓  " if done else "•  ")+town,district.bind(town),town==region)
+  b.tooltip_text=lex[town]
+ var foot=column(40,630,705,95)
+ line(foot,"Select a district to hear its petition.    ✓   Measure enacted",18,MUTED)
+ line(foot,notice if notice else "King "+realm.s.king+"    /    "+("Year in review" if realm.s.turn==5 else "Quarter "+str(realm.s.turn)),18,GOLD)
+ notice=""
+ var v=column(785,104,531,613)
+ if realm.s.turn==5:
+  line(v,"The winter vote",32,GOLD,true)
+  line(v,realm.outcome(),21)
+  line(v,"The 2050 scenario ends here. Your record remains available.",18,MUTED)
+  btn(v,"Read the year’s headlines",gazette)
+  return
+ line(v,["The hospital hold","The supply hearing","Summer rationing","The confidence vote"][realm.s.turn-1],33,GOLD,true)
+ line(v,["Leda’s ward needs emergency fuel. Cavo holds the transformer. Release it before July to unlock a permanent repair.","A vote on the substation needs 106 deputies. Secure the port release this quarter or the installation window closes.","The September note falls due this quarter. Protect the reserve and balance relief between coast and interior.","Tal faces a confidence vote. A gap between the districts or faith councils costs him support."][realm.s.turn-1],20)
+ if realm.get_var("depot") and realm.s.turn==1: line(v,"Your depot experience helps you trace the hold to Cavo’s royal freight yard.",18,GREEN)
+ if realm.get_var("venn_home"): line(v,"Venn’s ward staff remember you from the old kitchen.",18,GREEN)
+ line(v,region+"   /   Local petition",27,WHITE,true)
+ line(v,lex[region],18,MUTED)
+ if realm.s.turn==1:
+  if region=="Cavo" and not realm.get_var("manifest"): btn(v,"Call the quay foreman",begin.bind("quay"),true)
+  if region=="Venn" and not realm.get_var("ward_call"): btn(v,"Call Leda at the hospital",begin.bind("bedside"),true)
+ for k in realm.rules:
+  if realm.rules[k][1]==region:
+   btn(v,realm.rules[k][0]+("   ✓" if k in realm.s.signed else "   →"),dossier.bind(k))
+ if realm.s.news.size(): line(v,realm.s.news[0],18,GREEN)
+
+func district(town:String):
+ region=town
+ board()
+
+func council():
+ shell("Royal council")
+ line(content,"The Crown directs the ports, emergency stores, household and royal engineers. Tal must win a majority for borrowing and new appropriations.",20)
+ for k in realm.rules:
+  var r=realm.rules[k]
+  var v=card(content)
+  line(v,r[1]+"    /    "+("Assembly vote" if r.size()>11 else "Royal decree"),17,GOLD)
+  line(v,r[2],19)
+  btn(v,r[0]+"    →    "+(realm.blocked(k) if realm.blocked(k) else "Review terms"),dossier.bind(k))
+
+func dossier(k:String):
+ var r=realm.rules[k]
+ shell(r[0])
+ var v=column(42,110,710,600)
+ line(v,r[1]+"    /    "+("Assembly appropriation" if r.size()>11 else "Direct royal decree"),21,GOLD)
+ line(v,r[2],22)
+ line(v,"Advice from the council",29,GOLD,true)
+ line(v,r[3],21)
+ if k=="Bond": line(v,"The principal stays on the books after 2050.",18,MUTED)
+ if k=="Port" and realm.get_var("depot"): line(v,"Your depot records confirm the serial number. The cargo can leave under your seal.",18,GREEN)
+ if r.size()>11: line(v,"The whip expects %d votes. A majority needs 106."%realm.votes(),19,GREEN)
+ line(v,"Last opportunity    /    Q%d 2050"%int(r[7]),18,MUTED)
+ btn(v,"←  Return to the kingdom",board)
+ var panel=card(column(798,110,515,600))
+ line(panel,"%dM per quarter   •   %d authority"%[r[4],r[5]],21,GOLD)
+ line(panel,("Through December" if r[6]==0 else "%d quarter(s)"%r[6]),19)
+ line(panel,"Forecast balance    "+money(realm.forecast(k).close),21)
+ line(panel,"Approval is immediate. The quarter closes separately.",18,MUTED)
+ var why=realm.blocked(k)
+ if why: line(panel,why,19,GOLD)
+ else: btn(panel,"Put to a vote" if r.size()>11 else "Affix the royal seal",enact.bind(k),true)
+
+func enact(k:String):
+ if realm.trigger_decree(k):
+  region=realm.rules[k][1]
+  notice="Enacted    /    "+realm.rules[k][0]
+ board()
+
+func bar(v,label:String,value:int,total:int,color:String):
+ line(v,label+"     "+money(value),19)
+ var p=ProgressBar.new()
+ p.show_percentage=false
+ p.max_value=maxi(1,total)
+ p.value=maxi(value,0)
+ p.custom_minimum_size.y=15
+ p.add_theme_stylebox_override("background",style("243c4b",0))
+ p.add_theme_stylebox_override("fill",style(color,0))
+ v.add_child(p)
+
+func treasury_view():
+ shell("Treasury")
+ var f=realm.forecast()
+ var done=realm.s.turn==5
+ var cash=realm.get_var("Cash")
+ var close=cash if done else f.close
+ var v=column(42,110,592,595)
+ line(v,"Year-end cash" if done else "Projected closing cash",22,GOLD)
+ line(v,money(close),44,WHITE,true)
+ line(v,("Below the protected reserve by " if close<1500000 else "Available above the reserve    ")+money(abs(close-1500000)),20,GREEN if close>=1500000 else GOLD)
+ bar(v,"Cash on hand",cash,3200000,GREEN)
+ bar(v,"Protected reserve",1500000,3200000,GOLD)
+ bar(v,"Closing cash",close,3200000,"82aee3")
+ if not done:
+  line(v,"Ordinary income of 5,000M falls 150M short of operations and interest each quarter.",19)
+  line(v,"September’s 600M note "+("was refinanced." if realm.get_var("Bond") else ("has been paid." if realm.s.turn>3 else "still falls due.")),19,GOLD)
+ var w=column(701,110,608,600)
+ if not done:
+  line(w,"Where the money goes",30,GOLD,true)
+  for row in [["Operations",4600000],["Interest",550000],["Enacted measures",f.fees],["Debt redemption",f.due]]:
+   bar(w,row[0],row[1],5000000,"7ca9b4")
+ line(w,"Quarterly record",27,WHITE,true)
+ if realm.s.ledger.is_empty(): line(w,"The first statement will arrive at the end of March.",18,MUTED)
+ for i in realm.s.ledger.size():
+  var row=realm.s.ledger[i]
+  line(w,"Q%d    %s → %s    •    Measures %s"%[i+1,money(row[0]),money(row[3]),money(row[1])],18)
+
+func gazette():
+ shell("The Lyr Gazette")
+ line(content,"King "+realm.s.king+"   /   Year of accession",25,GOLD,true)
+ for item in realm.s.news: line(card(content),item,20)
+ line(content,"January    /    "+realm.headlines.funeral,20)
+ if realm.get_var("manifest"): line(content,"Cavo    /    Two seals found on the freight paperwork.",19)
+ line(content,"Council dispatches",27,GOLD,true)
+ for pair in [["River","Lantern"],["Inland","Coast"]]:
+  var gap=realm.get_var(pair[0])-realm.get_var(pair[1])
+  var who=pair[1] if gap>0 else pair[0]
+  line(content,("%s and %s delegates are aligned."%pair if gap==0 else "%s delegates say they have been overlooked. Tal has lost %d votes over the dispute."%[who,abs(gap)]),19)
+ line(content,"Court correspondence",27,GOLD,true)
+ line(content,"Elin has offered to testify." if realm.get_var("witness") else ("Elin holds the original freight slip." if realm.get_var("copy") else "Elin kept a photograph of the slip."),19)
+ line(content,"Tomas is keeping his distance." if realm.get_var("Tomas")<0 else "Tomas remains on speaking terms with the palace.",19)
+
+func review2050():
+ shell("Quarterly review")
+ var f=realm.forecast()
+ line(content,"This quarter closes at "+money(f.close)+".",26,GOLD,true)
+ line(content,"Measures due   "+money(f.fees)+"     /     Debt payment   "+money(f.due),20)
+ for k in realm.s.signed:
+  var r=realm.rules[k]
+  if r[6]==0 or realm.s.turn-realm.s.signed[k]<r[6]: line(content,r[0]+"    •    "+str(int(r[4]))+"M",19)
+ if f.close<1500000: line(content,"Reserve breach. Three deputies will withdraw support.",20,GOLD)
+ if realm.s.turn==1 and not realm.get_var("Fuel"): line(content,"Without fuel the hospital will transfer patients. Inland support will fall.",19,GOLD)
+ if realm.get_var("Tomas")>=2 and realm.get_var("Elin")<0: line(content,"Elin warns that Tomas has sounded out the household guard. A confidence defeat could cost you the throne.",19,GOLD)
+ line(content,"Closing posts the ledger once and takes you to the next audience.",18,MUTED)
+ btn(content,"Close Q%d and continue"%realm.s.turn,close2050.bind(realm.s.turn),true)
+ btn(content,"Keep deliberating",board)
+
+func close2050(t:int):
+ if not realm.close_turn(t): return
+ if t==4: board()
+ else: begin(["","spring","summer","autumn"][t])
+
+func save2050():
+ notice="Saved locally." if realm.save_game(save_path) else "Save failed."
+ board()
+
+func resume():
+ var saved=realm.read_save(save_path)
+ if saved.is_empty():
+  notice="Cannot read the 2050 save."
+  menu()
+  return
+ realm.s=saved
+ board()
+
+func _unhandled_key_input(event):
+ if OS.is_debug_build() and board_open and event.is_action_pressed("ui_cancel"): board()
+ if OS.is_debug_build() and board_open and event.pressed and not event.echo and event.keycode==KEY_F8: inspect_state()
+
+func inspect_state():
+ shell("Debug inspector")
+ line(content,"F8   /   Debug saves are marked. Changes apply immediately.",18,GOLD)
+ line(content,JSON.stringify(realm.s.flags),18)
+ for key in ["Authority"]+realm.s.opinions.keys():
+  btn(content,"%s     %d     /    +1"%[key,realm.get_var(key)],adjust.bind(key,1))
+  btn(content,key+"    −1",adjust.bind(key,-1))
+ btn(content,"Toggle Elin’s original document",adjust.bind("copy",1))
+ for q in range(realm.s.turn+1,5):
+  btn(content,"Simulate empty quarters to Q%d audience"%q,skip_debug.bind(q))
+
+func skip_debug(q:int):
+ realm.s.debug=true
+ while realm.s.turn<q:
+  if not realm.close_turn(realm.s.turn): return
+ begin(["","","spring","summer","autumn"][q])
+
+func adjust(key:String,n:int):
+ realm.s.debug=true
+ if key=="Authority": realm.s.pools.Authority=clampi(realm.get_var(key)+n,0,6)
+ elif key=="copy": realm.set_flag(key,not realm.get_var(key))
+ else: realm.shift(key,n)
+ inspect_state()

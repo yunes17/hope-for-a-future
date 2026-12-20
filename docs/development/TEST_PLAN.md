@@ -1,3 +1,5 @@
+> Historical 2027 material. For the current 2050 game see CURRENT_STATE.md and ../architecture/CRISIS.md.
+
 # Running and extending tests
 All headless tests run with Godot 4.8 and no account or network. Use tools/test.sh or tools/test.ps1 (pass the executable path if Godot is not in PATH). Run tests in the project root. The test files create synthetic local saves at names prefixed narrows_foundation_test_ or narrows_smoke_test_ plus process ID; they never target the normal game slot.
 

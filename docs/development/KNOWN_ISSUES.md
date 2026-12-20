@@ -1,3 +1,5 @@
+> Historical 2027 material. For the current 2050 game see CURRENT_STATE.md and ../architecture/CRISIS.md.
+
 # Scope and limits
 - Single-quarter preview with fixed monthly receipts and spending. No live Q2 simulation. Deferred policy effects are reminders only. Several reference scenario results are deterministic simplifications.
 - The revised prologue uses one existing palace painting and text-only scenes in other locations. The complete V4 eight-scene biography arc, portraits and original locations remain unimplemented. Family choices and most memories are recorded for narrative use. Only selected replies have immediate effects, including depot experience, union trust and letter callbacks. No full relationship, personality drift, dynasty, party, court or geographical simulation yet.

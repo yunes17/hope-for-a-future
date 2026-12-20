@@ -1,32 +1,21 @@
-# The Narrows — Crown & Kingdom
+# The Narrows — Crown & Kingdom • 0.2.0 preview
 
-**0.1.1.1 | Godot 4.8 | Narrative opening preview**
+Extract to a fresh directory. Import project.godot in Godot 4.8 standard, let the editor finish importing, then press F5. Choose Begin a reign. All play is offline. The Ink source has already been compiled.
 
-A native, offline, authored political strategy RPG. Govern Varenna as its newly acceded king.
+## Playing the 2050 crisis
 
-## Launch
-1. Extract the full project folder, including hidden .git if preserving history.
-2. In Godot 4.8 standard, import project.godot.
-3. Wait for import, then press F5.
+Follow the funeral procession, sign the proclamation, resolve the dispute over the freight slip and hear the prime minister. Gold names offer hover definitions. The Codex is always available during the story. On the map choose a district, read its petition, and open a dossier. The hospital and quay also have optional calls in winter. A check identifies a district with an enacted measure. The Council collects all proposals. A royal seal or successful vote enacts a measure immediately. Close the quarter to post payments. Treasury shows forecasts and cash history. The Gazette explains political divisions. Review the final confidence vote in December.
 
-Select **Begin a reign** to play the new opening: the palace, the proclamation, a conversation with Ren, optional memories, Elin, Tal, and the oath. Choose the king’s name in the story. You can leave personal memories unexplored and revisit choices before entering the Royal Desk. Once there, draft and review decisions, then sign to close Q1. Save manually at the desk; the prologue itself does not have a save checkpoint. The original schema-1 save slot remains valid, including 0.1.0 and 0.1.1 saves. Continue from save does not restart the prologue. The package includes no player saves.
+Save at the board between audiences. One manual 2050 slot, no autosave. Older saves have their own slot and open in the original 2027 game. Restart to return from that game to 2050. Back up any desktop saves before testing. To explore paths in a debug build use F8 at the board. Changes affect the active game and can be saved. Esc returns to the map.
 
-## Developers
-Start with AGENTS.md, docs/development/CURRENT_STATE.md and docs/development/BACKLOG.md. The frozen V4 vision is in docs/vision/NARROWS_MASTER_V4.md. Do not use V4's old status or release numbering to overwrite present work.
+## Development
 
-Run from the project directory:
+Start with AGENTS.md and docs/development/CURRENT_STATE.md. The 2050 scenario supersedes the old calendar and constitutional scope for new games. Historical docs and the original 2027 prototype are retained as references. Run tools/test.sh or tools/test.ps1. No remote is configured.
 
-    godot --headless --import
-    godot --headless --script tests/foundation.gd
-    godot --headless --script tests/prologue.gd
-    godot --headless --script tests/run.gd
+The bundled MIT InkGD runtime is from ephread/inkgd Godot 4 branch fea9098ee18d6cdbe9a5e25f8f0296bcdf0fd96a. See addons/inkgd/LICENSE. The optional Mono files are omitted. Do not enable the editor plugin. When exporting include content/*.json as resource data. Desktop export has not been verified.
 
-Or use tools/test.sh (Linux/macOS) or tools/test.ps1 on Windows. See docs/development/TEST_PLAN.md. No network, API key or paid assets required.
+For writers, edit content/reign.ink. Rebuild with Node and npm using the command below from this directory. The compiler is only needed after editing the story.
 
-## Git workflow
-The supplied directory is a real local repository with the original prototype tagged v0.1.0 and the foundation tagged v0.1.1, and narrative opening tagged v0.1.1.1. No remote or account is configured by us. Check with git status and git log --oneline --decorate --all. Use develop for the next increment, or create a feature branch from it. Keep main as the last internally verified build.
+    npx --yes --package=inkjs@2.4.0 inkjs-compiler -o content/reign.json content/reign.ink
 
-If a private GitHub repository is desired, create an empty private repository in your own account, configure your Git identity, add its URL as origin, then push main, develop and tags. Do not commit user:// saves, .godot or credentials. See docs/development/HANDOFF.md.
-
-## Current scope
-0.1.1.1 replaces the forced interview with a compact authored scene graph. It uses the existing economic and political simulation, not a new engine or runtime AI. The complete eight-scene prologue and relationship system remain future work. Next: a meaningful second quarter in 0.1.2/0.1.3.
+See docs/architecture/CRISIS.md for the state model and balancing tables.

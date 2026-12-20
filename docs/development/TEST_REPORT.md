@@ -1,3 +1,5 @@
+> Historical 2027 material. For the current 2050 game see CURRENT_STATE.md and ../architecture/CRISIS.md.
+
 # 0.1.1.1 validation report
 Godot 4.8 stable, Linux. tools/test.sh passed import and all three suites.
 - Foundation: 80,567 checks, 0 failures; 16,384 order packages, 1,486 legal; frozen digest matches.

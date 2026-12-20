@@ -1,3 +1,5 @@
+> Historical 2027 material. For the current 2050 game see CURRENT_STATE.md and ../architecture/CRISIS.md.
+
 # Roadmap — first year before global expansion
 Original long-term design: docs/vision/NARROWS_MASTER_V4.md. The following working sequence takes precedence over the old release labels, while V4 rules remain the creative reference.
 

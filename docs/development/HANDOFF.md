@@ -1,3 +1,5 @@
+> Historical 2027 material. For the current 2050 game see CURRENT_STATE.md and ../architecture/CRISIS.md.
+
 # Repository handoff
 Give a coding assistant this project directory or your private repository, plus the task "Implement 0.1.2 using docs/development/BACKLOG.md." AGENTS.md directs the reading and testing order. V4 is frozen in docs/vision; this handoff replaces stale status in it. No user's actual save is included.
 

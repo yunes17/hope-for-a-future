@@ -1,7 +1,7 @@
 # Working on The Narrows — Crown & Kingdom
 
 ## Start here
-1. Read docs/development/CURRENT_STATE.md, BACKLOG.md and ROADMAP.md.
+1. Read docs/development/CURRENT_STATE.md and docs/architecture/CRISIS.md first. Older 2027 plans apply only to legacy work.
 2. Read docs/architecture/ENGINE.md and the relevant mechanics page.
 3. Consult docs/vision/NARROWS_MASTER_V4.md for the authoritative creative design. Its original release timeline and implementation snapshot are historical. The development backlog tracks actual progress.
 4. Inspect the live repository and run tools/test.sh (or tools/test.ps1 on Windows) before modifying a completed system.
@@ -10,7 +10,7 @@
 - Original fictional contemporary Kingdom of Varenna. The player is the king of a unitary parliamentary semi-constitutional monarchy. Parliament and cabinet retain lawful independent powers.
 - Godot 4.8 standard, GDScript, native offline single player. Prewritten options and authored branching dialogue; no runtime LLM.
 - Keep the existing navy/brass palace style until visual improvements are needed for usability. The player liked the visuals but found the prologue a questionnaire, decisions insufficiently informed and Q1 too short. Build for those experiences, and preserve the open-ended vision.
-- Immediate shipping target is a convincing first year (2027), developed in small playable increments. Do not implement distant-country geography or a full banking model before the core clock and recurring obligations work.
+- Immediate shipping target is a convincing first year (2050), developed in small playable increments. Do not implement distant-country geography or a full banking model before the core clock and recurring obligations work.
 
 ## Engineering
 - Domain logic must remain independent of the scene tree. A reviewer should be able to run the simulation without opening a single scene. UI reads projections and submits commands; never move authoritative money or apply a consequence in a button callback.
