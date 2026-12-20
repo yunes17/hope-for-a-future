@@ -11,6 +11,7 @@ function Invoke-GodotCheck([string[]]$Arguments) {
 try {
     Invoke-GodotCheck @("--headless", "--import")
     Invoke-GodotCheck @("--headless", "--script", "tests/foundation.gd")
+    Invoke-GodotCheck @("--headless", "--script", "tests/prologue.gd")
     Invoke-GodotCheck @("--headless", "--script", "tests/run.gd")
 }
 finally {

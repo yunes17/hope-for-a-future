@@ -1,3 +1,10 @@
+# 0.1.1.1 validation report
+Godot 4.8 stable, Linux. tools/test.sh passed import and all three suites.
+- Foundation: 80,567 checks, 0 failures; 16,384 order packages, 1,486 legal; frozen digest matches.
+- Prologue: 27 unique reachable scenes; 1,555 checks, 0 failures; every edge exercised, rollback, short/full routes, real legacy effects, route and answer validation, save/reload.
+- UI smoke: actual button signal use in opening and short route, full route scene viewport bounds, existing desk panels and exhaustive order combinations, 0 failures.
+- Graphical Windows playtest, art and text pacing assessment, real owner save and export are not verified. No AI-driven narration.
+
 # 0.1.1 validation report
 
 Environment: Linux, Godot 4.8.stable.official.6b1d9928d. Verified with tools/test.sh.

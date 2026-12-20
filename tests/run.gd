@@ -1,6 +1,13 @@
 extends SceneTree
 const Reign=preload("res://sim/reign.gd")
+const Prologue=preload("res://sim/prologue.gd")
 var failures=0
+func press_text(ui, text: String) -> bool:
+ for node in ui.find_children("*","Button",true,false):
+  if node.text==text:
+   node.pressed.emit()
+   return true
+ return false
 func check(cond,msg):
  if not cond:
   failures+=1
@@ -15,12 +22,52 @@ func run():
  ui.slot="user://narrows_smoke_test_"+str(OS.get_process_id())+".json"
  ui.start()
  var g=ui.game
- for k in Reign.SEQ: g.state.answers[k]=-1
- ui.story()
- for i in range(15):
+ check(ui.prologue.node_id=="arrival" and ui.name_input==null,"opening does not ask for name")
+ check(press_text(ui,"Go inside"),"first action button")
+ check(ui.prologue.node_id=="inheritance" and ui.name_input==null,"setting before identity")
+ check(press_text(ui,"Follow the chamberlain"),"second action button")
+ check(ui.prologue.node_id=="proclamation" and ui.name_input is LineEdit,"naming occurs in scene")
+ ui.name_input.text="Jonathan"
+ check(press_text(ui,"Confirm the proclamation"),"name confirmation button")
+ check(ui.prologue.node_id=="chair","chair scene")
+ check(press_text(ui,"“Ask Elin. She should have a say.”"),"choice bound to UI")
+ check(ui.prologue.response.contains("ask her"),"immediate character response")
+ check(press_text(ui,"←  Previous scene"),"reaction back button")
+ check(ui.prologue.node_id=="chair" and ui.prologue.answers.chair==-1,"back undoes choice")
+ check(press_text(ui,"“Leave it here tonight.”"),"revised choice")
+ check(press_text(ui,"Continue"),"reaction continue")
+ # Walk the short route; selected answers only, no questionnaire.
+ var path={"kitchen":2,"family_intro":4,"family_return":1,"address":0}
+ for step in range(40):
+  if ui.prologue.complete(): break
+  ui.story()
   await process_frame
-  ui.pick(0)
+  for sc in ui.get_children():
+   if sc is ScrollContainer:
+    check(sc.position.x+sc.size.x<=1361 and sc.position.y+sc.size.y<=821,"story viewport")
+  var chosen=ui.prologue.current().choices[path.get(ui.prologue.node_id,0)]
+  check(press_text(ui,chosen.text),"branch choice button")
+  if not ui.prologue.complete() and not ui.prologue.response.is_empty():
+   check(press_text(ui,"Continue"),"branch response button")
+ check(g.state.king=="Jonathan" and g.answer("1")==-1 and g.answer("4")==-1,"identity and skipped memories")
+ check(g.state.has("prologue") and ui.page=="Briefing","handover to desk")
  check(g.data.orders.size()==14,"data")
+ # All scene views, including long option lists, must fit the configured viewport.
+ var original=ui.prologue
+ var route=Prologue.new()
+ ui.prologue=route
+ for step in range(40):
+  if route.complete(): break
+  ui.story()
+  await process_frame
+  await process_frame
+  for sc in ui.get_children():
+   if sc is ScrollContainer:
+    check(sc.position.x+sc.size.x<=1361 and sc.position.y+sc.size.y<=821,"full story viewport "+route.node_id)
+  route.choose(0,"Jonathan")
+ check(route.complete(),"long UI route")
+ ui.prologue=original
+ ui.show_page("Briefing")
  for p in ["Briefing","Orders","Cabinet","Journal","Treasury","Archive","Review"]:
   ui.show_page(p)
   await process_frame

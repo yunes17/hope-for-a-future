@@ -1,5 +1,6 @@
 extends Control
 const Reign=preload("res://sim/reign.gd")
+const Prologue=preload("res://sim/prologue.gd")
 const BODY=preload("res://assets/body.ttf")
 const TITLE=preload("res://assets/title.ttf")
 const ART=preload("res://assets/palace.png")
@@ -10,7 +11,8 @@ const WHITE="f8f3e7"
 const MUTED="abc1cf"
 const GREEN="92d7bf"
 var game=Reign.new()
-var step=0
+var prologue: RefCounted
+var name_input: LineEdit
 var page="Briefing"
 var detail="I01"
 var notice=""
@@ -117,72 +119,64 @@ func menu():
 
 func start():
  game=Reign.new()
- step=0
+ prologue=Prologue.new()
  detail="I01"
  notice=""
- clear()
- art(720,640)
- var v=column(75,141,570,620)
- line(v,"THE PALACE     /     1 JANUARY 2027",16,GOLD)
- line(v,"Your Majesty",62,WHITE,true)
- line(v,"The chamberlain holds out the unfinished proclamation.\n\n“Which name shall I write beneath the seal?”",23)
- var input=LineEdit.new()
- input.max_length=40
- input.placeholder_text="Regnal name"
- input.text="Sam"
- input.custom_minimum_size.y=58
- v.add_child(input)
- input.grab_focus()
- input.select_all()
- var go=func(short):
-  game.state.king=input.text.strip_edges() if input.text.strip_edges() else "Sam"
-  for k in Reign.SEQ: game.state.answers[k]=-1
-  step=14 if short else 0
-  story()
- btn(v,"Enter the palace kitchen",go.bind(false),true)
- btn(v,"Skip memories and prepare the address",go.bind(true))
- btn(v,"Back",menu)
- line(v,"One manual save slot. A new reign replaces it only when saved.",16,MUTED)
-
-func pick(i):
- game.state.answers[Reign.SEQ[step]]=i
- step+=1
  story()
+
+func pick(i: int):
+ var entered: String = name_input.text if is_instance_valid(name_input) else prologue.king
+ if not prologue.choose(i,entered): return
+ if prologue.complete():
+  if prologue.apply_to(game.state): show_page("Briefing")
+ elif not prologue.response.is_empty(): story(true)
+ else: story()
 
 func previous():
- step-=1
- story()
+ var last_name: String = prologue.king
+ if prologue.back():
+  if prologue.current().get("name",false): prologue.king=last_name
+  story()
 
-func story():
+func story(reaction: bool = false):
  clear()
- art(835,525)
- var v=column(50,40,740,690)
- if step==15:
-  line(v,"BEFORE THE OATH",16,GOLD)
-  line(v,"King "+game.state.king,48,WHITE,true)
-  line(v,"Ren takes the larger piece of cake. “Your mother always said I did that.” For a while the only sound is the refrigerator starting up.",22)
-  line(v,"Your private journal   /   "+game.profile(),19,GREEN)
-  line(v,"Your address",26,GOLD,true)
-  line(v,game.line("address"))
-  btn(v,"Take the oath and meet the government",show_page.bind("Briefing"),true)
-  for k in Reign.SEQ.slice(0,14): line(v,game.line(k),16,MUTED)
- else:
-  var k=Reign.SEQ[step]
-  var q=game.data.q[k]
-  line(v,"THE NIGHT BEFORE THE OATH      /      %02d  OF  15"%(step+1),15,GOLD)
-  line(v,["The empty chair","A place called home","After hours","The heir","The signature","The bank holiday","The guest list","Old friends","The foundation","A private promise","The council","Before dawn","The letters","A disagreement","Your first address"][step],48,WHITE,true)
-  var intro=["Your mother, Queen Mara, died yesterday. In the palace kitchen, your cousin Ren is trying to free a cake knife from a paper tablecloth.","Ren reads from the official biography. “Apparently you spent your entire childhood preparing for public service.”","Your old tutor kept every notebook.","You remember the first time someone depended on your work.","Ren sets the knife down.","Outside the bank the queue went around the block.","Your sister Elin pulls a pencil from her hair.","Elin leaves. Ren watches the door close.","A folder of old minutes lies beneath the speech.","Ren lowers his voice.","Tomorrow’s meeting will be your first as king.","The lights in the courtyard go out.","On the writing desk lies a stack tied in blue ribbon.","Ren hesitates.","Morning. The prime minister has arrived."][step]
-  if k=="1" and game.answer("chair")==2: intro="Elin texts back. “Leave it with me.” "+intro
-  if k=="address" and game.answer("chair")==1: intro+=" Through the library door you can see your mother’s chair."
-  if k=="11" and game.answer("6")==1: intro="Ren has a train to catch. "+intro
-  line(v,intro,19,MUTED)
-  var prompt=q[0].replace("[object]",["pay sheet","shift roster","permit","translation","dispatch note","court filing","proof copy","document"][game.answer("4")])
-  if k=="12" and game.answer("6")!=0: prompt=prompt.replace("the council","the family")
-  line(v,prompt,24)
-  for i in range(q[1].size()): btn(v,q[1][i],pick.bind(i),false,game.answer(k)==i)
- var foot=column(50,744,225,68)
- btn(foot,"←  Back",previous if step>0 else menu)
- if step<14: btn(column(500,744,290,68),"Keep this private",pick.bind(-1))
+ name_input=null
+ var scene: Dictionary = prologue.current()
+ if reaction: scene=prologue.graph.nodes[prologue.history.back().node]
+ var illustrated: bool = scene.get("art",false)
+ if illustrated: art(855,505)
+ var x: int = 65 if illustrated else 190
+ var width: int = 735 if illustrated else 980
+ var v=column(x,44,width,686)
+ line(v,scene.scene,16,GOLD)
+ line(v,scene.title,50,WHITE,true)
+ if scene.has("speaker"): line(v,scene.speaker,18,GOLD,true)
+ line(v,prologue.scene_body(scene),22)
+ if reaction:
+  var selected: Dictionary = scene.choices[int(prologue.trail.back()[1])]
+  line(v,selected.text,22,MUTED)
+  line(v,prologue.response,24)
+  btn(v,"Continue",story.bind(false),true)
+ if not reaction and scene.get("name",false):
+  name_input=LineEdit.new()
+  name_input.max_length=40
+  name_input.placeholder_text="Regnal name"
+  name_input.text=prologue.king
+  name_input.custom_minimum_size.y=56
+  v.add_child(name_input)
+  name_input.grab_focus()
+  name_input.select_all()
+ if not reaction:
+  for i in range(scene.choices.size()):
+   btn(v,scene.choices[i].text,pick.bind(i),scene.choices.size()==1)
+ var foot=column(x,751,width,64)
+ var nav=HBoxContainer.new()
+ nav.add_theme_constant_override("separation",12)
+ foot.add_child(nav)
+ if not prologue.history.is_empty():
+  var back_button=btn(nav,"←  Previous scene",previous)
+  back_button.custom_minimum_size.x=190
+ btn(nav,"Return to menu",confirm_leave)
 
 func show_page(p,msg=""):
  page=p
@@ -250,9 +244,16 @@ func desk():
    line(content,game.profile(),20,GREEN)
    if game.answer("1")>=0: line(content,"Home   /   "+["Cavo","Daran","Venn","Lyr"][game.answer("1")],18,MUTED)
    if game.answer("4")==4: line(content,"Depot experience   /   +3 equipment from maintenance",17,GREEN)
-   for key in Reign.SEQ:
-    line(content,{"chair":"THE EMPTY CHAIR","1":"CHILDHOOD","2":"EDUCATION","3":"BANK CLOSURES","4":"PUBLIC SERVICE","5":"A MISTAKE","6":"REN","7":"TRUSTEES","8":"A PRIVATE PROMISE","9":"THE COUNCIL","10":"DAWN","11":"CORRESPONDENCE","12":"DISAGREEMENT","family":"THE FAMILY","address":"FIRST ADDRESS"}[key],14,GOLD)
-    line(content,game.line(key))
+   if s.has("prologue"):
+    var record=Prologue.replay(s.prologue)
+    if record != null:
+     line(content,"The road to the throne",26,GOLD,true)
+     for note in record.journal_entries(): line(content,note,19)
+   else:
+    for key in Reign.SEQ:
+     if game.answer(key)<0: continue
+     line(content,{"chair":"THE EMPTY CHAIR","1":"CHILDHOOD","2":"EDUCATION","3":"BANK CLOSURES","4":"PUBLIC SERVICE","5":"A MISTAKE","6":"REN","7":"TRUSTEES","8":"A PRIVATE PROMISE","9":"THE COUNCIL","10":"DAWN","11":"CORRESPONDENCE","12":"DISAGREEMENT","family":"THE FAMILY","address":"FIRST ADDRESS"}[key],14,GOLD)
+     line(content,game.line(key))
   "Treasury": treasury()
   "Archive":
    if not s.closed: line(content,"Drafts remain unsigned. Confirm the quarter to create your first historical record.")
@@ -287,6 +288,12 @@ func briefing():
   line(content,"At 06:10 the west wing of Venn hospital goes dark. Leda wheels the vaccine refrigerator into the corridor and plugs it into a red socket.",22)
   line(content,["Your address put the grid contract on the public agenda. Tal wants a signature by June.","An independent hospital hearing is on the April agenda.","You left the announcement to Tal. The coalition pledge still stands."][game.answer("address")],18,GREEN)
   line(content,"The Greens expect a funded project by September. The Sela energy contract expires in June. The Treasury owes 600M in September.")
+  if s.has("prologue"):
+   match game.answer("9"):
+    0: line(content,"The junior analyst attached her figures: 2,800M in cash, of which 1,500M is protected reserve.",18,GREEN)
+    1: line(content,"Your annotated Treasury copy is waiting. Opening cash is 2,800M, with 1,500M protected.",18,GREEN)
+    2: line(content,"The clerk attached the opposition's questions: two deputies have asked who owns Rell Works. The answer has not been verified.",18,GREEN)
+    3: line(content,"Tal's office prepared the summary below. You can inspect the full proposal book before signing.",18,GREEN)
   btn(content,"Open the proposal book   →",show_page.bind("Orders"),true)
   line(content,"Pressure and rumor",26,GOLD,true)
   line(content,"Street  /  Tenants worry bill credits will go to landlords. Unverified.\n\nAssembly  /  Two deputies have asked who owns Rell Works. Unverified.\n\nMera  /  The envoy expects support for a shared survey. Moderate confidence.",17,MUTED)

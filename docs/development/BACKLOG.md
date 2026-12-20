@@ -1,6 +1,6 @@
 # Next: 0.1.2 — calendar and second quarter
 
-Start here. Keep 0.1.1 runnable. The initial goal is a coherent April through June with the same reign, not a displayed date change.
+Start here. Keep 0.1.1.1 runnable; preserve original v0.1.1 and v0.1.0 tags. Preserve optional completed prologue route and its original answer mappings in migration. The initial goal is a coherent April through June with the same reign, not a displayed date change.
 
 1. **Time model.** Add an absolute month, phase, revision, next operation and historical quarter key. Unit test date 1/3/4/12/13. Keep input/preview pure.
 2. **Migration.** Use actual schema-1 inputs/outputs in tests/fixtures. Preserve January drafts and their accepted concessions. A closed save becomes April planning with the original Q1 months and receipts. New saves must have a schema marker and a separate path; never overwrite the old slot.

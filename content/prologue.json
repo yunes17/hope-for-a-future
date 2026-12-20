@@ -1,0 +1,758 @@
+{
+  "version": 1,
+  "start": "arrival",
+  "nodes": {
+    "arrival": {
+      "scene": "Lyr · 31 December 2026 · Evening",
+      "title": "The last night of the year",
+      "body": "Across the capital, the palace flag hangs at half-mast. Behind the gates, somebody has left flowers wrapped in a supermarket bag. The bells have stopped.\n\nQueen Mara, your mother, is dead. You have inherited the crown of Varenna. Tomorrow, before the Assembly, you will swear to uphold the Charter. Tonight there is no ceremony to rehearse; the household has gone very quiet.",
+      "choices": [
+        {
+          "text": "Go inside",
+          "next": "inheritance"
+        }
+      ],
+      "art": true
+    },
+    "inheritance": {
+      "scene": "The palace · Private corridor",
+      "title": "What remains",
+      "body": "A television in the guardroom shows an old photograph of Mara beside the elected ministers. The announcer explains that the government remains in office under Prime Minister Iven Tal.\n\nSince the Charter of 2015, Varenna has been governed through its cabinet and parliament as well as its Crown. You can convene ministers, propose and negotiate policy, and exercise the powers reserved to your office. You cannot simply spend the Treasury or legislate by decree.\n\nA member of the household rises as you pass, then looks uncertain about how to address you.",
+      "choices": [
+        {
+          "text": "Follow the chamberlain",
+          "next": "proclamation"
+        }
+      ],
+      "art": true
+    },
+    "proclamation": {
+      "scene": "The palace · Anteroom",
+      "title": "The proclamation",
+      "body": "The chamberlain has been working from a draft written before the news reached the streets. He makes room for you beside the desk.\n\n“The printer is holding the proclamation until we confirm the name, Your Majesty. We can leave the honorifics to the clerks. What name should we put on it?”",
+      "choices": [
+        {
+          "text": "Confirm the proclamation",
+          "next": "chair"
+        }
+      ],
+      "speaker": "Chamberlain",
+      "name": true,
+      "art": true
+    },
+    "chair": {
+      "scene": "The palace · Dining room",
+      "title": "The empty chair",
+      "body": "Your mother’s place is still set. Ren Fal, your cousin and oldest friend, is collecting glasses from the table. He puts one down when he sees you.\n\n“They’re setting the room for tomorrow’s council. I told them to wait about her chair.”",
+      "choices": [
+        {
+          "text": "“Leave it here tonight.”",
+          "next": "kitchen",
+          "answer": {
+            "chair": 0
+          },
+          "reply": "Ren nods. “I’ll tell the staff not to touch it.”",
+          "journal": "You left Mara’s chair in the dining room for the night."
+        },
+        {
+          "text": "“Put it in the little library. She used to read there.”",
+          "next": "kitchen",
+          "answer": {
+            "chair": 1
+          },
+          "reply": "“By the window?” He looks back at the chair. “All right.”",
+          "journal": "You asked that Mara’s chair be taken to her library."
+        },
+        {
+          "text": "“Ask Elin. She should have a say.”",
+          "next": "kitchen",
+          "answer": {
+            "chair": 2
+          },
+          "reply": "Ren puts down the glasses and takes out his phone. “You’re right. I’ll ask her.”",
+          "journal": "You gave your sister Elin a say in what happened to Mara’s chair."
+        }
+      ],
+      "speaker": "Ren",
+      "art": true
+    },
+    "kitchen": {
+      "scene": "The palace · Kitchen",
+      "title": "A piece of cake",
+      "body": "The caterers left a half-cut cake beside the refrigerator. Ren tries to free the knife from a folded paper tablecloth.\n\n“Come on. The newspapers can have you tomorrow.”\n\nHe sets two plates on the counter. A folder marked OFFICIAL BIOGRAPHY lies beside a small album and a sheaf of old household papers.",
+      "choices": [
+        {
+          "text": "Sit down and open the album.",
+          "next": "home",
+          "reply": "Ren pulls the other stool closer."
+        },
+        {
+          "text": "“I ought to check what they have written about my work.”",
+          "next": "placement_intro"
+        },
+        {
+          "text": "“Not the biography tonight. Let’s just eat.”",
+          "next": "family_intro",
+          "reply": "He closes the folder without looking at the next page."
+        }
+      ],
+      "speaker": "Ren"
+    },
+    "home": {
+      "scene": "Memory · Childhood",
+      "title": "Home, before the palace",
+      "body": "The first page in the album has come loose. A handwritten caption reads: Summer with the children.\n\nYou remember a morning when Mara set aside her itinerary, opened a window and told you there was nowhere you needed to be for an hour. The photograph brings that place back.",
+      "choices": [
+        {
+          "text": "In Cavo, beside the ferry landing.",
+          "next": "home_return",
+          "answer": {
+            "1": 0
+          },
+          "reply": "The first ferry rattles the kitchen window as it backs away. Mara steadies her cup with both hands.",
+          "journal": "You spent childhood holidays in Cavo, beside the ferry landing."
+        },
+        {
+          "text": "In Daran, at the cooperative run by my aunt.",
+          "next": "home_return",
+          "answer": {
+            "1": 1
+          },
+          "reply": "Your aunt counts the till. Mara waits until she is finished before asking how trade has been.",
+          "journal": "Your childhood stays in Daran brought you close to the cooperative."
+        },
+        {
+          "text": "In Venn, by the kitchen radio.",
+          "next": "home_return",
+          "answer": {
+            "1": 2
+          },
+          "reply": "The radio announcer loses his signal. You turn the dial until the voice returns. Mara leaves you to it.",
+          "journal": "You remember Venn and the little kitchen radio."
+        },
+        {
+          "text": "On tour. We never seemed to unpack for long.",
+          "next": "home_return",
+          "answer": {
+            "1": 3
+          },
+          "reply": "Mara laughs over a half-open case. “We can leave that one packed.”",
+          "journal": "Your childhood was spent moving between royal tours."
+        }
+      ]
+    },
+    "home_return": {
+      "scene": "The palace · Kitchen",
+      "title": "The photograph",
+      "body": "Ren studies the blurred edge of the photograph. “They’ve got a nicer one for the papers, apparently. This one looks like a real family.”\n\nFurther down the album lies a bundle of notes from the years you were allowed to study outside your public duties.",
+      "choices": [
+        {
+          "text": "Open the old notebook.",
+          "next": "study"
+        },
+        {
+          "text": "Set the album aside and look at the public record.",
+          "next": "placement_intro"
+        },
+        {
+          "text": "Close the folder for tonight.",
+          "next": "family_intro"
+        }
+      ],
+      "speaker": "Ren"
+    },
+    "study": {
+      "scene": "Memory · Years of study",
+      "title": "After the lessons",
+      "body": "Your tutor Esra puts the day’s scheduled books back on the shelf. The lesson is over, but there is a little time before the car arrives. A desk lamp lights whatever you brought in yourself that afternoon.\n\nYou sit back down.",
+      "choices": [
+        {
+          "text": "Finish balancing the accounts.",
+          "next": "study_return",
+          "answer": {
+            "2": 0
+          },
+          "reply": "Esra checks the final figure. “There it is. One missing coin.”",
+          "journal": "You pursued bookkeeping in your own time."
+        },
+        {
+          "text": "Return to the court judgment.",
+          "next": "study_return",
+          "answer": {
+            "2": 1
+          },
+          "reply": "“Try reading the ruling aloud,” Esra suggests. “Where does the judge actually make the distinction?”",
+          "journal": "You studied law and learned to read court judgments."
+        },
+        {
+          "text": "Trace the fault in the little circuit board.",
+          "next": "study_return",
+          "answer": {
+            "2": 2
+          },
+          "reply": "Esra clears a space for the screws. “Not on the carpet this time.”",
+          "journal": "You took an interest in electronics and repairing equipment."
+        },
+        {
+          "text": "Put on the recording in the language I was learning.",
+          "next": "study_return",
+          "answer": {
+            "2": 3
+          },
+          "reply": "Esra listens to the first verse. “What do you think that last line means?”",
+          "journal": "You studied another language through music."
+        }
+      ]
+    },
+    "study_return": {
+      "scene": "The palace · Kitchen",
+      "title": "The things you kept",
+      "body": "Ren turns the notebook over. “She kept this?” He looks at the pile of papers, as if trying to work out how many other things your mother might have put away.",
+      "choices": [
+        {
+          "text": "Read the record of the public placement.",
+          "next": "placement_intro"
+        },
+        {
+          "text": "Leave the rest for another night.",
+          "next": "family_intro"
+        }
+      ],
+      "speaker": "Ren"
+    },
+    "placement_intro": {
+      "scene": "The palace · Kitchen",
+      "title": "A line in the biography",
+      "body": "Ren reads the typed summary of your first supervised public-service placement. “It says you demonstrated an understanding of working life. That’s the whole sentence.”\n\nBeside it is a copy of a document with your old signature.",
+      "choices": [
+        {
+          "text": "Look closer at the document.",
+          "next": "placement"
+        },
+        {
+          "text": "“There’s more to it than that, but not tonight.”",
+          "next": "bank_intro"
+        }
+      ],
+      "speaker": "Ren"
+    },
+    "placement": {
+      "scene": "Memory · Early public service",
+      "title": "The last hour",
+      "body": "The senior official at your placement sends everyone else home. “You don’t have to stay for the last hour. The car’s waiting outside.”\n\nBut the work on your desk matters. You remember what you were trying to finish.",
+      "choices": [
+        {
+          "text": "The district payroll — people need to be paid.",
+          "next": "mistake",
+          "answer": {
+            "4": 0
+          },
+          "reply": "Your supervisor slides the last pay sheet across the desk.",
+          "journal": "Your public-service placement involved district payroll."
+        },
+        {
+          "text": "The shift roster — the workers are threatening to walk out.",
+          "next": "mistake",
+          "answer": {
+            "4": 1
+          },
+          "reply": "The foreman pulls up a chair beside you.",
+          "journal": "You worked on labor and shift arrangements."
+        },
+        {
+          "text": "A permit — a village is waiting for winter work.",
+          "next": "mistake",
+          "answer": {
+            "4": 2
+          },
+          "reply": "The planner brings you a map with the road marked in pencil.",
+          "journal": "You worked in local planning and permits."
+        },
+        {
+          "text": "An agreement — the delegations have different texts.",
+          "next": "mistake",
+          "answer": {
+            "4": 3
+          },
+          "reply": "The liaison officer lays the two translations side by side.",
+          "journal": "You served in a diplomatic placement."
+        },
+        {
+          "text": "A dispatch note — a flooded town needs supplies.",
+          "next": "mistake",
+          "answer": {
+            "4": 4
+          },
+          "reply": "The depot officer stops the loading crew while you check the manifest.",
+          "journal": "You served at a logistics depot, handling supply dispatches."
+        },
+        {
+          "text": "A filing — someone risks facing eviction alone.",
+          "next": "mistake",
+          "answer": {
+            "4": 5
+          },
+          "reply": "A legal clerk brings you the case number.",
+          "journal": "You served in a supervised legal-aid placement."
+        },
+        {
+          "text": "A proof copy — a confidential name must not go to print.",
+          "next": "mistake",
+          "answer": {
+            "4": 6
+          },
+          "reply": "The editor keeps the press waiting.",
+          "journal": "You served in a communications placement."
+        }
+      ]
+    },
+    "mistake": {
+      "scene": "Memory · Early public service",
+      "title": "Your signature",
+      "body": "On another day, a colleague quietly lays a document in front of you. It bears your signature. Something in it is wrong, and other people may have to bear the consequences.\n\nA car is waiting downstairs. You can leave. Nobody in the room is going to stop you.",
+      "choices": [
+        {
+          "text": "Find the person affected and tell them myself.",
+          "next": "mistake_return",
+          "answer": {
+            "5": 0
+          },
+          "reply": "The colleague reaches for a phone. “I’ll find them. We should get the facts straight first.”",
+          "journal": "When you made a mistake on placement, you went to the affected person."
+        },
+        {
+          "text": "Bring the team together and explain what happened.",
+          "next": "mistake_return",
+          "answer": {
+            "5": 1
+          },
+          "reply": "Chairs are dragged back into the room. The car driver is told to wait.",
+          "journal": "You disclosed the mistake to the team and sought help."
+        },
+        {
+          "text": "Tell the supervisor and ask for time to correct it.",
+          "next": "mistake_return",
+          "answer": {
+            "5": 2
+          },
+          "reply": "Your supervisor takes the document. “We’ll need to record the correction too.”",
+          "journal": "You reported the mistake privately to your supervisor."
+        },
+        {
+          "text": "Leave it. Hope the error is corrected without my involvement.",
+          "next": "mistake_return",
+          "answer": {
+            "5": 3
+          },
+          "reply": "You take the car. The problem is still there the following morning.",
+          "journal": "You delayed admitting a mistake on placement."
+        }
+      ]
+    },
+    "mistake_return": {
+      "scene": "The palace · Kitchen",
+      "title": "What did not make the papers",
+      "body": "Ren puts the official biography face down. “I doubt the press office would know what to do with any of that.” He cuts two uneven pieces of cake.",
+      "choices": [
+        {
+          "text": "Take a plate",
+          "next": "bank_intro"
+        }
+      ],
+      "speaker": "Ren"
+    },
+    "bank_intro": {
+      "scene": "The palace · Kitchen",
+      "title": "The old newspaper",
+      "body": "At the bottom of the household papers is a yellowing newspaper clipping from 2009: BANKS SHUT THEIR DOORS. Those closures changed Varenna. The electricity grid eventually came under state control, and it took years to rebuild confidence.",
+      "choices": [
+        {
+          "text": "Remember the morning the banks closed.",
+          "next": "banks"
+        },
+        {
+          "text": "Fold the newspaper away.",
+          "next": "family_intro"
+        }
+      ]
+    },
+    "banks": {
+      "scene": "Memory · 2009 banking crisis",
+      "title": "Closed",
+      "body": "A crowd has gathered around a locked branch. Somebody presses a payroll envelope through the bars. A radio reporter is asking which branches are still open. The manager looks exhausted.\n\nYou have no authority to reopen a bank. You can, however, decide where to spend the morning.",
+      "choices": [
+        {
+          "text": "Stand in line with the workers’ pay slips.",
+          "next": "bank_return",
+          "answer": {
+            "3": 0
+          },
+          "reply": "A worker makes room for you. “This one’s for my whole crew.”",
+          "journal": "During the 2009 closures you stood with workers carrying their pay slips."
+        },
+        {
+          "text": "Help the manager record the people still owed money.",
+          "next": "bank_return",
+          "answer": {
+            "3": 1
+          },
+          "reply": "The manager finds another ledger. “Start with the names, please.”",
+          "journal": "During the closures you helped record unpaid obligations."
+        },
+        {
+          "text": "Read verified branch addresses on local radio.",
+          "next": "bank_return",
+          "answer": {
+            "3": 2
+          },
+          "reply": "The reporter holds out a microphone and asks you to repeat the street names slowly.",
+          "journal": "You helped broadcast information about available branches."
+        },
+        {
+          "text": "Go home. Someone there needs looking after.",
+          "next": "bank_return",
+          "answer": {
+            "3": 3
+          },
+          "reply": "You leave the crowd and make the call you had been putting off.",
+          "journal": "During the 2009 crisis you put a private care responsibility first."
+        }
+      ]
+    },
+    "bank_return": {
+      "scene": "The palace · Kitchen",
+      "title": "Looking back",
+      "body": "Back in the kitchen, Ren turns the clipping over. “Some of the people who were out there will be listening tomorrow.” From the corridor comes the sound of your sister arguing with the household office over the seating plan.",
+      "choices": [
+        {
+          "text": "Go to Elin",
+          "next": "family_intro"
+        }
+      ],
+      "speaker": "Ren"
+    },
+    "family_intro": {
+      "scene": "The palace · Side room",
+      "title": "A space in the gallery",
+      "body": "Elin is arranging cards for the oath ceremony. She waves away a clerk who has started discussing cameras.\n\n“It’s not a state dinner. They can leave a place beside me. We should decide which family members actually want to be there, not what looks best on television.”",
+      "choices": [
+        {
+          "text": "“I have no children. Will you sit with me?”",
+          "next": "family_return",
+          "answer": {
+            "family": 0
+          },
+          "reply": "Elin takes a blank card. “Of course. I’ll be there.”",
+          "journal": "You have no children; you asked Elin to sit with you at the oath."
+        },
+        {
+          "text": "“Lina is eighteen. Let her decide.”",
+          "next": "family_return",
+          "answer": {
+            "family": 1
+          },
+          "reply": "“I’ll ask Lina myself. No press office.”",
+          "journal": "Your daughter Lina is eighteen and may decide whether to attend."
+        },
+        {
+          "text": "“Teo is nine. He can watch from home.”",
+          "next": "family_return",
+          "answer": {
+            "family": 2
+          },
+          "reply": "Elin removes a card. “I’ll make sure he has someone with him.”",
+          "journal": "Your nine-year-old son Teo will watch the oath from home."
+        },
+        {
+          "text": "“Lina and Teo will come together.”",
+          "next": "family_return",
+          "answer": {
+            "family": 3
+          },
+          "reply": "“I’ll save places where they can leave if it gets too long.”",
+          "journal": "Your children Lina and Teo are expected to attend together."
+        },
+        {
+          "text": "“Let’s settle the private guest list in the morning.”",
+          "next": "family_return",
+          "reply": "Elin folds the seating plan. “All right. The cameras can wait.”"
+        }
+      ],
+      "speaker": "Elin",
+      "variants": [
+        {
+          "when": {
+            "chair": 2
+          },
+          "prefix": "Elin looks up. “Ren asked me about the chair. Thank you. I haven’t had much say in the arrangements until now.” She returns to the seating cards.\n\n"
+        },
+        {
+          "when": {
+            "chair": 1
+          },
+          "prefix": "Elin has been told to have the library opened for Mara’s chair. “By the window. She’ll have the light there.”\n\n"
+        }
+      ]
+    },
+    "family_return": {
+      "scene": "The palace · Side room",
+      "title": "Without the cameras",
+      "body": "Your sister places the cards in a drawer. “One less thing.” She glances toward the kitchen. “Ren’s still there. You don’t have to spend the whole night with officials.”",
+      "choices": [
+        {
+          "text": "Go back to Ren.",
+          "next": "ren_intro"
+        },
+        {
+          "text": "Thank Elin and get some rest.",
+          "next": "night_quiet"
+        }
+      ],
+      "speaker": "Elin"
+    },
+    "ren_intro": {
+      "scene": "The palace · Kitchen",
+      "title": "Not an official visit",
+      "body": "Ren has taken the larger piece. You notice an old foundation badge beside his keys. He turns it over in his palm.\n\n“I found this in the car. Do you remember when I told you I couldn’t keep working there?” He does not sound angry. He is waiting to see whether you want to talk.",
+      "choices": [
+        {
+          "text": "“I asked what it would take to make you stay.”",
+          "next": "ren_return",
+          "answer": {
+            "6": 0
+          },
+          "reply": "“Shorter shifts,” he says. “I should have said it months earlier.”",
+          "journal": "When Ren wanted to leave the foundation, you asked what would make him stay."
+        },
+        {
+          "text": "“I drove you to the station. We hardly spoke.”",
+          "next": "ren_return",
+          "answer": {
+            "6": 1
+          },
+          "reply": "“I didn’t know how to say goodbye either.” He puts the badge in his pocket.",
+          "journal": "Ren left the foundation; you drove him to the station."
+        },
+        {
+          "text": "“I thought you were bluffing. I’m sorry.”",
+          "next": "ren_return",
+          "answer": {
+            "6": 2
+          },
+          "reply": "He looks at the badge for a moment. “Thank you for saying that.”",
+          "journal": "Ren left the foundation after you underestimated his concerns."
+        },
+        {
+          "text": "“We don’t have to go through that tonight.”",
+          "next": "ren_return",
+          "reply": "“No. We don’t.” He pushes the other plate toward you."
+        }
+      ],
+      "speaker": "Ren",
+      "variants": [
+        {
+          "when": {
+            "1": 2
+          },
+          "prefix": "Ren touches the little radio in the photograph. “I remember trying to get a station on one of those. Did you ever get yours working?” He sets it aside without waiting for an answer.\n\n"
+        },
+        {
+          "when": {
+            "1": 0
+          },
+          "prefix": "Ren finds the ferry in the album. “You can almost hear the engine from that picture.”\n\n"
+        }
+      ]
+    },
+    "ren_return": {
+      "scene": "The palace · Kitchen",
+      "title": "Last winter",
+      "body": "Ren reaches for the official papers again, then stops. “There’s one thing that might matter tomorrow. You met people last winter, away from the press. The private notes never went into the speech.”",
+      "choices": [
+        {
+          "text": "Look through the meeting notes.",
+          "next": "promise"
+        },
+        {
+          "text": "“Leave them with me. I’ll look later.”",
+          "next": "night_end"
+        }
+      ],
+      "speaker": "Ren"
+    },
+    "promise": {
+      "scene": "Memory · Winter 2026",
+      "title": "After the microphones",
+      "body": "The meeting is over. The microphones have been switched off, but several visitors stay behind: a clinic representative, a dockworker, and an accountant who has been following the old bank rescue. One of them asks whether the next government will remember this conversation.\n\nYou cannot bind a future cabinet. You can make a personal commitment to pursue something.",
+      "choices": [
+        {
+          "text": "“I’ll push for inland clinics to get power first.”",
+          "next": "night_end",
+          "answer": {
+            "8": 0
+          },
+          "reply": "The clinic representative writes down your words. “Please. Even the smaller wards.”",
+          "journal": "You made a private commitment to prioritize power for inland clinics."
+        },
+        {
+          "text": "“I’ll ask that port workers see a contract before it’s signed.”",
+          "next": "night_end",
+          "answer": {
+            "8": 1
+          },
+          "reply": "The dockworker folds a copy of the agenda. “Before, not after. Thank you.”",
+          "journal": "You privately committed to consultation before a port contract."
+        },
+        {
+          "text": "“I’ll push for the cost of the rescue package to be published.”",
+          "next": "night_end",
+          "answer": {
+            "8": 2
+          },
+          "reply": "The accountant takes down the date. “People need a number they can check.”",
+          "journal": "You privately committed to publishing the cost of the rescue package."
+        },
+        {
+          "text": "“I can’t make that promise before speaking to the government.”",
+          "next": "night_end",
+          "reply": "They gather their papers. No personal promise is made."
+        }
+      ]
+    },
+    "night_end": {
+      "scene": "The palace · Late night",
+      "title": "Before dawn",
+      "body": "You and Ren finish the cake. The refrigerator starts up. He wipes a little icing from the knife.\n\n“Your mother always said I took the larger piece.”\n\nSomeone switches off the lights in the corridor. For the first time tonight, nobody has a form for you to sign.",
+      "choices": [
+        {
+          "text": "Go upstairs. Let the night end.",
+          "next": "morning"
+        }
+      ],
+      "speaker": "Ren"
+    },
+    "morning": {
+      "scene": "Lyr · 1 January 2027 · Morning",
+      "title": "The government is waiting",
+      "body": "Early light reaches the palace windows. In the anteroom Prime Minister Iven Tal is waiting beside a thick briefing folder. He offers his condolences before he opens it.\n\n“The cabinet remains in office. We have a majority of 112 in a chamber of 210, but we owe the Greens a funded electricity project by September. There has been another outage at Venn hospital. The supply contract with Sela expires in June. The Treasury has a debt maturity in September.”\n\nHe stops turning pages. “I don’t need decisions from you in this room. I do need us to agree what the public hears after the oath.”",
+      "choices": [
+        {
+          "text": "Look over the briefing with Tal",
+          "next": "council"
+        }
+      ],
+      "speaker": "Prime Minister Iven Tal",
+      "art": true,
+      "variants": [
+        {
+          "when": {
+            "8": 0
+          },
+          "prefix": "The clinic representative’s words are still among the papers you brought upstairs. You leave the note beside the new briefing folder.\n\n"
+        }
+      ]
+    },
+    "address": {
+      "scene": "The palace · Anteroom",
+      "title": "A first word to Varenna",
+      "body": "Tal has prepared a short speech honoring Queen Mara and reaffirming the Charter. He has left the last paragraph open.\n\n“The hospital knows we’re meeting. There are three ways of handling that. A public commitment will put pressure on both of us. We could ask the hospital to give evidence first. Or we could leave policy to the government’s statement tomorrow.”",
+      "choices": [
+        {
+          "text": "“My mother gave her word. The cabinet will bring the grid contract to the chamber.”",
+          "next": "oath",
+          "answer": {
+            "address": 0
+          },
+          "reply": "Tal marks the draft. “Then we need a credible proposal ready by June. Parliament still has to consider it.”",
+          "journal": "Your first address committed the Crown to bringing the grid contract before the chamber."
+        },
+        {
+          "text": "“The hospital will publish its own account of what it needs.”",
+          "next": "oath",
+          "answer": {
+            "address": 1
+          },
+          "reply": "Tal nods. “We can ask them for an independent account. I’ll put a hearing on the April agenda.”",
+          "journal": "Your first address called for an independent account of the hospital’s needs."
+        },
+        {
+          "text": "“Today we remember the dead. The government will speak tomorrow.”",
+          "next": "oath",
+          "answer": {
+            "address": 2
+          },
+          "reply": "“Understood. I’ll take the policy questions.” Tal closes the folder.",
+          "journal": "You reserved your first address for mourning and left policy announcements to Tal."
+        }
+      ],
+      "speaker": "Prime Minister Iven Tal",
+      "art": true
+    },
+    "oath": {
+      "scene": "Lyr · 1 January 2027 · Assembly",
+      "title": "The oath",
+      "body": "In the chamber, the Speaker rises. You swear to uphold the Charter and the laws of Varenna. The ministers remain accountable to the Assembly. The Crown’s responsibilities are now yours.\n\nLater, back at the palace, the keys to your mother’s desk are placed beside the first briefing. The civil servants have marked the matters requiring your attention.\n\nYour reign has begun, King {king}.",
+      "choices": [
+        {
+          "text": "Open the Royal Desk",
+          "next": "@desk"
+        }
+      ],
+      "art": true
+    },
+    "council": {
+      "scene": "The palace · Morning briefing",
+      "title": "Everyone agrees",
+      "body": "Tal invites two officials to the table. The senior aide says the existing grid pledge can be handled as planned. The other officials nod. A junior Treasury analyst starts to lift a page, then lowers it. Tal is already reaching for the speech.\n\nYou can read the briefing in detail later at your desk. For now, there is a moment to decide how you want to work with the government.",
+      "choices": [
+        {
+          "text": "“Let’s hear from the analyst first.”",
+          "next": "address",
+          "answer": {
+            "9": 0
+          },
+          "reply": "The analyst looks at Tal, then at you. “The opening cash is 2.8 billion crowns. But 1.5 billion is protected reserve. There’s less room than the headline suggests.” Tal lets her finish.",
+          "journal": "In your first briefing, you invited the junior Treasury analyst to speak."
+        },
+        {
+          "text": "“Give me a moment alone with the figures.”",
+          "next": "address",
+          "answer": {
+            "9": 1
+          },
+          "reply": "Tal moves the speech aside. You see the protected reserve and the September maturity on the same page. The room waits for you to finish reading.",
+          "journal": "You asked for private time with the Treasury figures before the address."
+        },
+        {
+          "text": "“What’s the opposition’s view? I want that in the next brief.”",
+          "next": "address",
+          "answer": {
+            "9": 2
+          },
+          "reply": "Tal makes a note. “I can ask the clerks to include their objections. They’ll have questions about the procurement terms.”",
+          "journal": "You requested the opposition’s position in the next briefing."
+        },
+        {
+          "text": "“Let your office prepare the full summary. We have an oath to attend.”",
+          "next": "address",
+          "answer": {
+            "9": 3
+          },
+          "reply": "Tal closes the larger folder. “Of course. The figures will be on your desk.”",
+          "journal": "You delegated preparation of the full briefing to Tal’s office."
+        }
+      ]
+    },
+    "night_quiet": {
+      "scene": "The palace · Late night",
+      "title": "A moment alone",
+      "body": "You leave Elin to the guest list. In the upstairs corridor, the lights have been turned down. A guard outside the library steps away from the door to give you space.\n\nThe oath is in the morning. For tonight, there is nothing left to arrange.",
+      "choices": [
+        {
+          "text": "Go to your rooms",
+          "next": "morning"
+        }
+      ]
+    }
+  }
+}

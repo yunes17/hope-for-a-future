@@ -17,4 +17,5 @@ run_check() {
 }
 run_check --headless --import
 run_check --headless --script tests/foundation.gd
+run_check --headless --script tests/prologue.gd
 run_check --headless --script tests/run.gd

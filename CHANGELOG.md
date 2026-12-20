@@ -1,3 +1,10 @@
+# 0.1.1.1 — Narrative opening preview
+- Introduces Varenna and the succession before asking for a regnal name. Replaces the fixed 15-question flow with 27 authored scene nodes, optional memories, immediate in-scene reactions, contextual callbacks and a first briefing before the oath.
+- Name, family, public service, crisis experience and private commitments are established through authored choices. The brief route never requires the personal flashbacks. Back restores the previous answer state.
+- Saves record an optional versioned prologue route, replay-validated against the original biography answer indices. Old saves remain readable; unvisited memories stay unspecified.
+- Journal omits unanswered entries and shows completed narrative notes. Original Q1 calculations and decision results remain unchanged.
+- Preserves the existing palette and palace art. This is an early narrative correction, not the full V4 prologue, Q2, a relationship simulation or a graphical redesign.
+
 # 0.1.1
 - Established local Git baseline and immutable v0.1.0 reference fixtures.
 - Extracted scene-independent biography, validation, monthly ledger, quarter resolver and legacy persistence.

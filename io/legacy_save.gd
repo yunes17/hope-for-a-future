@@ -3,6 +3,7 @@ extends RefCounted
 ## Retains the original path and schema. Reject malformed saves without mutating the live session.
 const PATH = "user://reign01.json"
 const Biography = preload("res://sim/biography.gd")
+const Prologue = preload("res://sim/prologue.gd")
 const Planner = preload("res://sim/order_planner.gd")
 const Ledger = preload("res://sim/quarter_ledger.gd")
 const INTEGER_KEYS = ["cash","debt","capital","legitimacy","union","equipment","maintenance"]
@@ -22,6 +23,11 @@ static func validate(x: Variant, data: Dictionary) -> bool:
  for key in Biography.SEQ:
   var choice: Variant = x.answers.get(key)
   if not whole(choice) or choice < -1 or choice >= data.q[key][1].size(): return false
+ if x.has("prologue"):
+  var run=Prologue.replay(x.prologue)
+  if run == null: return false
+  for key in Biography.SEQ:
+   if int(x.answers[key]) != run.answers[key]: return false
  for code in x.plan:
   if not code is String or not data.orders.has(code) or x.plan.count(code) != 1: return false
  for code in x.consent:
@@ -77,4 +83,7 @@ static func read(path: String, data: Dictionary) -> Dictionary:
  if not validate(x,data): return {}
  for key in x:
   if x[key] is float and whole(x[key]): x[key]=int(x[key])
+ if x.has("prologue"):
+  x.prologue.version=int(x.prologue.version)
+  for entry in x.prologue.trail: entry[1]=int(entry[1])
  return x
