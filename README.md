@@ -1,6 +1,10 @@
-# Hope for a Future • 0.2.1
+# Hope for a Future • 0.2.2
 
 Extract to a fresh directory. Import project.godot in Godot 4.8 standard, let the editor finish importing, then press F5. Choose Begin a reign. All play is offline. The Ink source has already been compiled.
+
+## The economy
+
+Choose Treasury, then National economy or Revenue, spending and debt. The Council offers domestic notes, a business surcharge, a reduction in energy subsidies and a household credit. Compare the impact before signing. Quarterly reports appear after the first close. The Gazette reports changes in living standards. The new slot keeps 0.2.1 saves separate. See docs/architecture/ECONOMY.md for the accounting rules, migration and model limits.
 
 ## Playing the 2050 crisis
 

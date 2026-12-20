@@ -164,6 +164,8 @@ Your first visitor is Iven Tal, the prime minister. His government holds 112 of 
     -> END
 
 === spring ===
+{GetVar("Tariff") > 0:Elin hands you a bill on the way into the chamber. “Leda’s. See the bit about energy support? She thought she’d filled something in wrong. I had to tell her we voted for it.”}
+{GetVar("Rebate") > 0:“The credit came through on Wednesday,” Leda writes. “I took my dad out for soup. He insisted on paying his half.”}
 {GetVar("key") > 0:Elin has left oranges on your kitchen table. She got the door open on the second try.}
 {GetVar("estranged") > 0:There’s a petrol station birthday card on your desk. Inside, Elin has written “Two years left to go.”}
 {GetVar("carers") > 0:Elin rings before the hearing. “He’s fine,” she says, and you both laugh.}
@@ -208,6 +210,8 @@ A heat wave brings the coastal pumps and inland clinics close to their limit. At
     -> END
 
 === autumn ===
+{GetVar("food") < 5400:Elin is wrapping the leftover bread in a napkin. “Do you remember when we used to feed the ends to the gulls? The woman at the bakery told me people buy them by the bag now.”}
+{GetVar("unemployment") > 1450:There’s a message on your old phone from the quay. A supervisor you know is asking if the palace is hiring. He’s asking for himself.}
 {GetVar("family_first") > 0:{GetVar("breakfast") > 0:Elin sets two places before the household arrives. Wednesday breakfast has survived the year.|Elin has stopped putting Wednesdays in your diary.}}
 {GetVar("listen") > 0:{GetVar("called") > 0:Leda’s handwritten note begins “Dear KINGNAME”. She’s crossed out “Your Majesty”.|A reminder on your phone still reads “Ring the ward”.}}
 {GetVar("command") > 0:{GetVar("Port") > 0:Tomas has framed your first release order. He hung it where the old household warrants used to be.|Tomas has brought the unsigned freight release. “You wanted to open the door yourself,” he says.}}

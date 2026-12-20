@@ -21,3 +21,4 @@ run_check --headless --script tests/prologue.gd
 run_check --headless --script tests/run.gd
 run_check --headless --resolution 1156x697 --script tests/ink_check.gd
 run_check --headless --script tests/origins.gd
+run_check --headless --script tests/economy.gd

@@ -1,12 +1,18 @@
 extends RefCounted
-const SLOT="user://hope2050.json"
+const SLOT="user://hope022.json"
+const Economy=preload("res://sim/economy.gd")
+var model:=Economy.new()
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"]
 const SEASONS=["January","April","July","October","December"]
 var headlines: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/gazette.json"))
 var rules: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/council.json"))
 var s: Dictionary={"months":[],"offset":0,"pending":"","schema":2050,"king":"Sam","turn":1,"flags":{},"opinions":{"River":0,"Lantern":0,"Tomas":0,"Elin":0,"Coast":0,"Inland":0,"Chamber":0},"pools":{"Energy":4,"Authority":4,"Cash":2800000},"signed":{},"news":[],"ledger":[],"debug":false}
 
+func _init()->void:
+ s.econ=model.initial()
+
 func get_var(key:String)->int:
+ if key in ["inflation","unemployment","food","housing","real_pay","confidence","rate"]: return s.econ[key]
  if key in s.signed: return 1
  return int(s.pools.get(key,s.opinions.get(key,s.flags.get(key,false))))
 
@@ -24,14 +30,20 @@ func votes()->int:
  return 109+get_var("Chamber")-abs(get_var("Coast")-get_var("Inland"))-abs(get_var("River")-get_var("Lantern"))
 
 func forecast(extra:String="")->Dictionary:
+ var plan:Dictionary=s.signed.duplicate()
+ if extra!="" and extra in rules and not plan.has(extra): plan[extra]=s.turn
+ var result:=model.budget(s.econ,plan,s.turn)
  var fees:=0
- for k in rules:
-  if k!=extra and not s.signed.has(k): continue
+ for k in plan:
   var r:Array=rules[k]
-  if r[6]==0 or s.turn-int(s.signed.get(k,s.turn))<r[6]: fees+=int(r[4])*1000
- var due:=600000 if s.turn==3 and not s.signed.has("Bond") and extra!="Bond" else 0
- var net:=5000000-4600000-550000-fees-due
- return {"fees":fees,"due":due,"net":net,"close":get_var("Cash")+net}
+  if r[6]==0 or s.turn-int(plan[k])<r[6]: fees+=int(r[4])*1000
+ var due:=600000 if s.turn==3 and not plan.has("Bond") else 0
+ if s.turn<s.econ.first: result.net=-150000
+ result.fees=fees
+ result.due=due
+ result.close=get_var("Cash")+result.net+result.issue-fees-due
+ if s.pending!="": result.close+=s.months.back()[1]
+ return result
 
 func blocked(k:String)->String:
  if s.pending!="" or not rules.has(k) or s.turn>4: return "Session closed."
@@ -64,16 +76,18 @@ func run_months(expected:int,answer:String="")->bool:
    s.news.push_front("August   /   "+("Harbour lights restored." if get_var("lit_port") else "Hundreds stranded at Cavo overnight."))
   s.pending=""
  var f:=forecast()
- var start:int=s.pools.Cash+50000*(s.months.size()+s.offset-(s.turn-1)*3)
+ var start:int=2800000 if s.ledger.is_empty() else s.ledger.back()[3]
  while s.months.size()+s.offset<s.turn*3:
   var m:int=s.months.size()+s.offset+1
-  var cost:int=50000+(f.fees+f.due if m%3==0 else 0)
+  var cost:int=-model.installment(f.net,m)-(f.issue if m%3==0 else 0)+(f.fees+f.due if m%3==0 else 0)
   var before:int=get_var("Energy")
   var supply:int=1+int(get_var("Grid") and s.turn>s.signed.Grid)
   var demand:int=2 if m in [1,2,7,8,12] else 1
   if m<=3 and get_var("Fuel"): supply+=1
   shift("Energy",supply-demand)
-  if get_var("Energy")==0 and demand>supply:
+  var shortage:=maxi(0,demand-supply-before)
+  if s.turn>=s.econ.first: model.month(s.econ,s.signed,m,shortage,demand)
+  if shortage>0:
    shift("Chamber",-1)
    s.news.push_front(MONTHS[m-1]+"   /   Rolling cuts cost Tal one vote.")
   s.pools.Cash-=cost
@@ -81,6 +95,15 @@ func run_months(expected:int,answer:String="")->bool:
   if m in [1,7]:
    s.pending="february" if m==1 else "august"
    return true
+ if s.turn>=s.econ.first:
+  var report:=model.settle(s.econ,s.signed,s.turn,f.due,f.fees)
+  if s.econ.confidence<45:
+   shift("Chamber",-1)
+   s.news.push_front("Household squeeze costs Tal a deputy. Food affordability stands at %.1f."%(s.econ.food*0.01))
+  elif s.econ.confidence>=50:
+   shift("Chamber",1)
+   s.news.push_front("Household confidence recovers. One deputy returns to Tal.")
+  s.news.push_front("Q%d    /    Inflation %.1f%%    •    Unemployment %.1f%%    •    Exports %.1fM"%[s.turn,s.econ.inflation*0.01,s.econ.unemployment*0.01,report.exports*0.001])
  f.close=s.pools.Cash
  s.ledger.append([start,f.fees,f.due,f.close])
  if s.turn==2 and get_var("command"):
@@ -155,11 +178,11 @@ func read_save(path:String)->Dictionary:
   if not row is Array or row.size()!=4: return {}
   for a in row:
    if not a is float: return {}
-  if row[0]!=cash or row[3]!=cash-150000-row[1]-row[2]: return {}
+  if row[0]!=cash: return {}
   for i in 4: row[i]=int(row[i])
   cash=int(row[3])
  if v.pools.Energy<0 or v.pools.Energy>8 or v.pools.Authority<0 or v.pools.Authority>6: return {}
- var running:int=2800000 if v.offset==0 else v.ledger[int(v.offset/3)-1][3]
+ var running:int=2800000 if v.offset==0 else v.ledger[floori(float(v.offset)/3.0)-1][3]
  for i in v.months.size():
   var row=v.months[i]
   if not row is Array or row.size()!=7: return {}
@@ -169,7 +192,41 @@ func read_save(path:String)->Dictionary:
   var m:int=i+v.offset+1
   if row[0]!=m or row[2]!=running-row[1] or row[6]!=clampi(row[3]+row[4]-row[5],0,8): return {}
   if m%3==0:
-   if row[2]!=v.ledger[int(m/3)-1][3]: return {}
-  elif row[1]!=50000: return {}
+   if row[2]!=v.ledger[floori(float(m)/3.0)-1][3]: return {}
+
   running=row[2]
- return v if v.pools.Cash==running else {}
+ if v.pools.Cash!=running: return {}
+ var first:int=v.turn+int(v.pending!="")
+ if v.has("econ"):
+  if not v.econ is Dictionary or not v.econ.get("first") is float: return {}
+  first=int(v.econ.first)
+  if first<1 or first>v.turn+int(v.pending!="") or (first-1)*3<v.offset: return {}
+ var econ:=model.initial(first)
+ if first>3 and not v.signed.has("Bond"): econ.domestic-=600000
+ for i in v.ledger.size():
+  var entry:Array=v.ledger[i]
+  if i+1<first and entry[3]!=entry[0]-150000-entry[1]-entry[2]: return {}
+ for row in v.months:
+  var m:int=row[0]
+  var q:=ceili(m/3.0)
+  if q<first:
+   if m%3!=0 and row[1]!=50000: return {}
+   continue
+  model.month(econ,v.signed,m,maxi(0,row[5]-row[4]-row[3]),row[5])
+  var budget:=model.budget(econ,v.signed,q)
+  var expected:int=-model.installment(budget.net,m)
+  if m%3==0:
+   var entry:Array=v.ledger[q-1]
+   var fees:=0
+   for k in v.signed:
+    var r:Array=rules[k]
+    if model.active(v.signed,k,q,int(r[6]) if r[6] else 99): fees+=int(r[4])*1000
+   var due:=600000 if q==3 and not model.active(v.signed,"Bond",q) else 0
+   if fees!=entry[1] or due!=entry[2]: return {}
+   expected+=fees+due-budget.issue
+   var report:=model.settle(econ,v.signed,q,due,fees)
+   if entry[3]-entry[0]!=report.cash_change: return {}
+  if row[1]!=expected: return {}
+ if v.has("econ") and v.econ!=JSON.parse_string(JSON.stringify(econ)): return {}
+ v.econ=econ
+ return v

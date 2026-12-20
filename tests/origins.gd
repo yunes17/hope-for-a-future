@@ -33,7 +33,9 @@ func run():
  var path="user://hope_origin_test_"+str(OS.get_process_id())+".json"
  g.close_turn(1)
  var old=g.s.duplicate(true)
- for key in ["offset","months","pending"]: old.erase(key)
+ for key in ["offset","months","pending","econ"]: old.erase(key)
+ old.ledger[0][3]=2650000
+ old.pools.Cash=2650000
  old.pools.erase("Energy")
  var f=FileAccess.open(path,FileAccess.WRITE)
  f.store_string(JSON.stringify(old))

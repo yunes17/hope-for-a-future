@@ -16,4 +16,4 @@ func _draw():
   p.append(p[0])
   draw_polyline(p,Color("acb69c"),2,true)
  draw_polyline(PackedVector2Array([Vector2(258,40),Vector2(265,112),Vector2(353,194),Vector2(345,277),Vector2(384,339),Vector2(346,387)]),Color("77b1bd"),5,true)
- draw_string(ThemeDB.fallback_font,Vector2(22,482),"G U L F    O F    A V E N",0,-1,15,Color("95b8c8"))
+ draw_string(ThemeDB.fallback_font,Vector2(22,482),"G U L F    O F    A V E N",HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("95b8c8"))

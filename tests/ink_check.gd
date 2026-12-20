@@ -38,7 +38,7 @@ func run():
   ui.finish_chapter()
   check(ui.board_open and g.get_var("Fuel")==int(friendly),"Ink decree")
   await layout(ui)
-  for fn in [ui.council,ui.treasury_view,ui.gazette,ui.inspect_state,ui.review2050,ui.board]:
+  for fn in [ui.council,ui.treasury_view,ui.economy_view,ui.accounts_view,ui.gazette,ui.inspect_state,ui.review2050,ui.board]:
    fn.call()
    await layout(ui)
   ui.glossary()
@@ -88,6 +88,10 @@ func run():
   ui.save2050()
   ui.resume()
   check(g.s.turn==5,"closed save")
+  ui.accounts_view()
+  await layout(ui)
+  ui.economy_view()
+  await layout(ui)
  DirAccess.remove_absolute(ProjectSettings.globalize_path(ui.save_path))
  DirAccess.remove_absolute(ProjectSettings.globalize_path(ui.save_path+".auto"))
  print("2050 checks ",checks," failures ",failures)

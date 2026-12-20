@@ -31,12 +31,14 @@ func menu():
  btn(v,"Begin a reign    →",start,true)
  if FileAccess.file_exists(save_path): btn(v,"Continue  •  2050",resume)
  if FileAccess.file_exists(save_path+".auto"): btn(v,"Resume monthly checkpoint",resume.bind(save_path+".auto"))
+ if FileAccess.file_exists("user://hope2050.json"): btn(v,"Import 0.2.1 campaign",resume.bind("user://hope2050.json"))
+ if FileAccess.file_exists("user://hope2050.json.auto"): btn(v,"Import 0.2.1 checkpoint",resume.bind("user://hope2050.json.auto"))
  var prior=OS.get_data_dir().path_join("Godot/app_userdata/The Narrows")
  if FileAccess.file_exists(prior.path_join("crown2050.json")): btn(v,"Import previous 2050 reign",resume.bind(prior.path_join("crown2050.json")))
  if FileAccess.file_exists(prior.path_join("reign01.json")): slot=prior.path_join("reign01.json")
  if FileAccess.file_exists(slot): btn(v,"Open original 2027 save",legacy)
  btn(v,"Exit",get_tree().quit)
- line(v,notice if notice else "The succession crisis    /    0.2.1",17,MUTED)
+ line(v,notice if notice else "The succession crisis    /    0.2.2",17,MUTED)
 
 func legacy():
  clear()
@@ -206,6 +208,9 @@ func board():
  if realm.s.turn==1: line(v,"Energy reserve    /    Winter draws one unit each month in January and February. Emergency fuel adds one monthly through March.",18,GREEN)
  if realm.get_var("depot") and realm.s.turn==1: line(v,"Your depot experience helps you trace the hold to Cavo’s royal freight yard.",18,GREEN)
  if realm.get_var("venn_home"): line(v,"Venn’s ward staff remember you from the old kitchen.",18,GREEN)
+ if not realm.s.econ.reports.is_empty():
+  var pair=realm.s.econ.reports.back().regional[region]
+  line(v,"Local industries    %+.1f%% against opening output"%[100.0*pair[0]/pair[1]-100],18,GOLD)
  line(v,region+"   /   Local petition",27,WHITE,true)
  line(v,lex[region],18,MUTED)
  if realm.s.turn==1:
@@ -244,7 +249,11 @@ func dossier(k:String):
  line(v,"Last opportunity    /    Q%d 2050"%int(r[7]),18,MUTED)
  btn(v,"←  Return to the kingdom",board)
  var panel=card(column(798,110,515,600))
- line(panel,"%dM per quarter   •   %d authority"%[r[4],r[5]],21,GOLD)
+ var forecast:Dictionary=realm.forecast(k)
+ var change:int=forecast.close-realm.forecast().close
+ line(panel,"Cash impact this quarter   "+("+" if change>0 else "")+money(change),21,GOLD)
+ line(panel,"Authority needed    "+str(int(r[5])),18)
+ if k=="Notes": line(panel,"Next coupon   "+money(roundi(1200000*(realm.s.econ.rate+realm.s.econ.spread)/40000.0))+" per quarter",18,GOLD)
  line(panel,("Through December" if r[6]==0 else "%d quarter(s)"%r[6]),19)
  line(panel,"Forecast balance    "+money(realm.forecast(k).close),21)
  line(panel,"Approval is immediate. The quarter closes separately.",18,MUTED)
@@ -258,8 +267,8 @@ func enact(k:String):
   notice="Enacted    /    "+realm.rules[k][0]
  board()
 
-func bar(v,label:String,value:int,total:int,color:String):
- line(v,label+"     "+money(value),19)
+func bar(v,label:String,value:int,total:int,color:String,index_only:bool=false):
+ line(v,label if index_only else label+"     "+money(value),19)
  var p=ProgressBar.new()
  p.show_percentage=false
  p.max_value=maxi(1,total)
@@ -276,6 +285,8 @@ func treasury_view():
  var cash=realm.get_var("Cash")
  var close=cash if done else f.close
  var v=column(42,110,592,595)
+ btn(v,"National economy    →",economy_view,true)
+ btn(v,"Revenue, spending and debt    →",accounts_view)
  line(v,"Year-end cash" if done else "Projected closing cash",22,GOLD)
  line(v,money(close),44,WHITE,true)
  line(v,("Below the protected reserve by " if close<1500000 else "Available above the reserve    ")+money(abs(close-1500000)),20,GREEN if close>=1500000 else GOLD)
@@ -283,12 +294,12 @@ func treasury_view():
  bar(v,"Protected reserve",1500000,3200000,GOLD)
  bar(v,"Closing cash",close,3200000,"82aee3")
  if not done:
-  line(v,"Ordinary income of 5,000M falls 150M short of operations and interest each quarter.",19)
+  line(v,"Fiscal balance   "+money(f.net-f.fees)+"     •     Borrowing   "+money(f.issue),19)
   line(v,"September’s 600M note "+("was refinanced." if realm.get_var("Bond") else ("has been paid." if realm.s.turn>3 else "still falls due.")),19,GOLD)
  var w=column(701,110,608,600)
  if not done:
   line(w,"Where the money goes",30,GOLD,true)
-  for row in [["Operations",4600000],["Interest",550000],["Enacted measures",f.fees],["Debt redemption",f.due]]:
+  for row in [["Operations",f.operations],["Interest",f.interest],["Enacted measures",f.fees],["Debt redemption",f.due]]:
    bar(w,row[0],row[1],5000000,"7ca9b4")
  line(w,"Monthly statements",27,WHITE,true)
  line(w,"Cash after payments   •   Energy supply, demand and closing reserve",17,MUTED)
@@ -306,6 +317,11 @@ func gazette():
  for item in realm.s.news: line(card(content),item,20)
  line(content,"January    /    "+realm.headlines.funeral,20)
  if realm.get_var("manifest"): line(content,"Cavo    /    Two seals found on the freight paperwork.",19)
+ var e:Dictionary=realm.s.econ
+ if not e.reports.is_empty():
+  line(content,"The household page",27,GOLD,true)
+  line(content,"At the Venn grocer’s, a nurse asks for half a loaf on credit." if e.food<5400 else "Venn’s grocer says families are keeping up with their weekly tabs.",20)
+  line(content,"Food affordability %.1f / 100    •    Real pay %.1f    •    Confidence %d / 100"%[e.food*0.01,e.real_pay*0.01,e.confidence],18,GREEN)
  line(content,"Private diary",27,GOLD,true)
  if realm.get_var("engineer") or realm.get_var("depot") or realm.get_var("accounts"): line(content,"The alarm went off at seven. I gave Elin the recording. I should have done that years ago.",19)
  for pair in [["engineer","Grid engineer. Two extra reserve units at accession."],["depot","Depot dispatcher. One extra point of opening authority."],["accounts","Cooperative bookkeeper. One more deputy backed the opening package."],["key","Elin still has my key."],["estranged","Three years without calling. We started again over breakfast."],["carers","Elin and I took turns looking after Dad."],["listen","I gave Leda my number."],["command","I meant to lift the hold myself."],["family_first","Wednesdays belong to Elin."],["called","I took the February call."],["breakfast","We kept our breakfast date."]]:
@@ -323,10 +339,11 @@ func review2050():
  shell("Quarterly review")
  var f=realm.forecast()
  line(content,"This quarter closes at "+money(f.close)+".",26,GOLD,true)
+ line(content,"Receipts "+money(f.revenue)+"     •     Operations "+money(f.operations)+"     •     Interest "+money(f.interest)+"     •     Borrowing "+money(f.issue),19)
  line(content,"Measures due   "+money(f.fees)+"     /     Debt payment   "+money(f.due),20)
  for k in realm.s.signed:
   var r=realm.rules[k]
-  if r[6]==0 or realm.s.turn-realm.s.signed[k]<r[6]: line(content,r[0]+"    •    "+str(int(r[4]))+"M",19)
+  if r[4]>0 and (r[6]==0 or realm.s.turn-realm.s.signed[k]<r[6]): line(content,r[0]+"    •    "+str(int(r[4]))+"M",19)
  if f.close<1500000: line(content,"Reserve breach. Three deputies will withdraw support.",20,GOLD)
  if realm.s.turn==1 and not realm.get_var("Fuel"): line(content,"Without fuel the hospital will transfer patients. Inland support will fall.",19,GOLD)
  if realm.get_var("Tomas")>=2 and realm.get_var("Elin")<0: line(content,"Elin warns that Tomas has sounded out the household guard. A confidence defeat could cost you the throne.",19,GOLD)
@@ -366,6 +383,8 @@ func _unhandled_key_input(event):
 func inspect_state():
  shell("Debug inspector")
  line(content,"F8   /   Debug saves are marked. Changes apply immediately.",18,GOLD)
+ for r in realm.s.econ.reports:
+  line(content,"Q%d    •    Cash reconciliation   %s    •    Sector total %s"%[r.q,money(r.cash_change-r.balance-r.issue+r.principal),money(r.output.values().reduce(realm.model.add,0))],18,GREEN)
  line(content,JSON.stringify(realm.s.flags),18)
  for key in ["Authority"]+realm.s.opinions.keys():
   btn(content,"%s     %d     /    +1"%[key,realm.get_var(key)],adjust.bind(key,1))
@@ -386,3 +405,64 @@ func adjust(key:String,n:int):
  elif key=="copy": realm.set_flag(key,not realm.get_var(key))
  else: realm.shift(key,n)
  inspect_state()
+
+func economy_view():
+ shell("National economy")
+ var e:Dictionary=realm.s.econ
+ var v=column(42,107,590,610)
+ var w=column(684,107,625,610)
+ btn(v,"←   Treasury",treasury_view)
+ line(v,"Annual nominal GDP   "+money(e.annual),26,GOLD,true)
+ line(v,"Real growth %+.2f%%     •     Unemployment %.2f%%"%[e.growth*0.01,e.unemployment*0.01],19)
+ line(v,"Inflation %.2f%%    •    Policy rate %.2f%%"%[e.inflation*0.01,e.rate*0.01],19)
+ line(v,"Household purchasing power",27,GOLD,true)
+ bar(v,"Food   %.1f / 100"%(e.food*0.01),e.food,10000,GREEN,true)
+ bar(v,"Housing   %.1f / 100"%(e.housing*0.01),e.housing,10000,"8caedf",true)
+ line(v,"Real pay index   %.2f     •     Confidence   %d / 100"%[e.real_pay*0.01,e.confidence],19)
+ line(v,"Basket    /    Opening prices = 100",19,GOLD)
+ for i in 5:
+  line(v,["Food","Rent","Energy","Transport","Other"][i]+"     %.2f"%(e.prices[i]*0.01),18)
+ line(w,"Production and jobs",28,GOLD,true)
+ var report:Dictionary={} if e.reports.is_empty() else e.reports.back()
+ line(w,"Opening benchmark" if report.is_empty() else "Q%d    /    Real value added and jobs"%report.q,18,MUTED)
+ for k in realm.model.sectors:
+  var base:int=roundi(realm.model.sectors[k][0]*0.25)
+  var y:int=base if report.is_empty() else report.output[k]
+  line(w,"%s    %s    %+.1f%%    %.1fk jobs"%[k,money(y),100.0*y/base-100,e.jobs[k]*0.001],18)
+ if not report.is_empty():
+  line(v,"Low-income buying power   %.2f     /     Base 100"%(report.low_income*0.01),18,GREEN)
+  line(w,"GDP deflator   %.2f   •   Real GDP "%(report.deflator*0.01)+money(report.real),18,GREEN)
+  var grid= e.history.back()
+  line(w,"Commercial power   %d domestic  /  %d imported"%[grid.domestic_power,grid.imported_power],18)
+  line(w,"Import bill for power   "+money(grid.power_bill)+" per quarter at current mix",18,MUTED)
+ line(w,"Trade and reserves",27,GOLD,true)
+ var ex:int=report.get("exports",5000000)
+ var im:int=report.get("imports",5400000)
+ line(w,"Exports "+money(ex)+"   •   Imports "+money(im)+"   •   Net "+money(ex-im),18)
+ line(w,"FX reserve "+money(e.reserves)+"   •   %.1f months of imports"%(3.0*e.reserves/im),18,GREEN)
+ line(w,"Power interruptions reduce factory output and exports. Costlier imports feed into prices, then wages and tax receipts.",18,MUTED)
+
+func accounts_view():
+ shell("Public accounts")
+ var e:Dictionary=realm.s.econ
+ var v=column(40,109,592,602)
+ var w=column(688,109,619,602)
+ btn(v,"←   Treasury",treasury_view)
+ var f:Dictionary=realm.forecast() if realm.s.turn<=4 else (e.reports.back() if e.reports.size() else {})
+ if not f.is_empty():
+  line(v,"Q%d   /   "%mini(4,realm.s.turn)+("Forecast" if realm.s.turn<=4 else "Posted"),24,GOLD,true)
+  line(v,"Revenue   "+money(f.revenue),21,GREEN)
+  for i in 5: line(v,["Income tax","Consumption tax","Business tax","Customs","Public dividends"][i]+"    "+money(f.tax[i]),18)
+  line(v,"Operations   "+money(f.operations),21,GOLD)
+  for i in 6: line(v,["Payroll","Benefits","Health and education","Defence","Energy support","Other"][i]+"    "+money(f.ops[i]),18)
+  line(v,"Debt interest    "+money(f.interest),19)
+ line(w,"Sovereign debt",30,GOLD,true)
+ line(w,"Domestic   "+money(e.domestic)+"   •   External   "+money(e.foreign),20)
+ line(w,"Debt / GDP   %.2f%%      •      Spread   %d bp"%[100.0*(e.domestic+e.foreign)/e.annual,e.spread],19)
+ line(w,"Domestic notes coupon   "+money(e.coupon)+" per quarter",18)
+ line(w,"Borrowing raises cash and debt. Repaying principal reduces both. Interest counts toward the deficit.",19,MUTED)
+ for r in e.reports:
+  var box=card(w)
+  line(box,"Q%d    /    Fiscal balance   "%r.q+money(r.balance),19,GOLD)
+  line(box,"Borrowing "+money(r.issue)+"    •    Redemption "+money(r.principal)+"    •    Cash change "+money(r.cash_change),18)
+ if realm.s.turn<=4: btn(w,"Review fiscal proposals",council)
