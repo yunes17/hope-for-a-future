@@ -23,25 +23,31 @@ func menu():
  board_open=false
  clear()
  art(555,805)
- var v=column(58,95,455,650)
+ var v=column(48,70,484,710)
  line(v,"V A R E N N A      /      2 0 5 0",17,GOLD)
- line(v,"The Narrows",68,WHITE,true)
- line(v,"C R O W N   &   K I N G D O M",18,GOLD)
+ line(v,"Hope for a Future",52,WHITE,true)
+ line(v,"THE SUCCESSION",18,GOLD)
  line(v,"\nThe flags above the harbour are at half-mast. Before the day is over, the royal seal will be yours.\n",21)
  btn(v,"Begin a reign    →",start,true)
  if FileAccess.file_exists(save_path): btn(v,"Continue  •  2050",resume)
+ if FileAccess.file_exists(save_path+".auto"): btn(v,"Resume monthly checkpoint",resume.bind(save_path+".auto"))
+ var prior=OS.get_data_dir().path_join("Godot/app_userdata/The Narrows")
+ if FileAccess.file_exists(prior.path_join("crown2050.json")): btn(v,"Import previous 2050 reign",resume.bind(prior.path_join("crown2050.json")))
+ if FileAccess.file_exists(prior.path_join("reign01.json")): slot=prior.path_join("reign01.json")
  if FileAccess.file_exists(slot): btn(v,"Open original 2027 save",legacy)
  btn(v,"Exit",get_tree().quit)
- line(v,notice if notice else "The succession crisis    /    0.2.0",17,MUTED)
+ line(v,notice if notice else "The succession crisis    /    0.2.1",17,MUTED)
 
 func legacy():
  clear()
  var old=load("res://legacy.tscn").instantiate()
  add_child(old)
+ old.slot=slot
  old.load_slot()
 
 func start():
  realm=Crown.new()
+ region="Venn"
  notice=""
  begin("winter")
 
@@ -86,8 +92,8 @@ func read_page():
  art(890,470)
  var v=column(54,42,790,678)
  line(v,({"quay":"CAVO","bedside":"VENN"}.get(chapter,"LYR"))+"    /    "+date().to_upper(),17,GOLD)
- line(v,{"quay":"The freight office","bedside":"The night shift","winter":"The morning ferry","study":"The royal seal","spring":"The hearing","summer":"The heat wave","autumn":"The family accounts"}[chapter],44,WHITE,true)
- prose(v,story_text.replace("\n","\n\n"))
+ line(v,{"february":"Wednesday breakfast","august":"The last ferry","quay":"The freight office","bedside":"The night shift","winter":"Wednesday morning","study":"The royal seal","spring":"The hearing","summer":"The heat wave","autumn":"The family accounts"}[chapter],44,WHITE,true)
+ prose(v,story_text.replace("KINGNAME",realm.s.king).replace("\n","\n\n"))
  if ink.current_choices.is_empty():
   btn(v,"Continue    →",finish_chapter,true)
  else:
@@ -104,6 +110,10 @@ func choose(i:int):
  advance()
 
 func finish_chapter():
+ if chapter in ["february","august"]:
+  var t=realm.s.turn
+  if realm.run_months(t,chapter): next_audience(t)
+  return
  if chapter=="winter":
   clear()
   art(890,470)
@@ -126,6 +136,7 @@ func finish_chapter():
   board()
 
 func date()->String:
+ if realm.s.pending!="": return realm.s.pending.capitalize()+" 2050"
  return realm.SEASONS[realm.s.turn-1]+" 2050"
 
 func glossary():
@@ -155,7 +166,7 @@ func shell(title:String):
   fixed(38+i*151,749,143,52,tabs[i],[board,treasury_view,council,gazette,glossary,save2050,confirm_leave][i])
  if realm.s.turn<=4: fixed(1100,749,219,52,"Review quarter   →",review2050,true)
  var top=column(790,28,528,62)
- line(top,"Authority   %d / 6      •      Support   %d / 106      •      %s"%[realm.get_var("Authority"),realm.votes(),money(realm.get_var("Cash"))],18,GREEN)
+ line(top,"Crown %d/6    •    Energy %d/8    •    Votes %d/106    •    %s"%[realm.get_var("Authority"),realm.get_var("Energy"),realm.votes(),money(realm.get_var("Cash"))],18,GREEN)
  content=column(39,105,1280,613)
 
 func board():
@@ -179,11 +190,20 @@ func board():
  if realm.s.turn==5:
   line(v,"The winter vote",32,GOLD,true)
   line(v,realm.outcome(),21)
+  if realm.get_var("kept_voice") or realm.get_var("family_first") or realm.get_var("estranged"):
+   line(v,"A message from Elin",25,GOLD,true)
+   if realm.votes()<106 and realm.get_var("Tomas")>=4 and realm.get_var("Elin")<0:
+    line(v,"“I’m outside. They won’t let me in. If you can hear this, please just ring once.”",20)
+   elif realm.get_var("Elin")>0:
+    line(v,"“Wednesday at mine this week. Bring oranges. I’ve got something for you.” Attached is a twelve-second recording. This time, just before the sneeze, you can hear your mother laughing.",20)
+   else:
+    line(v,"“I found another one of Mum’s messages. I thought you might want it.” The little typing dots appear twice, then disappear.",20)
   line(v,"The 2050 scenario ends here. Your record remains available.",18,MUTED)
   btn(v,"Read the year’s headlines",gazette)
   return
  line(v,["The hospital hold","The supply hearing","Summer rationing","The confidence vote"][realm.s.turn-1],33,GOLD,true)
  line(v,["Leda’s ward needs emergency fuel. Cavo holds the transformer. Release it before July to unlock a permanent repair.","A vote on the substation needs 106 deputies. Secure the port release this quarter or the installation window closes.","The September note falls due this quarter. Protect the reserve and balance relief between coast and interior.","Tal faces a confidence vote. A gap between the districts or faith councils costs him support."][realm.s.turn-1],20)
+ if realm.s.turn==1: line(v,"Energy reserve    /    Winter draws one unit each month in January and February. Emergency fuel adds one monthly through March.",18,GREEN)
  if realm.get_var("depot") and realm.s.turn==1: line(v,"Your depot experience helps you trace the hold to Cavo’s royal freight yard.",18,GREEN)
  if realm.get_var("venn_home"): line(v,"Venn’s ward staff remember you from the old kitchen.",18,GREEN)
  line(v,region+"   /   Local petition",27,WHITE,true)
@@ -270,6 +290,10 @@ func treasury_view():
   line(w,"Where the money goes",30,GOLD,true)
   for row in [["Operations",4600000],["Interest",550000],["Enacted measures",f.fees],["Debt redemption",f.due]]:
    bar(w,row[0],row[1],5000000,"7ca9b4")
+ line(w,"Monthly statements",27,WHITE,true)
+ line(w,"Cash after payments   •   Energy supply, demand and closing reserve",17,MUTED)
+ for row in realm.s.months:
+  line(w,"%s   %s    •    +%d  −%d   →   %d / 8"%[realm.MONTHS[row[0]-1],money(row[2]),row[4],row[5],row[6]],18)
  line(w,"Quarterly record",27,WHITE,true)
  if realm.s.ledger.is_empty(): line(w,"The first statement will arrive at the end of March.",18,MUTED)
  for i in realm.s.ledger.size():
@@ -282,6 +306,10 @@ func gazette():
  for item in realm.s.news: line(card(content),item,20)
  line(content,"January    /    "+realm.headlines.funeral,20)
  if realm.get_var("manifest"): line(content,"Cavo    /    Two seals found on the freight paperwork.",19)
+ line(content,"Private diary",27,GOLD,true)
+ if realm.get_var("engineer") or realm.get_var("depot") or realm.get_var("accounts"): line(content,"The alarm went off at seven. I gave Elin the recording. I should have done that years ago.",19)
+ for pair in [["engineer","Grid engineer. Two extra reserve units at accession."],["depot","Depot dispatcher. One extra point of opening authority."],["accounts","Cooperative bookkeeper. One more deputy backed the opening package."],["key","Elin still has my key."],["estranged","Three years without calling. We started again over breakfast."],["carers","Elin and I took turns looking after Dad."],["listen","I gave Leda my number."],["command","I meant to lift the hold myself."],["family_first","Wednesdays belong to Elin."],["called","I took the February call."],["breakfast","We kept our breakfast date."]]:
+  if realm.get_var(pair[0]): line(content,pair[1],19)
  line(content,"Council dispatches",27,GOLD,true)
  for pair in [["River","Lantern"],["Inland","Coast"]]:
   var gap=realm.get_var(pair[0])-realm.get_var(pair[1])
@@ -302,12 +330,18 @@ func review2050():
  if f.close<1500000: line(content,"Reserve breach. Three deputies will withdraw support.",20,GOLD)
  if realm.s.turn==1 and not realm.get_var("Fuel"): line(content,"Without fuel the hospital will transfer patients. Inland support will fall.",19,GOLD)
  if realm.get_var("Tomas")>=2 and realm.get_var("Elin")<0: line(content,"Elin warns that Tomas has sounded out the household guard. A confidence defeat could cost you the throne.",19,GOLD)
- line(content,"Closing posts the ledger once and takes you to the next audience.",18,MUTED)
+ line(content,"The calendar advances month by month. Urgent calls pause it. Measures are billed at quarter end.",18,MUTED)
  btn(content,"Close Q%d and continue"%realm.s.turn,close2050.bind(realm.s.turn),true)
  btn(content,"Keep deliberating",board)
 
 func close2050(t:int):
- if not realm.close_turn(t): return
+ if not realm.run_months(t): return
+ if realm.s.pending!="":
+  if not realm.save_game(save_path+".auto"): notice="Checkpoint failed."
+  begin(realm.s.pending)
+ else: next_audience(t)
+
+func next_audience(t:int):
  if t==4: board()
  else: begin(["","spring","summer","autumn"][t])
 
@@ -315,14 +349,15 @@ func save2050():
  notice="Saved locally." if realm.save_game(save_path) else "Save failed."
  board()
 
-func resume():
- var saved=realm.read_save(save_path)
+func resume(path:String=""):
+ var saved=realm.read_save(path if path else save_path)
  if saved.is_empty():
   notice="Cannot read the 2050 save."
   menu()
   return
  realm.s=saved
- board()
+ if realm.s.pending!="": begin(realm.s.pending)
+ else: board()
 
 func _unhandled_key_input(event):
  if OS.is_debug_build() and board_open and event.is_action_pressed("ui_cancel"): board()

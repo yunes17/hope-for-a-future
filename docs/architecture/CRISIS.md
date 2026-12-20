@@ -1,3 +1,7 @@
+# Hope for a Future • 0.2.1
+
+The 2050 campaign now uses quarterly planning with monthly simulation and two interruptible Ink audiences. Read docs/architecture/HYBRID.md for rules and migration. The previous release notes below describe the starting point.
+
 # 2050 crisis
 
 The current scene uses court.gd. It inherits visual helpers from main.gd. The original scene is legacy.tscn. The independent model in sim/crown.gd resolves a four-quarter crisis. A year-end assessment closes the preview. This model is a separate, deliberately compact economy. Future work should reconcile it with the old detailed order planner before extending the campaign.

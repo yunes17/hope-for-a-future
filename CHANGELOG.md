@@ -1,3 +1,7 @@
+# Hope for a Future • 0.2.1
+
+The 2050 campaign now uses quarterly planning with monthly simulation and two interruptible Ink audiences. Read docs/architecture/HYBRID.md for rules and migration. The previous release notes below describe the starting point.
+
 # 0.2.0 — 2050 succession crisis
 Authored Ink scenes with an offline InkGD bridge, four quarters, royal seals, votes, a regional board, relief politics, dynastic conflict, treasury forecasts, newspaper, Codex and F8 debug inspector. New slot isolated from the historical campaign. See docs/architecture/CRISIS.md.
 

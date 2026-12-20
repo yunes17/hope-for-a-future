@@ -109,7 +109,7 @@ func menu():
  art(550,810)
  var v=column(64,119,430,650)
  line(v,"V A R E N N A      /      2 0 2 7",16,GOLD)
- line(v,"The Narrows",74,WHITE,true)
+ line(v,"Hope for a Future",46,WHITE,true)
  line(v,"C R O W N   &   K I N G D O M",18,GOLD)
  line(v,"\nThe Queen is dead. Tomorrow you take the oath. Tonight, her chair is still at the head of the table.\n",24,MUTED)
  btn(v,"Begin a reign      →",start,true)
@@ -202,7 +202,7 @@ func desk():
  var s=game.state
  var v=game.preview()
  left=column(28,37,222,760)
- line(left,"T H E   N A R R O W S",15,GOLD)
+ line(left,"HOPE FOR A FUTURE",15,GOLD)
  line(left,"Varenna",43,WHITE,true)
  line(left,"Q2   /   2027" if s.closed else "Q1   /   2027",17,MUTED)
  for p in ["Briefing","Cabinet","Treasury","Journal","Archive"]+( [] if s.closed else ["Orders","Review"] ):

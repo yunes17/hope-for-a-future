@@ -1,9 +1,10 @@
 extends RefCounted
-const SLOT="user://crown2050.json"
+const SLOT="user://hope2050.json"
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"]
 const SEASONS=["January","April","July","October","December"]
 var headlines: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/gazette.json"))
 var rules: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/council.json"))
-var s: Dictionary={"schema":2050,"king":"Sam","turn":1,"flags":{},"opinions":{"River":0,"Lantern":0,"Tomas":0,"Elin":0,"Coast":0,"Inland":0,"Chamber":0},"pools":{"Authority":4,"Cash":2800000},"signed":{},"news":[],"ledger":[],"debug":false}
+var s: Dictionary={"months":[],"offset":0,"pending":"","schema":2050,"king":"Sam","turn":1,"flags":{},"opinions":{"River":0,"Lantern":0,"Tomas":0,"Elin":0,"Coast":0,"Inland":0,"Chamber":0},"pools":{"Energy":4,"Authority":4,"Cash":2800000},"signed":{},"news":[],"ledger":[],"debug":false}
 
 func get_var(key:String)->int:
  if key in s.signed: return 1
@@ -15,6 +16,7 @@ func set_flag(key:String,value:bool)->bool:
  return value
 
 func shift(key:String,amount:int)->int:
+ if key in ["Energy","Authority"]: s.pools[key]=clampi(get_var(key)+amount,0,8 if key=="Energy" else 6)
  if key in s.opinions: s.opinions[key]=clampi(get_var(key)+amount,-10,10)
  return get_var(key)
 
@@ -32,7 +34,7 @@ func forecast(extra:String="")->Dictionary:
  return {"fees":fees,"due":due,"net":net,"close":get_var("Cash")+net}
 
 func blocked(k:String)->String:
- if not rules.has(k) or s.turn>4: return "Session closed."
+ if s.pending!="" or not rules.has(k) or s.turn>4: return "Session closed."
  var r:Array=rules[k]
  if k in s.signed: return "Already enacted."
  if s.turn>r[7]: return "The deadline has passed."
@@ -51,11 +53,39 @@ func trigger_decree(k:String)->bool:
  s.news.push_front(SEASONS[s.turn-1]+"   /   "+r[9])
  return true
 
-func close_turn(expected:int)->bool:
- if expected!=s.turn or expected>4: return false
+func run_months(expected:int,answer:String="")->bool:
+ if expected!=s.turn or expected>4 or s.pending!=answer: return false
+ if answer!="":
+  if answer=="february":
+   if get_var("family_first"): shift("Elin",1 if get_var("breakfast") else -1)
+   if get_var("listen"): shift("Chamber",1 if get_var("called") else -1)
+   s.news.push_front("February   /   "+("Leda confirms the ward has heat." if get_var("called") else "The coast lends Venn a generator. A sailing is cancelled."))
+  else:
+   s.news.push_front("August   /   "+("Harbour lights restored." if get_var("lit_port") else "Hundreds stranded at Cavo overnight."))
+  s.pending=""
  var f:=forecast()
- s.ledger.append([s.pools.Cash,f.fees,f.due,f.close])
- s.pools.Cash=f.close
+ var start:int=s.pools.Cash+50000*(s.months.size()+s.offset-(s.turn-1)*3)
+ while s.months.size()+s.offset<s.turn*3:
+  var m:int=s.months.size()+s.offset+1
+  var cost:int=50000+(f.fees+f.due if m%3==0 else 0)
+  var before:int=get_var("Energy")
+  var supply:int=1+int(get_var("Grid") and s.turn>s.signed.Grid)
+  var demand:int=2 if m in [1,2,7,8,12] else 1
+  if m<=3 and get_var("Fuel"): supply+=1
+  shift("Energy",supply-demand)
+  if get_var("Energy")==0 and demand>supply:
+   shift("Chamber",-1)
+   s.news.push_front(MONTHS[m-1]+"   /   Rolling cuts cost Tal one vote.")
+  s.pools.Cash-=cost
+  s.months.append([m,cost,s.pools.Cash,before,supply,demand,get_var("Energy")])
+  if m in [1,7]:
+   s.pending="february" if m==1 else "august"
+   return true
+ f.close=s.pools.Cash
+ s.ledger.append([start,f.fees,f.due,f.close])
+ if s.turn==2 and get_var("command"):
+  shift("Authority",1 if get_var("Port") else -1)
+  s.news.push_front("June   /   "+("Port release strengthens the royal mandate." if get_var("Port") else "The unsigned release weakens royal authority."))
  if f.close<1500000:
   shift("Chamber",-3)
   s.news.push_front(headlines.breach)
@@ -67,6 +97,11 @@ func close_turn(expected:int)->bool:
  if s.turn==3: s.news.push_front(headlines.divide if abs(get_var("River")-get_var("Lantern"))>1 else headlines.united)
  s.turn+=1
  s.pools.Authority=mini(6,s.pools.Authority+2)
+ return true
+
+func close_turn(expected:int)->bool:
+ if not run_months(expected): return false
+ if s.pending!="": return run_months(expected,s.pending)
  return true
 
 func outcome()->String:
@@ -94,6 +129,16 @@ func read_save(path:String)->Dictionary:
  if not v.get("turn") is float or v.turn!=floor(v.turn) or v.turn<1 or v.turn>5 or v.ledger.size()!=v.turn-1: return {}
  v.schema=2050
  v.turn=int(v.turn)
+ if not v.has("months"):
+  v.months=[]
+  v.offset=(v.turn-1)*3
+  v.pending=""
+  v.pools.Energy=4.0
+ if not v.months is Array or not v.get("pending") in ["","february","august"]: return {}
+ if not (v.get("offset") is float or v.get("offset") is int) or v.offset!=floor(v.offset) or v.offset<0 or v.offset>12 or int(v.offset)%3!=0: return {}
+ v.offset=int(v.offset)
+ if v.pending!="" and not ((v.pending=="february" and v.turn==1) or (v.pending=="august" and v.turn==3)): return {}
+ if v.months.size()+v.offset!=(v.turn-1)*3+int(v.pending!=""): return {}
  for k in v.flags:
   if not v.flags[k] is bool: return {}
  for k in ["opinions","pools"]:
@@ -113,4 +158,18 @@ func read_save(path:String)->Dictionary:
   if row[0]!=cash or row[3]!=cash-150000-row[1]-row[2]: return {}
   for i in 4: row[i]=int(row[i])
   cash=int(row[3])
- return v if v.pools.Cash==cash else {}
+ if v.pools.Energy<0 or v.pools.Energy>8 or v.pools.Authority<0 or v.pools.Authority>6: return {}
+ var running:int=2800000 if v.offset==0 else v.ledger[int(v.offset/3)-1][3]
+ for i in v.months.size():
+  var row=v.months[i]
+  if not row is Array or row.size()!=7: return {}
+  for j in 7:
+   if not row[j] is float or row[j]!=floor(row[j]): return {}
+   row[j]=int(row[j])
+  var m:int=i+v.offset+1
+  if row[0]!=m or row[2]!=running-row[1] or row[6]!=clampi(row[3]+row[4]-row[5],0,8): return {}
+  if m%3==0:
+   if row[2]!=v.ledger[int(m/3)-1][3]: return {}
+  elif row[1]!=50000: return {}
+  running=row[2]
+ return v if v.pools.Cash==running else {}

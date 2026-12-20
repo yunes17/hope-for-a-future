@@ -23,15 +23,16 @@ func run():
  for friendly in [true,false]:
   ui.start()
   var g=ui.realm
-  for i in range(5):
+  for i in range(7):
    await layout(ui)
    check(ui.ink.current_choices.size()>0,"opening choices")
-   ui.choose(0 if friendly else ui.ink.current_choices.size()-1)
+   ui.choose(0 if friendly else (1 if i==2 else ui.ink.current_choices.size()-1))
   var field=ui.find_children("*","LineEdit",true,false)[0]
   field.text="Alex"
   for b in ui.find_children("*","Button",true,false):
    if b.text.begins_with("Sign and"): b.pressed.emit()
   check(g.s.king=="Alex","signature")
+  ui.choose(0)
   ui.choose(0 if friendly else 1)
   ui.choose(0 if friendly else 1)
   ui.finish_chapter()
@@ -65,6 +66,13 @@ func run():
    check(old==JSON.stringify(g.s),"reload "+str(i))
    var expected=g.forecast().close
    ui.close2050(i)
+   if i in [1,3]:
+    check(g.s.pending!="","mid-quarter pause")
+    ui.resume(ui.save_path+".auto")
+    check(g.s.pending!="" and g.s.months.size()==i*3-2,"checkpoint")
+    ui.choose(0 if friendly else (1 if i==2 else ui.ink.current_choices.size()-1))
+    ui.finish_chapter()
+   check(g.s.months.size()==i*3,"three monthly postings")
    check(g.s.pools.Cash==expected and not g.close_turn(i),"post once")
    if i<4:
     await layout(ui)
@@ -81,5 +89,6 @@ func run():
   ui.resume()
   check(g.s.turn==5,"closed save")
  DirAccess.remove_absolute(ProjectSettings.globalize_path(ui.save_path))
+ DirAccess.remove_absolute(ProjectSettings.globalize_path(ui.save_path+".auto"))
  print("2050 checks ",checks," failures ",failures)
  quit(failures)

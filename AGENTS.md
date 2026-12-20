@@ -1,4 +1,4 @@
-# Working on The Narrows — Crown & Kingdom
+# Working on Hope for a Future
 
 ## Start here
 1. Read docs/development/CURRENT_STATE.md and docs/architecture/CRISIS.md first. Older 2027 plans apply only to legacy work.

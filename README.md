@@ -1,12 +1,12 @@
-# The Narrows — Crown & Kingdom • 0.2.0 preview
+# Hope for a Future • 0.2.1
 
 Extract to a fresh directory. Import project.godot in Godot 4.8 standard, let the editor finish importing, then press F5. Choose Begin a reign. All play is offline. The Ink source has already been compiled.
 
 ## Playing the 2050 crisis
 
-Follow the funeral procession, sign the proclamation, resolve the dispute over the freight slip and hear the prime minister. Gold names offer hover definitions. The Codex is always available during the story. On the map choose a district, read its petition, and open a dossier. The hospital and quay also have optional calls in winter. A check identifies a district with an enacted measure. The Council collects all proposals. A royal seal or successful vote enacts a measure immediately. Close the quarter to post payments. Treasury shows forecasts and cash history. The Gazette explains political divisions. Review the final confidence vote in December.
+Join Elin in the kitchen the morning after the funeral, sign the proclamation, resolve the dispute over the freight slip and hear the prime minister. Gold names offer hover definitions. The Codex is always available during the story. On the map choose a district, read its petition, and open a dossier. The hospital and quay also have optional calls in winter. A check identifies a district with an enacted measure. The Council collects all proposals. A royal seal or successful vote enacts a measure immediately. Close the quarter to run monthly accounts. Answer urgent calls in February and August to resume the clock. Treasury shows forecasts and cash history. The Gazette explains political divisions. Review the final confidence vote in December.
 
-Save at the board between audiences. One manual 2050 slot, no autosave. Older saves have their own slot and open in the original 2027 game. Restart to return from that game to 2050. Back up any desktop saves before testing. To explore paths in a debug build use F8 at the board. Changes affect the active game and can be saved. Esc returns to the map.
+Save at the board between audiences. One manual 2050 slot and a separate checkpoint immediately before each urgent call. Resume monthly checkpoint replays the latest call from its beginning. Previous 2050 games can be imported from the original desktop user data folder. Old 2027 games use their original slot. Restart to return from that game to 2050. Back up any desktop saves before testing. To explore paths in a debug build use F8 at the board. Changes affect the active game and can be saved. Esc returns to the map.
 
 ## Development
 
