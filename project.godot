@@ -1,0 +1,14 @@
+config_version=5
+[application]
+config/name="The Narrows"
+config/version="0.1.0"
+run/main_scene="res://main.tscn"
+[display]
+window/size/viewport_width=1360
+window/size/viewport_height=820
+window/size/window_width_override=1156
+window/size/window_height_override=697
+window/stretch/mode="canvas_items"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.05,0.09,0.13,1)

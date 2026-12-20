@@ -1,0 +1,17 @@
+# Godot generated cache
+.godot/
+.import/
+export/
+build/
+# Local tools, logs and temporary files
+.vscode/
+.idea/
+*.log
+*.tmp
+*.bak
+# Local user saves and developer diagnostics
+saves/
+test-output/
+# OS metadata
+.DS_Store
+Thumbs.db

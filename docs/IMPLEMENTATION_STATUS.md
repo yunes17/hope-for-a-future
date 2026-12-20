@@ -1,0 +1,2 @@
+# Build 0.1.0
+M0 and M1 are partial. Working scope includes scene startup, one kingdom, 15 prompts including address, a skip route, four opening traits, six cabinet statements, 14 selectable policies, three conditional revisions, staff and order checks, monthly cash, one local save, historical receipts and the April letter. The specification is the eventual target. Numerical changes outside the first quarter are future commitments only.

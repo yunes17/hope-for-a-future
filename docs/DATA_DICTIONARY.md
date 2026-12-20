@@ -1,0 +1,3 @@
+# Schema 1
+Content q maps a stable prompt ID to prompt text and ordered reply strings. Reply indices start at zero. −1 means withheld. Never reorder replies without migration. orders maps a stable code to [title, immediate cost in millions, staff, timing, explanation]. cab rows contain name, ratings and counsel. Rules and objections are in sim/reign.gd.
+Cash and principal use integer thousands. Months store opening cash, receipts, operations, interest, policy outlay, issuance and close, in that order. Journal entries pair code and receipt. Commitments are narrative reminders. Consent contains accepted code IDs. Save lives at user://reign01.json.

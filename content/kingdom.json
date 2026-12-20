@@ -1,0 +1,266 @@
+{
+  "q": {
+    "1": [
+      "What did home sound like when you were small?",
+      [
+        "The first ferry. Our kitchen window rattled when it backed out.",
+        "My aunt counting the till at her cooperative after the shop shut.",
+        "The radio on the kitchen shelf. In Venn it was the last thing we turned off.",
+        "Mother took us on every tour. I remember packing tape better than any house."
+      ]
+    ],
+    "2": [
+      "When you finally had a choice, what did you spend your evenings learning?",
+      [
+        "Bookkeeping. I liked the moment a missing coin turned up.",
+        "How to read a court decision without a dictionary.",
+        "How to find a fault on a circuit board.",
+        "Another language. I wanted to know what the songs were about."
+      ]
+    ],
+    "3": [
+      "When the banks closed in 2009, what did you do that first morning?",
+      [
+        "I stood in line with an envelope of other people's pay slips.",
+        "I helped the branch manager write down who was still owed money.",
+        "I went on local radio and read out the addresses of the branches still open.",
+        "I went home. I had someone to look after."
+      ]
+    ],
+    "4": [
+      "Your first public posting as heir. What could go wrong if you went home early?",
+      [
+        "A whole district could miss payday.",
+        "The night shift could walk out.",
+        "A village would wait another winter for a permit.",
+        "Two delegations could sign different versions of the same agreement.",
+        "The depot would send empty trucks to a flooded town.",
+        "Someone would face an eviction hearing alone.",
+        "A name we promised to protect would go to print."
+      ]
+    ],
+    "5": [
+      "I remember that [object] you kept in your desk. When you saw your signature on it and realized you'd got it wrong, who did you tell first?",
+      [
+        "The person who was going to pay for it.",
+        "The whole team. By then we needed everybody.",
+        "My supervisor. I asked for a day to put it right.",
+        "I told myself it would go away. It didn't."
+      ]
+    ],
+    "6": [
+      "Do you remember the night I told you I was leaving the royal foundation?",
+      [
+        "I asked what it would take for you to stay.",
+        "I drove you to the station. We hardly spoke.",
+        "I thought you were bluffing. I'm sorry."
+      ]
+    ],
+    "7": [
+      "When the foundation came under scrutiny, what did you say to the trustees?",
+      [
+        "We opened our books, even the embarrassing pages.",
+        "I agreed that the next list of trustees would come from the districts.",
+        "I gave the old committee a seat at the table."
+      ]
+    ],
+    "8": [
+      "What did you promise when the microphones were off?",
+      [
+        "That the inland clinics would get power first.",
+        "That the port workers would see a contract before we signed it.",
+        "That I'd tell people what the rescue package actually cost."
+      ]
+    ],
+    "9": [
+      "What do you do when everybody in a room agrees with you?",
+      [
+        "Ask the quietest person what we've missed.",
+        "Ask for five minutes alone with the figures.",
+        "Call someone who voted against us.",
+        "Sometimes I just want to get home before dinner."
+      ]
+    ],
+    "10": [
+      "It's nearly two. After you take the oath tomorrow, who should I call?",
+      [
+        "The people who cared for Mother. They should come in through the front door.",
+        "Nobody yet. Sit here a little longer.",
+        "Someone back home. I want to hear an ordinary voice."
+      ]
+    ],
+    "11": [
+      "Your mother insisted that every letter get an answer in her own handwriting. There are already two hundred upstairs. What do we do tomorrow?",
+      [
+        "Bring me the first pile.",
+        "Ask the clerks what actually reached people.",
+        "Let the offices answer. I'll take the appeals."
+      ]
+    ],
+    "12": [
+      "If I disagree with you in front of the council, what would you like me to do?",
+      [
+        "Tell me there and then.",
+        "Wait until we're alone.",
+        "Use the same channel as everybody else."
+      ]
+    ],
+    "chair": [
+      "“They’ve put her chair at the head of the table tomorrow. Should I have it moved?”",
+      [
+        "Leave it for tonight.",
+        "Move it to the little library. She used to read there.",
+        "Ask Elin. Nobody has asked my sister anything this week."
+      ]
+    ],
+    "family": [
+      "“Who should I put beside you at the oath?” Elin uncaps her pen. “Just tell me about the children first. Protocol can wait.”",
+      [
+        "I have no children. Will you sit with me?",
+        "My daughter Lina is eighteen. Let her decide.",
+        "My son Teo is nine. He can watch from home.",
+        "Lina and Teo will come together."
+      ]
+    ],
+    "address": [
+      "Tal has left a space in the speech. The hospital in Venn is running on backup power. What will you tell the kingdom?",
+      [
+        "My mother gave her word. The cabinet will bring the contract to the chamber.",
+        "The hospital will publish its own account of what it needs.",
+        "Tonight we remember the dead. The government will speak tomorrow."
+      ]
+    ]
+  },
+  "orders": {
+    "I01": [
+      "Sign Venn grid contract",
+      150,
+      3,
+      "Now under existing appropriation and permit",
+      "Three further payments of 150M. Meets pledge, ties up three payments."
+    ],
+    "G01": [
+      "Credit shared meters",
+      120,
+      1,
+      "Now for this quarter by emergency benefit authority",
+      "+4 low-income food affordability for one turn, +3 union trust. Expires unless renewed."
+    ],
+    "E01": [
+      "Issue domestic notes",
+      0,
+      1,
+      "Now, authorized ceiling 600",
+      "Receive 600 principal due t+12. New interest from t+1. Once per authorization."
+    ],
+    "E02": [
+      "Freeze vacant posts",
+      0,
+      1,
+      "Next two quarters by decree",
+      "Reduce payroll 60 each, administration −5 during freeze. No stacking."
+    ],
+    "P01": [
+      "Renew Sela supply",
+      40,
+      2,
+      "Offer now through t2",
+      "Benefit 75, support 60, burden 0. On acceptance secure 60 units t3–10 for 90 extra per quarter. Fee on acceptance only."
+    ],
+    "P02": [
+      "Diversify via Oris",
+      30,
+      2,
+      "Offer now through t2",
+      "Benefit 85, support 70, open tender adds 5. Secure 40 units t3–6 for 70 extra per quarter if accepted. Mutually exclusive with P01."
+    ],
+    "H01": [
+      "Invite Mera to mediate",
+      15,
+      1,
+      "Now, foreign ministry",
+      "Mera accepts if fishing access included. Opens survey talks, domestic critics cost 2 capital."
+    ],
+    "O01": [
+      "Extend the grid pledge",
+      0,
+      1,
+      "Now if unsigned, costs 5 capital",
+      "Greens accept once at trust ≥50, new deadline t5. Conflicts with I01."
+    ],
+    "L01": [
+      "Open contracting bill",
+      0,
+      2,
+      "Committee t2, vote t3",
+      "Cities and Greens aligned. On passage −4 corruption, +5 Oris trust, +1 staff for next procurement review."
+    ],
+    "S01": [
+      "Fund maintenance backlog",
+      80,
+      1,
+      "Now under defense appropriation",
+      "+6 equipment, +5 maintenance. Delays any competing overhaul in the same workshop."
+    ],
+    "N01": [
+      "Verify survey reports",
+      20,
+      1,
+      "One quarter, civilian oversight",
+      "Add an independent source if Mera participates. Otherwise report remains incomplete."
+    ],
+    "M01": [
+      "Publish grid invoices",
+      0,
+      1,
+      "Now if I01 signed or bundled",
+      "+3 legitimacy, −4 contractor trust. Open hearing if a discrepancy exists."
+    ],
+    "R01": [
+      "Install acting grid director",
+      0,
+      1,
+      "Now, costs 4 capital",
+      "Acting director secures one crew next quarter. −4 Energy minister trust."
+    ],
+    "D01": [
+      "Reserve hospital power",
+      35,
+      1,
+      "One quarter, existing emergency mandate",
+      "Protect hospital service, move up to 2 scarce units from industrial use. No extra supply."
+    ]
+  },
+  "cab": [
+    [
+      "Elena Marović, Finance",
+      "88 / 62",
+      "Counts obligations precisely, discounts hardship. “September’s creditors won’t take a promise of cheaper power.”"
+    ],
+    [
+      "Borel Kest, Energy",
+      "74 / 58",
+      "Former engineer, underrates financing risk. “At Venn the spare transformer is already carrying load.”"
+    ],
+    [
+      "Rima Sol, Labor",
+      "79 / 66",
+      "Union mediator, favors formal workers. “A rebate on a bill won’t reach tenants on shared meters.”"
+    ],
+    [
+      "Tarin Vale, Foreign Affairs",
+      "82 / 60",
+      "Patient negotiator, overestimates treaties. “Mera will host us if its fishers have a seat.”"
+    ],
+    [
+      "Adel Renn, Defense",
+      "76 / 57",
+      "Quartermaster, discounts public optics. “Pay the workshops before ordering another fleet.”"
+    ],
+    [
+      "Ina Ser, Justice",
+      "85 / 61",
+      "Former judge, underestimates delay. “Publish the terms before asking the chamber to bind the next government.”"
+    ]
+  ]
+}
