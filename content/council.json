@@ -188,5 +188,96 @@
     "Deputies authorize a 1,200M domestic issue.",
     "",
     106
+  ],
+  "Ice": [
+    "Reopen the ice works",
+    "Cavo",
+    "Fishers are tipping spoiled catches back into the sea. The Crown owns an idle cold store beside the ferry terminal.",
+    "Two quarters of refrigeration protect fishery output and slow food price growth. Port engineers leave the palace works.",
+    35,
+    1,
+    2,
+    3,
+    {
+      "Coast": 1
+    },
+    "The first overnight catch goes into cold storage."
+  ],
+  "Tools": [
+    "Order machine tools",
+    "Venn",
+    "The repair shops are sharing a single lathe. Tal wants a joint purchase for the industrial district.",
+    "A parliamentary appropriation funds a one-quarter installation. Machinery output rises from the following quarter.",
+    95,
+    0,
+    1,
+    3,
+    {
+      "Chamber": 1
+    },
+    "Venn shops take delivery of new machine tools.",
+    "",
+    106
+  ],
+  "Clinics": [
+    "Staff the night clinics",
+    "Venn",
+    "Leda’s senior nurses are covering two wards at once. The hospital has empty posts but no payroll authority.",
+    "Two quarters of funded shifts expand health services. The permanent payroll remains unchanged.",
+    55,
+    0,
+    2,
+    3,
+    {
+      "Inland": 1
+    },
+    "A second night team reports for duty.",
+    "",
+    106
+  ],
+  "Rooms": [
+    "Open the royal guesthouses",
+    "Lyr",
+    "Empty palace rooms stand near a teaching hospital where rural families sleep in the lobby.",
+    "A two-quarter charter reduces rent pressure and supports tourism work. Tomas must cancel court bookings.",
+    20,
+    1,
+    2,
+    3,
+    {
+      "Tomas": -1,
+      "Inland": 1
+    },
+    "Families collect keys to the royal guesthouses."
+  ],
+  "Training": [
+    "Fund apprenticeships",
+    "Daran",
+    "Students are leaving technical school to help pay rent. The college wants a paid placement scheme.",
+    "Two quarters of funded education and technology work. The Assembly must approve the stipends.",
+    48,
+    0,
+    2,
+    3,
+    {
+      "Chamber": 1
+    },
+    "Daran opens paid technical placements.",
+    "",
+    106
+  ],
+  "Freight": [
+    "Prioritise freight sailings",
+    "Cavo",
+    "Summer ferry queues threaten deliveries of factory inputs. The harbour master offers to reserve passenger decks for cargo.",
+    "Protects summer imports and transport output for one quarter. Coastal travellers lose seats.",
+    15,
+    1,
+    1,
+    3,
+    {
+      "Coast": -1
+    },
+    "Freight crews take the early sailing."
   ]
 }

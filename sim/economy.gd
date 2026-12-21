@@ -3,6 +3,25 @@ extends RefCounted
 const WEIGHTS=[28,24,12,12,24]
 var sectors:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/sectors.json"))
 
+var industries:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/industries.json"))
+# Allocate signed integer units by descending remainder. Source order breaks ties.
+static func split_units(amount:int,weights:Dictionary)->Dictionary:
+ var units:Dictionary={}
+ var fractions:Dictionary={}
+ var left:=amount
+ var total:int=weights.values().reduce(add,0)
+ if total==0: return units
+ for key in weights:
+  var numerator:int=amount*int(weights[key])
+  units[key]=floori(float(numerator)/total)
+  fractions[key]=numerator%total
+  left-=units[key]
+ for i in left:
+  var winner=fractions.find_key(fractions.values().max())
+  units[winner]+=1
+  fractions.erase(winner)
+ return units
+
 func initial(first:int=1)->Dictionary:
  var e:Dictionary={"first":first,"reports":[],"history":[],"prices":[10000,10000,10000,10000,10000],"cpi":10000,"inflation":1260,"rate":800,"spread":320,"pay":10000,"real_pay":10000,"food":5500,"housing":4600,"confidence":48,"unemployment":1420,"fx":10000,"reserves":7200000,"domestic":40680000,"foreign":20000000,"growth":160,"annual":82000000,"jobs":{},"demand":{},"capacity":{},"productivity":10000,"receipts":[1600000,1500000,900000,500000,500000],"coupon":0,"rolling":[20500000,20500000,20500000,20500000]}
  for k in sectors:
@@ -41,7 +60,7 @@ func month(e:Dictionary,plan:Dictionary,m:int,shortage:int,draw:int)->void:
  var heat:=1.0 if active(plan,"Tariff",q,2) else 0.0
  var relief:=1.0 if active(plan,"Rebate",q,2) else 0.0
  var grid:=active(plan,"Grid",q-1)
- var route:=1.0 if active(plan,"Ferries",q,1) else (0.95 if m in [7,8] else 1.0)
+ var route:=1.0 if active(plan,"Ferries",q,1) or active(plan,"Freight",q,1) else (0.95 if m in [7,8] else 1.0)
  # Commercial energy contracts are included in the import bill. Strategic
  # reserves on the board only cover emergency loads.
  var imported_power:=60-(10 if grid else 0)
@@ -49,7 +68,7 @@ func month(e:Dictionary,plan:Dictionary,m:int,shortage:int,draw:int)->void:
  var pressure:float=(e.fx-10000)*0.00001
  var old:Array=e.prices
  var target:float=10000+700*heat+1300*gap-200*int(grid)+(e.fx-10000)*0.4
- var prices:Array=[roundi(old[0]*(1.005+pressure+gap*0.04-0.004*int(active(plan,"Water",q,2)))),roundi(old[1]*1.004),roundi(0.5*(old[2]+target)),roundi(old[3]*(1.003+pressure+0.1*(1-route)+gap*0.02)),roundi(old[4]*1.003)]
+ var prices:Array=[roundi(old[0]*(1.005+pressure+gap*0.04-0.004*int(active(plan,"Water",q,2))-0.003*int(active(plan,"Ice",q,2)))),roundi(old[1]*(1.004-0.003*int(active(plan,"Rooms",q,2)))),roundi(0.5*(old[2]+target)),roundi(old[3]*(1.003+pressure+0.1*(1-route)+gap*0.02)),roundi(old[4]*1.003)]
  e.prices=prices
  e.cpi=basket(prices)
  var base:=10000.0/pow(1.126,(13-m)/12.0)
@@ -59,6 +78,8 @@ func month(e:Dictionary,plan:Dictionary,m:int,shortage:int,draw:int)->void:
  e.food=roundi(5500*disposable/prices[0])
  e.housing=roundi(4600*disposable/prices[1])
  var output:Dictionary={}
+ var detail:Dictionary={}
+ var changes:Dictionary={"Fisheries":0.08*int(active(plan,"Ice",q,2)),"Machinery":0.06*int(active(plan,"Tools",q-1)),"Health":0.04*int(active(plan,"Clinics",q,2)),"Tourism":0.03*int(active(plan,"Rooms",q,2)),"Technology":0.02*int(active(plan,"Training",q,2)),"Education":0.035*int(active(plan,"Training",q,2)),"Transport":0.03*int(active(plan,"Freight",q,1))}
  var total:=0
  var exports:=0
  var import_base:=0.0
@@ -68,13 +89,18 @@ func month(e:Dictionary,plan:Dictionary,m:int,shortage:int,draw:int)->void:
   var ceiling:float=e.capacity[k]*(1-r[2]*0.01*(1-route))*(1-r[3]*0.01*outage)
   var demand:float=e.demand[k]*(1.0+0.01*relief*int(k=="Market services"))
   var value:=roundi(minf(ceiling,demand))
+  var children:=split_units(value,industries[k])
+  for child in children:
+   var extra:=roundi(children[child]*float(changes.get(child,0)))
+   detail[child]=children[child]+extra
+   value+=extra
   output[k]=value
   total+=value
   exports+=roundi(5000000*r[4]*0.01*route*value/(r[0]*0.25))
   import_base+=value*r[2]
  var power_bill:=imported_power*10000
  var imports:=roundi(4800000*route*import_base/base_inputs())+power_bill
- e.history.append({"m":m,"domestic_power":domestic_power,"imported_power":imported_power,"power_bill":power_bill,"real":total,"exports":exports,"imports":imports,"cpi":e.cpi,"shortage":shortage,"output":output,"food":e.food,"housing":e.housing})
+ e.history.append({"detail":detail,"m":m,"domestic_power":domestic_power,"imported_power":imported_power,"power_bill":power_bill,"real":total,"exports":exports,"imports":imports,"cpi":e.cpi,"shortage":shortage,"output":output,"food":e.food,"housing":e.housing})
 
 func base_inputs()->float:
  var total:=0.0
@@ -86,6 +112,8 @@ func settle(e:Dictionary,plan:Dictionary,q:int,due:int,fees:int)->Dictionary:
  var last:Array=e.history.slice(-3)
  var real:=0
  var jobs:=0
+ var detail:Dictionary={}
+ var employment:Dictionary={}
  var regional:Dictionary={}
  var output:Dictionary={}
  for k in sectors:
@@ -96,6 +124,12 @@ func settle(e:Dictionary,plan:Dictionary,q:int,due:int,fees:int)->Dictionary:
   var target:float=r[1]*1000*y/(r[0]*0.25)*10000/e.productivity
   e.jobs[k]=roundi(lerpf(e.jobs[k],target,0.35))
   jobs+=e.jobs[k]
+  var weights:Dictionary={}
+  for child in industries[k]:
+   weights[child]=last[0].detail[child]+last[1].detail[child]+last[2].detail[child]
+  if weights.values().reduce(add,0)==0: weights=industries[k]
+  detail.merge(split_units(y,weights))
+  employment.merge(split_units(e.jobs[k],weights))
   var district:String=r[5]
   if not regional.has(district): regional[district]=[0,0]
   regional[district][0]+=y
@@ -136,6 +170,6 @@ func settle(e:Dictionary,plan:Dictionary,q:int,due:int,fees:int)->Dictionary:
  e.confidence=clampi(roundi(48+(e.food-5500)*0.02-(e.unemployment-1420)*0.025+(low_income-10000)*0.006),0,100)
  var income:float=jobs/7722000.0*e.pay*0.0001
  e.receipts=[roundi(1600000*income),roundi(1500000*income*(1+0.002*(e.confidence-48))),roundi(900000*nominal/20500000.0),roundi(500000*imports/5400000.0*e.fx/10000.0),roundi(500000*output.Energy/1640000.0)]
- b.merge({"current":current,"low_income":low_income,"deflator":roundi(10000.0*nominal/real),"q":q,"output":output,"regional":regional,"real":real,"nominal":nominal,"jobs":jobs,"imports":imports,"exports":exports,"cpi":e.cpi,"debt":e.domestic+e.foreign,"balance":b.net-fees,"principal":due,"cash_change":b.net-fees-due+b.issue})
+ b.merge({"detail":detail,"employment":employment,"current":current,"low_income":low_income,"deflator":roundi(10000.0*nominal/real),"q":q,"output":output,"regional":regional,"real":real,"nominal":nominal,"jobs":jobs,"imports":imports,"exports":exports,"cpi":e.cpi,"debt":e.domestic+e.foreign,"balance":b.net-fees,"principal":due,"cash_change":b.net-fees-due+b.issue})
  e.reports.append(b)
  return b

@@ -1,12 +1,19 @@
 extends RefCounted
-const SLOT="user://hope022.json"
+const SLOT="user://hope023.json"
 const Economy=preload("res://sim/economy.gd")
-var model:=Economy.new()
+const Legacy=preload("res://sim/economy022.gd")
+var current:=Economy.new()
+var prior:=Legacy.new()
+var model:RefCounted:
+ get: return prior if s.calibration=="022" else current
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"]
 const SEASONS=["January","April","July","October","December"]
 var headlines: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/gazette.json"))
-var rules: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/council.json"))
-var s: Dictionary={"months":[],"offset":0,"pending":"","schema":2050,"king":"Sam","turn":1,"flags":{},"opinions":{"River":0,"Lantern":0,"Tomas":0,"Elin":0,"Coast":0,"Inland":0,"Chamber":0},"pools":{"Energy":4,"Authority":4,"Cash":2800000},"signed":{},"news":[],"ledger":[],"debug":false}
+var old_rules:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/v022/council.json"))
+var rules:Dictionary:
+ get: return old_rules if s.calibration=="022" else current_rules
+var current_rules:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/council.json"))
+var s: Dictionary={"calibration":"023","months":[],"offset":0,"pending":"","schema":2050,"king":"Sam","turn":1,"flags":{},"opinions":{"River":0,"Lantern":0,"Tomas":0,"Elin":0,"Coast":0,"Inland":0,"Chamber":0},"pools":{"Energy":4,"Authority":4,"Cash":2800000},"signed":{},"news":[],"ledger":[],"debug":false}
 
 func _init()->void:
  s.econ=model.initial()
@@ -32,7 +39,7 @@ func votes()->int:
 func forecast(extra:String="")->Dictionary:
  var plan:Dictionary=s.signed.duplicate()
  if extra!="" and extra in rules and not plan.has(extra): plan[extra]=s.turn
- var result:=model.budget(s.econ,plan,s.turn)
+ var result:=Legacy.budget(s.econ,plan,s.turn) if s.calibration=="022" else Economy.budget(s.econ,plan,s.turn)
  var fees:=0
  for k in plan:
   var r:Array=rules[k]
@@ -53,7 +60,8 @@ func blocked(k:String)->String:
  if r.size()>10 and r[10]!="" and not s.signed.has(r[10]): return "First enact "+rules[r[10]][0]+"."
  if r.size()>11 and votes()<r[11]: return "Only %d of 106 votes secured. Publish the manifests or address regional grievances."%votes()
  if get_var("Authority")<r[5]: return "Insufficient authority. Recover two next quarter."
- if forecast(k).close<1500000: return "Would breach the 1,500M reserve. Seek refinancing or defer."
+ var after:int=forecast(k).close
+ if after<1500000 and after<forecast().close: return "This would deepen a reserve shortfall. Raise cash or defer."
  return ""
 
 func trigger_decree(k:String)->bool:
@@ -79,7 +87,7 @@ func run_months(expected:int,answer:String="")->bool:
  var start:int=2800000 if s.ledger.is_empty() else s.ledger.back()[3]
  while s.months.size()+s.offset<s.turn*3:
   var m:int=s.months.size()+s.offset+1
-  var cost:int=-model.installment(f.net,m)-(f.issue if m%3==0 else 0)+(f.fees+f.due if m%3==0 else 0)
+  var cost:int=-(Legacy.installment(f.net,m) if s.calibration=="022" else Economy.installment(f.net,m))-(f.issue if m%3==0 else 0)+(f.fees+f.due if m%3==0 else 0)
   var before:int=get_var("Energy")
   var supply:int=1+int(get_var("Grid") and s.turn>s.signed.Grid)
   var demand:int=2 if m in [1,2,7,8,12] else 1
@@ -96,7 +104,7 @@ func run_months(expected:int,answer:String="")->bool:
    s.pending="february" if m==1 else "august"
    return true
  if s.turn>=s.econ.first:
-  var report:=model.settle(s.econ,s.signed,s.turn,f.due,f.fees)
+  var report:Dictionary=model.settle(s.econ,s.signed,s.turn,f.due,f.fees)
   if s.econ.confidence<45:
    shift("Chamber",-1)
    s.news.push_front("Household squeeze costs Tal a deputy. Food affordability stands at %.1f."%(s.econ.food*0.01))
@@ -150,6 +158,11 @@ func read_save(path:String)->Dictionary:
  for k in ["news","ledger"]:
   if not v.get(k) is Array: return {}
  if not v.get("turn") is float or v.turn!=floor(v.turn) or v.turn<1 or v.turn>5 or v.ledger.size()!=v.turn-1: return {}
+ v.calibration=v.get("calibration","022" if v.has("econ") else "023")
+ if not v.calibration in ["022","023"]: return {}
+ var archived:bool=v.calibration=="022"
+ var tables:Dictionary=old_rules if archived else current_rules
+ var engine:RefCounted=prior if archived else current
  v.schema=2050
  v.turn=int(v.turn)
  if not v.has("months"):
@@ -169,7 +182,7 @@ func read_save(path:String)->Dictionary:
    if not v[k].get(key) is float or v[k][key]!=floor(v[k][key]): return {}
    v[k][key]=int(v[k][key])
  for k in v.signed:
-  if not rules.has(k) or not v.signed[k] is float or v.signed[k]<1 or v.signed[k]>v.turn or v.signed[k]!=floor(v.signed[k]): return {}
+  if not tables.has(k) or not v.signed[k] is float or v.signed[k]<1 or v.signed[k]>mini(v.turn,tables[k][7]) or v.signed[k]!=floor(v.signed[k]): return {}
   v.signed[k]=int(v.signed[k])
  for item in v.news:
   if not item is String: return {}
@@ -201,7 +214,7 @@ func read_save(path:String)->Dictionary:
   if not v.econ is Dictionary or not v.econ.get("first") is float: return {}
   first=int(v.econ.first)
   if first<1 or first>v.turn+int(v.pending!="") or (first-1)*3<v.offset: return {}
- var econ:=model.initial(first)
+ var econ:Dictionary=engine.initial(first)
  if first>3 and not v.signed.has("Bond"): econ.domestic-=600000
  for i in v.ledger.size():
   var entry:Array=v.ledger[i]
@@ -212,19 +225,19 @@ func read_save(path:String)->Dictionary:
   if q<first:
    if m%3!=0 and row[1]!=50000: return {}
    continue
-  model.month(econ,v.signed,m,maxi(0,row[5]-row[4]-row[3]),row[5])
-  var budget:=model.budget(econ,v.signed,q)
-  var expected:int=-model.installment(budget.net,m)
+  engine.month(econ,v.signed,m,maxi(0,row[5]-row[4]-row[3]),row[5])
+  var budget:=Legacy.budget(econ,v.signed,q) if archived else Economy.budget(econ,v.signed,q)
+  var expected:int=-(Legacy.installment(budget.net,m) if archived else Economy.installment(budget.net,m))
   if m%3==0:
    var entry:Array=v.ledger[q-1]
    var fees:=0
    for k in v.signed:
-    var r:Array=rules[k]
-    if model.active(v.signed,k,q,int(r[6]) if r[6] else 99): fees+=int(r[4])*1000
-   var due:=600000 if q==3 and not model.active(v.signed,"Bond",q) else 0
+    var r:Array=tables[k]
+    if Economy.active(v.signed,k,q,int(r[6]) if r[6] else 99): fees+=int(r[4])*1000
+   var due:=600000 if q==3 and not Economy.active(v.signed,"Bond",q) else 0
    if fees!=entry[1] or due!=entry[2]: return {}
    expected+=fees+due-budget.issue
-   var report:=model.settle(econ,v.signed,q,due,fees)
+   var report:Dictionary=engine.settle(econ,v.signed,q,due,fees)
    if entry[3]-entry[0]!=report.cash_change: return {}
   if row[1]!=expected: return {}
  if v.has("econ") and v.econ!=JSON.parse_string(JSON.stringify(econ)): return {}

@@ -1,4 +1,5 @@
 extends SceneTree
+const Economy=preload("res://sim/economy.gd")
 const Crown=preload("res://sim/crown.gd")
 var failures:=0
 var count:=0
@@ -13,7 +14,7 @@ func _initialize():
  var model=sample.model
  var f=sample.forecast()
  check(f.close==2389800 and f.interest==810200 and f.operations==4600000 and f.revenue==5000000,"opening totals")
- check(model.basket([10000,10000,11000,10000,10000])==10120,"basket shock")
+ check(Economy.basket([10000,10000,11000,10000,10000])==10120,"basket shock")
  var normal=model.initial()
  var outage=model.initial()
  var tariff=model.initial()
@@ -28,7 +29,7 @@ func _initialize():
  check(poor.output.Manufacturing==2562500 and poor.output["Public services"]==base.output["Public services"],"priority and power loss once")
  check(outage.unemployment>normal.unemployment and poor.exports<base.exports and outage.receipts[0]<normal.receipts[0],"output to jobs and tax")
  check(reduced.balance-base.balance==120000 and reduced.low_income<base.low_income and tariff.cpi>normal.cpi,"support pass through")
- check(model.budget(tariff,{"Tariff":1},3).operations==model.budget(tariff,{},3).operations,"expiry")
+ check(Economy.budget(tariff,{"Tariff":1},3).operations==Economy.budget(tariff,{},3).operations,"expiry")
  var slot="user://eco_check_"+str(OS.get_process_id())+".json"
  for mask in 32:
   var g=Crown.new()
@@ -46,7 +47,7 @@ func _initialize():
    check(g.close_turn(q) and g.s.pools.Cash==forecast.close,"forecast")
    var report=g.s.econ.reports.back()
    check(report.cash_change==g.s.pools.Cash-opening and report.cash_change==report.balance+report.issue-report.principal,"cash identity")
-   check(report.real==report.output.values().reduce(model.add,0) and report.nominal==report.current.values().reduce(model.add,0),"sector sums")
+   check(report.real==report.output.values().reduce(Economy.add,0) and report.nominal==report.current.values().reduce(Economy.add,0),"sector sums")
    check(report.debt==40680000+1200000*g.get_var("Notes")-600000*int(q>=3 and not g.get_var("Bond"))+2000*g.s.econ.fx,"debt bridge")
    check(g.save_game(slot),"save "+str(mask)+" "+str(q))
    var restored=g.read_save(slot)

@@ -1,6 +1,10 @@
-# Hope for a Future • 0.2.2
+# Hope for a Future • 0.2.3
 
 Extract to a fresh directory. Import project.godot in Godot 4.8 standard, let the editor finish importing, then press F5. Choose Begin a reign. All play is offline. The Ink source has already been compiled.
+
+## New in 0.2.3
+
+Begin a new reign to use all 18 proposals. In Council meet Elena and Rima during January or April. Return in July or October for their follow-up. Treasury → National economy → Explore 19 industries shows the breakdown. To resume an old campaign use the menu entry for 0.2.2. Those worlds keep their original economics and 12 proposals. Saving uses a separate 0.2.3 slot.
 
 ## The economy
 

@@ -1,0 +1,192 @@
+{
+  "Fuel": [
+    "Release the emergency reserve",
+    "Venn",
+    "The ward has one working generator. The Crown can release fuel today while the transformer is held.",
+    "The inland clinics gain time. The port loses its emergency allocation.",
+    40,
+    1,
+    1,
+    1,
+    {
+      "Inland": 2,
+      "Coast": -1
+    },
+    "Fuel reaches the west wing before nightfall."
+  ],
+  "Port": [
+    "Lift the household hold",
+    "Cavo",
+    "The transformer is impounded at the royal quay. A release order bypasses your uncle’s review.",
+    "The installer can start work. Tomas loses control of the investigation.",
+    65,
+    2,
+    1,
+    2,
+    {
+      "Tomas": -2,
+      "Inland": 1,
+      "Coast": 1
+    },
+    "Cranes lift the Venn transformer off the quay."
+  ],
+  "Grid": [
+    "Commission the substation",
+    "Venn",
+    "A released transformer still needs a crew. Tal seeks a special appropriation for permanent power.",
+    "Needs port release and 106 votes. The second installment follows next quarter.",
+    140,
+    0,
+    2,
+    3,
+    {
+      "Inland": 3,
+      "Chamber": 1
+    },
+    "Assembly funds the Venn installation. Engineers start work.",
+    "Port",
+    106
+  ],
+  "Halls": [
+    "Open both faiths’ halls",
+    "Lyr",
+    "The two congregations operate separate relief networks. The Crown can open royal halls to both.",
+    "Clergy share the keys. Both networks receive supplies for two quarters.",
+    45,
+    2,
+    2,
+    3,
+    {
+      "River": 2,
+      "Lantern": 2
+    },
+    "A single register opens for families of either faith."
+  ],
+  "Ferries": [
+    "Reserve the ferry fleet",
+    "Cavo",
+    "Coastal towns depend on ferries for food. The court wants the vessels for ceremonial travel.",
+    "Coastal households gain priority. The royal household cancels its tour.",
+    55,
+    1,
+    1,
+    4,
+    {
+      "Coast": 3,
+      "Tomas": -1
+    },
+    "Royal ferries return to the public timetable."
+  ],
+  "Audit": [
+    "Publish the manifests",
+    "Lyr",
+    "The same trustee appears on three invoices. Elin wants the ownership register opened.",
+    "The Assembly gains evidence. Tomas will see it as a breach of confidence.",
+    20,
+    1,
+    1,
+    4,
+    {
+      "Chamber": 3,
+      "Elin": 1,
+      "Tomas": -2
+    },
+    "Palace publishes the names behind the shipping contracts."
+  ],
+  "Water": [
+    "Protect inland wells",
+    "Daran",
+    "Heat has left the inland pumps short of electricity. Reassign a Crown engineering unit.",
+    "Two quarters of support improve inland distribution but delay harbour repairs.",
+    50,
+    1,
+    2,
+    3,
+    {
+      "Inland": 2,
+      "River": 1,
+      "Coast": -1
+    },
+    "Engineers restore water to three inland towns."
+  ],
+  "Bond": [
+    "Seek a refinancing vote",
+    "Lyr",
+    "A 600M note falls due in September. Rolling it over keeps cash available and leaves the principal outstanding.",
+    "Requires a majority. Interest rises by 15M each remaining quarter including this one.",
+    15,
+    0,
+    0,
+    3,
+    {
+      "Chamber": -1
+    },
+    "Deputies approve refinancing of the September note.",
+    "",
+    106
+  ],
+  "Levy": [
+    "Business surcharge",
+    "Lyr",
+    "Tal needs revenue to protect the reserve.",
+    "Add 10% to business tax receipts for two quarters. Manufacturers cut new orders.",
+    0,
+    0,
+    2,
+    4,
+    {
+      "Chamber": -1
+    },
+    "Assembly approves temporary business surcharge.",
+    "",
+    106
+  ],
+  "Tariff": [
+    "Reduce energy subsidies",
+    "Venn",
+    "The Treasury pays part of every household bill.",
+    "Save 120M per quarter for two quarters. Higher power bills push up the cost of living.",
+    0,
+    0,
+    2,
+    4,
+    {
+      "Inland": -1
+    },
+    "Households face higher electricity bills.",
+    "",
+    106
+  ],
+  "Rebate": [
+    "Household credit",
+    "Daran",
+    "Food prices are squeezing families on fixed wages.",
+    "Two quarters of relief lift disposable income and local demand.",
+    85,
+    0,
+    2,
+    4,
+    {
+      "Inland": 1
+    },
+    "Households receive a cost of living credit.",
+    "",
+    106
+  ],
+  "Notes": [
+    "Issue domestic notes",
+    "Lyr",
+    "The reserve cannot cover another year of deficits.",
+    "Borrow 1,200M this quarter. Interest begins next quarter at the current policy rate plus spread. Principal matures beyond the scenario.",
+    0,
+    0,
+    1,
+    4,
+    {
+      "Chamber": -1
+    },
+    "Deputies authorize a 1,200M domestic issue.",
+    "",
+    106
+  ]
+}

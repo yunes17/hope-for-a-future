@@ -1,3 +1,9 @@
+# Hope for a Future • 0.2.3
+
+The 2050 year now has 18 proposals, a 19-industry breakdown of nine sectors, two linked ministerial audiences and dated session transitions. Fiscal recovery measures are evaluated by the change in cash. The ending always includes Elin. Static economic calls use the script type. Calibration 022 is frozen for earlier economic saves. The current slot is hope023.json with a separate checkpoint. See docs/architecture/CRISIS.md and ECONOMY.md. Earlier entries are historical.
+
+Added tests/recovery.gd, including the unmodified synthetic Q3 fixture written by 0.2.2. Test with tools/test.sh or tools/test.ps1. GUI rendering and real player saves remain unverified. Independent household and corporate ledgers and income/expenditure GDP audits are still future work.
+
 # Hope for a Future • 0.2.2
 
 Added a nine-sector monthly economic model and quarterly public accounts, four fiscal proposals, linked price and employment effects, Treasury screens and household callbacks. Fixed integer division in save validation and the alignment enum in the map. See docs/architecture/ECONOMY.md. Current financial rules supersede the older fixed deficit. The new save slot imports older 2050 campaigns and retains historical receipts.

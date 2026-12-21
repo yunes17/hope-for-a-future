@@ -1,0 +1,11 @@
+{
+ "Agriculture":[8200000,1120,15,20,12,"Daran"],
+ "Manufacturing":[16400000,1420,45,75,34,"Venn"],
+ "Construction":[6560000,620,25,45,2,"Venn"],
+ "Market services":[20500000,2010,12,30,12,"Lyr"],
+ "Energy":[6560000,290,60,90,6,"Venn"],
+ "Mining":[4100000,270,20,70,12,"Daran"],
+ "Transport":[8200000,740,40,65,12,"Cavo"],
+ "Public services":[8200000,950,10,35,0,"Lyr"],
+ "Technology":[3280000,302,30,55,10,"Lyr"]
+}

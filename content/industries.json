@@ -1,0 +1,11 @@
+{
+ "Agriculture":{"Crops":80,"Fisheries":20},
+ "Manufacturing":{"Food processing":25,"Steel":20,"Machinery":25,"Chemicals":15,"Defence industry":15},
+ "Construction":{"Building":70,"Materials":30},
+ "Market services":{"Banking":25,"Retail":50,"Tourism":25},
+ "Energy":{"Electricity":60,"Hydrocarbons":40},
+ "Mining":{"Mining":100},
+ "Transport":{"Transport":100},
+ "Public services":{"Health":55,"Education":45},
+ "Technology":{"Technology":100}
+}

@@ -1,0 +1,5 @@
+# 0.2.3 validation
+
+Godot 4.8 standard on Linux, headless. The full run includes 80,567 foundation checks, 1,555 original prologue checks, legacy scene smoke checks, 947 current campaign checks, 27 origin paths with migration checks, 1,016 economic checks and 548 checks of fiscal recovery, preserved calibration, industrial reconciliation and narrative behavior. The separate script checks elevated static_called_on_instance, integer_division and int_as_enum_without_cast to errors.
+
+The original Q3 fixture had 107 votes. With no new measure the projection was 1,059.943M. Levy produced 1,152.038M, Tariff 1,179.943M, Bond 1,644.943M and Notes 2,259.943M. All four pass when considered separately. A separate low-cash case confirms that both financing routes remain eligible below the floor. Unfunded spending is still blocked. The suite checks an unknown calibration, imports an old snapshot while current tables differ, and resumes its August checkpoint. No real desktop saves, pixel rendering or Windows export were tested.

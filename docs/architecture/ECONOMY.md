@@ -1,4 +1,4 @@
-# Economic simulation in 0.2.2
+# Economic simulation in 0.2.3
 
 The accounting unit is one thousand crowns. The UI divides by 1,000 for millions. Rates and index changes use basis points. Employment is stored in persons. The new engine is a deterministic 2050 scenario calibration with a twelve-month horizon. All parameters describe fictional Varenna.
 
@@ -16,7 +16,9 @@ Tax bases for the next session respond to employment and pay, confidence, nomina
 
 ## Saves and verification
 
-The separate hope022.json slot and its .auto checkpoint preserve the earlier save files. The nested econ.first value identifies the first full quarter covered by the new model. Earlier paid quarters retain their original ledger. For a pending legacy audience, finish the outstanding quarter under its signed 150M ordinary deficit and start the economy at the next boundary. Historical prices and industry data are unavailable for old turns. New indicators start from scenario benchmarks. The loader replays each modeled month and checks the stored reports, fees, redemption and cash. Do not change the calibration without versioning that replay. The two previous release names in the menu only identify import sources.
+Use user://hope023.json for manual games and its .auto sibling for interruptions. Calibration 023 is the model in sim/economy.gd with sectors, industries and council tables under content/. Before changing a released coefficient, copy the current implementation and tables to a new immutable archive, dispatch prior calibrations to them and add a new version ID for new games. The loader rejects unknown versions. Saves with econ but no calibration predate this protocol and use 022. They replay and continue with sim/economy022.gd and content/v022, including the original twelve decisions. Saves without econ retain their old financial records. A mid-quarter import completes the outstanding quarter at its original terms. All new entries and balances are checked on restore.
+
+For 023 the nine sectors allocate output and jobs across nineteen industries by the opening weights in industries.json, using largest remainders. Ice works, training, clinics, guesthouses and freight affect the corresponding industries while active. Machine tools raise productive output after installation. Parent production incorporates increments once before employment, taxes and trade. The register reconciles to each parent, never adding children to parent GDP. These are industrial estimates using parent constraints. They are not nineteen independent firm simulations.
 
 Tests in tests/economy.gd exercise 32 combinations, pure previews, the 101.2 basket fixture, forecasts, taxes, power priority, expiration, financing, September and corrupt reports. Run tools/test.sh or tools/test.ps1 from the project. Full campaign and migration suites are also required.
 

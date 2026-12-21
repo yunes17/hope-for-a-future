@@ -1,23 +1,25 @@
-# Hope for a Future • 0.2.1
+# Hope for a Future • 0.2.3
 
-The 2050 campaign now uses quarterly planning with monthly simulation and two interruptible Ink audiences. Read docs/architecture/HYBRID.md for rules and migration. The previous release notes below describe the starting point.
+## Current entry points
 
-# 2050 crisis
+Start at main.tscn and court.gd for presentation. sim/crown.gd owns the campaign and delegates to the appropriate economic model. Read ECONOMY.md for quantities, fiscal rules and the calibration protocol. The original game is isolated in legacy.tscn. Earlier design snapshots in the vision folder are historical where they conflict with the 2050 scenario.
 
-The current scene uses court.gd. It inherits visual helpers from main.gd. The original scene is legacy.tscn. The independent model in sim/crown.gd resolves a four-quarter crisis. A year-end assessment closes the preview. This model is a separate, deliberately compact economy. Future work should reconcile it with the old detailed order planner before extending the campaign.
+## The year
 
-## Constitutional settlement
+January opens on the morning after the funeral. The king signs his proclamation, meets Tomas and takes the oath. The board is a quarterly planning session. January and July close before calls in February and August respectively. Those calls interrupt the clock. Their decisions affect the following month posting. March closes before the April hearing, June before July relief, September before October accounts and December before the confidence vote. The final message from Elin is unconditional. A palace coup takes precedence over all family variants.
 
-The unitary state has one lawmaking Assembly. The king exercises direct executive powers over Crown emergency stores, ports, royal engineers and household records. The cabinet seeks 106 votes for borrowing and supplementary appropriations. The 112-seat coalition opens with 109 reliable votes on this package. The chamber counter modifies that base. The absolute difference between territorial opinions and the difference between faith opinions each reduce the count. Confidence below 106 removes Tal. A defeated cabinet, Tomas at 4 or more and hostile Elin allow a palace coup. Otherwise a funded grid and faith gap no greater than one secure the settlement. These are scenario rules for a fictional charter.
+One government administers all four districts. The king can issue orders concerning the royal household, stores, port, engineers and estates. Tal needs 106 votes out of 210 for parliamentary measures. The coalition has 112 seats with a starting estimate of 109 votes. The chamber counter modifies the estimate, and gaps between faiths and between territorial interests subtract support. Below 106 in December Tal falls. If Tomas has at least four influence points and Elin is hostile, the player also loses the Crown. Separate annual outcomes distinguish the grid settlement from a fragile majority.
 
-## Ink and state
+## Treasury
 
-Godot loads the compiled Ink JSON with InkGD. Each audience starts a fresh knot. Winter, study, spring, summer and autumn are common milestones. Quay and bedside are optional winter calls. Choices converge within each audience. Use GetVar("Authority") for integer values, including 0 or 1 for flags and enacted measures. SetFlag("copy", true) records a boolean. Shift("Elin", 2) adjusts a bounded integer. TriggerDecree("Fuel") calls the same authority, reserve and eligibility checks as the dossier. Bindings are lookahead unsafe. Only use side effects in explicit choice bodies. The winter Fuel offer is guaranteed affordable by the opening state. Add conditional rejection dialogue if moving it later.
+Opening cash is 2,800M. Opening receipts of 5,000M less 4,600M operations and 810.2M debt interest produce a 410.2M ordinary deficit. The 1,500M reserve protects against worsening cash. An otherwise lawful proposal can proceed if projected cash reaches the floor or is at least as high as the current forecast. The shortfall and vote penalties remain until resolved. The rule compares incremental cash, including refinancing, instead of classifying orders by name.
 
-State contains flags, opinions, pools, signature dates, news and quarterly ledger rows. Authority starts at four and recovers two to a cap of six. Cash uses integer thousands of crowns. Income 5,000M less operations 4,600M and interest 550M leaves a baseline quarterly gap of 150M. September redeems 600M unless refinanced. Existing obligations can breach the reserve and cost support. New discretionary measures must protect it. This slice does not model a full bond market or a dynamic economy.
+## Content
 
-## Data
+The scene starts a fresh Ink knot per audience. GetVar reads state. SetFlag, Shift and TriggerDecree use the session bridge. The winter and spring council can launch ministers. In summer or autumn return_visit follows up on the recorded commitment. Regenerate content/reign.json after editing reign.ink. The compiled story runs offline.
 
-content/council.json maps stable ordinance IDs to arrays in this order. Title, district, underlying problem, advice, quarterly millions, authority cost, duration in quarters (zero through year end), latest enactment quarter, counter changes, headline, optional prerequisite and optional vote threshold. Immediate opinion changes persist. Duration controls cash payments. content/gazette.json contains systemic news. content/lexicon.json supplies the Codex and inline hints. Ink sources and compiled JSON must be kept in sync.
+content/council.json entries contain stable ID, then an array of title, district, problem, advice, quarterly cost in millions, authority, billing duration, last eligible quarter, opinion effects, headline, optional prerequisite and vote threshold. Selected long-lived project effects can outlast payments. Keep these amounts separate from policy-induced operating expenses. Preserve content IDs and the archived v022 directory.
 
-The 2050 save is user://crown2050.json. Only completed scenes are persisted. It is separate from user://reign01.json. A 2027 receipt is never reinterpreted as a 2050 decree. No cross-campaign conversion. Test snapshots are synthetic. The debug inspector can simulate skipped quarters without their audiences for testing.
+## Persistence
+
+Manual save is user://hope023.json. Interrupt checkpoint is user://hope023.json.auto. The menu can open hope022.json and its checkpoint without writing to either. Older economic worlds retain balance 022 when continued and re-saved. New campaigns use 023. Pre-economic files without econ use the older ledger until the next full quarter. The 2027 game retains its own slot.

@@ -1,8 +1,8 @@
 # Working on Hope for a Future
 
 ## Start here
-1. Read docs/development/CURRENT_STATE.md and docs/architecture/CRISIS.md first. Older 2027 plans apply only to legacy work.
-2. Read docs/architecture/ENGINE.md and the relevant mechanics page.
+1. Read docs/development/CURRENT_STATE.md, docs/architecture/CRISIS.md and docs/architecture/ECONOMY.md first. Older 2027 plans apply only to legacy work.
+2. See docs/architecture/ENGINE.md only for historical 2027 internals. Keep released calibration versions immutable.
 3. Consult docs/vision/NARROWS_MASTER_V4.md for the authoritative creative design. Its original release timeline and implementation snapshot are historical. The development backlog tracks actual progress.
 4. Inspect the live repository and run tools/test.sh (or tools/test.ps1 on Windows) before modifying a completed system.
 
