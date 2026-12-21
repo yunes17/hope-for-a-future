@@ -18,5 +18,8 @@
     "any": [
       "war_motion"
     ]
+  },
+  "Stores": {
+    "start": 4
   }
 }

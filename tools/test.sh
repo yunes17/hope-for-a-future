@@ -25,3 +25,4 @@ run_check --headless --script tests/economy.gd
 run_check --headless --script tests/recovery.gd
 run_check --headless --script tests/loyalty.gd
 run_check --headless --script tests/state_council.gd
+run_check --headless --resolution 784x473 --script tests/briefing.gd

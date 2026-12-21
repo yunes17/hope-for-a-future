@@ -7,6 +7,7 @@
 4. Inspect the live repository and run tools/test.sh (or tools/test.ps1 on Windows) before modifying a completed system.
 
 ## Campaign direction
+- Read docs/architecture/BRIEFING.md. Keep separate decree and Assembly portfolios. Introduce a problem before asking for a decision. Distinguish confidence from support for a bill. District reports must reconcile to the current ledger.
 - Read docs/architecture/STATE_COUNCIL.md before changing politics. Keep the rival state, negotiated peace, war victory and defeat, economic collapse, civil war and economic powerhouse as major campaign paths. Preserve parallel consequences for government and family. Require a credible chain of events and actionable warnings before severe outcomes.
 - Preserve political alternatives to war, independent parliamentary approval for new spending and the existing family rules. Treat the December review as the boundary of the prototype. The long-term vision remains open-ended.
 

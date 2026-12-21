@@ -166,13 +166,17 @@ By two you’re back in the study. Iven Tal, the prime minister, has brought a c
 “Your mother used to feed me on days like this. I thought somebody should remember to feed you.”
 He unfolds the division list. His coalition has 112 of the Assembly’s 210 seats. Six names are circled.
 “Those six represent ferry towns. If we send fuel inland, they want to know which sailings they’ll lose.”
-“The palace controls the ports and emergency stores. Your seal will get fuel to Venn today. The engineers can draw up a proposal for the Assembly once the transformer leaves the quay.”
+He turns over the sheet. Leda’s transfer list is clipped to the back. Three names, three hospital numbers. In the margin, in smaller writing, someone has asked whether a father can ride in the ambulance.
+“Can he?”
+Tal looks at the list. “I don’t know. Shall we ask her?”
+You nod. It takes two calls to get through. “We can take him,” Leda says. “I’d rather keep them both here. Give me enough diesel to get through the winter and I can take all three names off that list.”
+Tal moves his sandwich off the order. “Forty million for delivery. It’s your depot, so your seal is enough. That leaves the coast without its emergency allocation. We can hear from the harbour first if you like. Just give the driver his orders before January closes.”
 + [“Open the emergency stores today.”  •  40M and 1 authority]
     ~ TriggerDecree("Fuel")
     Tal calls the duty officer. “Get a driver to the depot. I have the king’s order.”
     -> END
 + [“Bring the other claims on those stores to my desk first.”]
-    “I’ll send the district reports up with the ledger. The nurses will need an answer before we close the quarter.”
+    “I’ll leave the order in the health file with your other decrees. I’ll tell Leda we’re checking the ferry timetable.”
     -> END
 
 === spring ===

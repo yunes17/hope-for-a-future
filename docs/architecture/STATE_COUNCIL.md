@@ -1,5 +1,7 @@
 # State Council and the 2050 settlement
 
+See BRIEFING.md for the current vote calculations, portfolio navigation, district data and migration rules.
+
 The player governs with a cabinet, an elected Assembly and personal powers over the royal household and emergency stores. The first year ends in December. Future campaigns may continue from a stable settlement, diplomatic accord or economic success. The current build does not simulate 2051.
 
 ## Political calendar

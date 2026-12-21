@@ -1,14 +1,16 @@
-# Hope for a Future • 0.2.5
+# Hope for a Future • 0.2.6
 
 Extract to a fresh directory. Import project.godot in Godot 4.8 standard, let the editor finish importing, then press F5. Choose Begin a reign. All play is offline. The Ink source has already been compiled.
 
-## New in 0.2.5
+## New in 0.2.6
 
-Start a new reign and choose **A committee afternoon** on the map. Return to the Council before closing each season. In April, meet the foreign minister about neighbouring Karsin. July decides whether a dispute over survey rights can be settled peacefully. In October the cabinet may need to manage a war or a blockade at home.
+Choose **Briefing** to read the national outlook. Click any map pin for its district report. In **Council**, hear the cabinet or select **Royal decrees** or **Assembly** and then a portfolio. Open a file to read the background. Choose **Read cost and terms** when ready. Close votes may qualify for a public hearing. See docs/architecture/BRIEFING.md for the rules and assumptions.
+
+In January open Council and choose **A committee afternoon**. Return to the Council before closing each season. In April, meet the foreign minister about neighbouring Karsin. July decides whether a dispute over survey rights can be settled peacefully. In October the cabinet may need to manage a war or a blockade at home.
 
 The Treasury tracks the peacetime growth target. The Gazette remembers political agreements. The December review combines the economy, foreign affairs and confidence vote. This release still covers one year. For exact outcome rules see docs/architecture/STATE_COUNCIL.md, which contains spoilers.
 
-The 20 proposals appear as circumstances change. Check the Cavo manifest, release the transformer and fund Venn early enough to finish both construction quarters. The maternity wing can then go to a vote. Elin helps during the February emergency. The autumn council offers a decision on Assembly security. You can continue a 0.2.4 or 0.2.3 save without overwriting it. In Council meet Elena and Rima during January or April. Return in July or October for their follow-up. Treasury → National economy → Explore 19 industries shows the breakdown. To resume an old campaign use the menu entry for 0.2.2. Those worlds keep their original economics and 12 proposals. Saving uses a separate 0.2.5 slot.
+The 21 proposals appear as circumstances change. Check the Cavo manifest, release the transformer and fund Venn early enough to finish both construction quarters. The maternity wing can then go to a vote. Elin helps during the February emergency. The autumn council offers a decision on Assembly security. You can continue a 0.2.5, 0.2.4 or 0.2.3 save without overwriting it. In Council meet Elena and Rima during January or April. Return in July or October for their follow-up. Treasury → National economy → Explore 19 industries shows the breakdown. To resume an old campaign use the menu entry for 0.2.2. Those worlds keep their original economics and 12 proposals. Saving uses a separate 0.2.6 slot.
 
 ## The economy
 
@@ -16,7 +18,7 @@ Choose Treasury, then National economy or Revenue, spending and debt. The Counci
 
 ## Playing the 2050 crisis
 
-Join Elin in the kitchen the morning after the funeral, sign the proclamation, resolve the dispute over the freight slip and hear the prime minister. Gold names offer hover definitions. The Codex is always available during the story. On the map choose a district, read its petition, and open a dossier. The hospital and quay also have optional calls in winter. A check identifies a district with an enacted measure. The Council shows available and enacted proposals. A royal seal or successful vote enacts a measure immediately. Close the quarter to run monthly accounts. Answer urgent calls in February and August to resume the clock. Treasury shows forecasts and cash history. The Gazette explains political divisions. Review the final confidence vote in December.
+Join Elin in the kitchen the morning after the funeral, sign the proclamation, resolve the dispute over the freight slip and hear the prime minister. Gold names offer hover definitions. The Codex is always available during the story. On the map choose a district, read the district report, then choose an institution and portfolio. The hospital and quay also have optional calls in winter. A check identifies a district with an enacted measure. The Council shows available and enacted proposals. A royal seal or successful vote enacts a measure immediately. Close the quarter to run monthly accounts. Answer urgent calls in February and August to resume the clock. Treasury shows forecasts and cash history. The Gazette explains political divisions. Review the final confidence vote in December.
 
 Save at the board between audiences. One manual 2050 slot and a separate checkpoint immediately before each urgent call. Resume monthly checkpoint replays the latest call from its beginning. Previous 2050 games can be imported from the original desktop user data folder. Old 2027 games use their original slot. Restart to return from that game to 2050. Back up any desktop saves before testing. To explore paths in a debug build use F8 at the board. Changes affect the active game and can be saved. Esc returns to the map.
 

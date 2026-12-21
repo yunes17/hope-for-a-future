@@ -30,5 +30,20 @@
     "War with Karsin begins in East Sound. The Assembly releases the first 180M.",
     "",
     106
+  ],
+  "Stores": [
+    "Release naval depot stocks",
+    "Cavo",
+    "The fleet lacks reserve stores for the October lift.",
+    "Transfer two units for 45M and one authority. Coastal standing falls by one. A separate fleet order sends the convoy.",
+    45,
+    1,
+    1,
+    4,
+    {
+      "Coast": -1
+    },
+    "Royal depot releases two units for the emergency reserve.",
+    "Passage"
   ]
 }

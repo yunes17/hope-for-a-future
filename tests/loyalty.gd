@@ -66,9 +66,11 @@ func run()->void:
  for key in ["Notes","Port","Grid"]:
   check(g.trigger_decree(key),"pass "+key)
  for q in [1,2,3]:
-  ui.board()
-  check(shown(ui,title)==(q==3),"map quarter "+str(q))
-  ui.council()
+  ui.district("Venn")
+  check(not shown(ui,title),"district opens on context")
+  ui.council("Assembly","Health","Venn")
+  check(shown(ui,title)==(q==3),"district portfolio "+str(q))
+  ui.council("Assembly","Health")
   check(shown(ui,title)==(q==3),"council quarter "+str(q))
   check(g.revealed("Freight")==(q==3),"summer only")
   if q<3:

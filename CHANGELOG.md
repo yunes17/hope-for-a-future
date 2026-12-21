@@ -1,3 +1,9 @@
+# Hope for a Future • 0.2.6
+
+Read docs/architecture/BRIEFING.md. This release separates royal and parliamentary business, introduces portfolio navigation, context pages, national and district reports, bill-specific voting, public hearings and an emergency naval depot decree. The engine selection warnings were corrected at both sites. Current slot is hope026.json. A synthetic 0.2.5 save resumed with unchanged accounts. The completed test save retained its 101 votes and confidence defeat.
+
+Godot 4.8 headless checks include 135 briefing checks, 75 family and eligibility checks, 154 state council checks and 1,016 economic checks. No Windows visual inspection. Next playtest whether first-time players understand the political forecast, identify the right portfolio and can explain the costs before acting.
+
 # Hope for a Future • 0.2.5
 
 Six conditional audiences connect the Assembly, ministers, faith councils and district grievances to a dispute with Karsin. Drafting a war motion reveals a separate vote. December can combine a foreign victory or defeat, ceasefire or settlement with a domestic crash, civil war, economic powerhouse or ordinary conditions and the constitutional result. Read docs/architecture/STATE_COUNCIL.md before editing. The 2050 scenario remains a four-quarter prototype.

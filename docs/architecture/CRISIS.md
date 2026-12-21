@@ -1,4 +1,6 @@
-# Hope for a Future • 0.2.5
+# Hope for a Future • 0.2.6
+
+See BRIEFING.md for the current vote calculations, portfolio navigation, district data and migration rules.
 
 Read STATE_COUNCIL.md for the new political calendar, foreign policy, economic outcomes and civil war. These rules supplement the original crisis.
 
@@ -10,7 +12,7 @@ Start at main.tscn and court.gd for presentation. sim/crown.gd owns the campaign
 
 January opens on the morning after the funeral. The king signs his proclamation, meets Tomas and takes the oath. The board is a quarterly planning session. January and July close before calls in February and August respectively. Those calls interrupt the clock. Their decisions affect the following month posting. March closes before the April hearing, June before July relief, September before October accounts and December before the confidence vote. The final message from Elin is unconditional. During a military takeover Elin calls with news of the certified vote.
 
-One government administers all four districts. The king can issue orders concerning the royal household, stores, port, engineers and estates. Tal needs 106 votes out of 210 for parliamentary measures. The coalition has 112 seats with a starting estimate of 109 votes. The chamber counter modifies the estimate, and gaps between faiths and between territorial interests subtract support. Below 106 in December Tal falls. Only granting General Varo sole access control in the optional autumn audience and then losing confidence causes a military coup. Skipping the audience leaves the Speaker in control. Family opinions never determine loyalty. Separate annual outcomes distinguish the grid settlement from a fragile majority.
+One government administers all four districts. The king can issue orders concerning the royal household, stores, port, engineers and estates. Tal needs 106 votes out of 210 for parliamentary measures. The coalition has 112 seats with a starting estimate of 109 votes. The chamber counter modifies confidence. Large territorial and faith gaps reduce it. Bills can attract additional independent support. Below 106 in December Tal falls. Only granting General Varo sole access control in the optional autumn audience and then losing confidence causes a military coup. Skipping the audience leaves the Speaker in control. Family opinions never determine loyalty. Separate annual outcomes distinguish the grid settlement from a fragile majority.
 
 ## Treasury
 
@@ -30,4 +32,4 @@ content/council.json entries contain stable ID, then an array of title, district
 
 ## Persistence
 
-Manual save is user://hope025.json. Interrupt checkpoint is user://hope025.json.auto. The menu can open hope024.json, hope023.json, hope022.json and their checkpoints without writing to either. Older economic worlds retain balance 022 when continued and re-saved. New campaigns use 023. Pre-economic files without econ use the older ledger until the next full quarter. The 2027 game retains its own slot.
+Manual save is user://hope026.json. Interrupt checkpoint is user://hope026.json.auto. The menu can open hope025.json, hope024.json, hope023.json, hope022.json and their checkpoints without writing to either. Older economic worlds retain balance 022 when continued and re-saved. New campaigns use 023. Pre-economic files without econ use the older ledger until the next full quarter. The 2027 game retains its own slot.

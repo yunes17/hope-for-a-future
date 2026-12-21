@@ -19,6 +19,7 @@ try {
     Invoke-GodotCheck @("--headless", "--script", "tests/recovery.gd")
     Invoke-GodotCheck @("--headless", "--script", "tests/loyalty.gd")
     Invoke-GodotCheck @("--headless", "--script", "tests/state_council.gd")
+    Invoke-GodotCheck @("--headless", "--resolution", "784x473", "--script", "tests/briefing.gd")
 }
 finally {
     Pop-Location
