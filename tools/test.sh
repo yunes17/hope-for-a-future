@@ -29,3 +29,5 @@ run_check --headless --script tests/state_council.gd
 run_check --headless --resolution 784x473 --script tests/briefing.gd
 run_check --headless --script tests/cabinet.gd
 run_check --headless --script tests/panel_bounds.gd
+run_check --headless --script tests/dispatches.gd
+run_check --headless --script tools/check_handoff.gd

@@ -1,7 +1,10 @@
-# Persistence
+# Save and replay work
 
-0.1.1 keeps user://reign01.json and schema 1. Actual path is Godot's per-user data location. The legacy reader checks types, answer bounds, valid order IDs, month chain, original posted terms, receipt alignment and cash/debt totals. A malformed save returns false without swapping the live session. The writer checks the proposed state before writing a sibling .tmp, rereads and validates it before renaming. The UI still has one manual slot and no rotating recovery.
+Read [manual section 11](../../GAME_RULES_AND_ENGINE.md) for the slot names and compatibility contract. The active slot is Crown.SLOT, and court.menu lists imports. Keep release, schema, calibration and politics versions distinct.
 
-The reference fixture cases in tests/fixtures/q1_baseline.json were captured from the original 0.1.0 gameplay. A compatibility test round trips their inputs and outputs. The owner's real save was not supplied and cannot be directly tested.
+1. Reproduce with a disposable path. Identify whether the problem is missing menu discovery, a failed temporary write, read_save returning an empty dictionary or an incorrect resume scene. Never replace active state until validation succeeds.
+2. Inspect turn, offset, months, pending, ledger and econ.first before blaming a numeric mismatch. Verify the first divergent month, its signed policy dates, special payments and quarter-close report.
+3. Financial changes require an immutable copy of the previous equations and every table they use, an explicit new calibration for new play, and replay tests for both. Adding a purely optional new ID may leave existing receipts unchanged. Demonstrate it with an original fixture.
+4. Compare after resaving. Confirm an old file remains untouched, interrupted calls restart at the prompt and the next valid action survives. Never relax validation solely to make one save pass.
 
-Next migration must be non-destructive. A draft remains at January with its exact unsigned selections. A completed March run loads at April with cash/debt and Q1 receipts intact. Recover order commitments from accepted code semantics, never charge the prose reminders as an additional payment. Keep the source until the migrated save has been validated and reloaded. Never replace a corrupt save with a new campaign without an explicit choice.
+Fixtures are under tests/fixtures. The original 2027 loader is io/legacy_save.gd. Historical information is preserved under docs/archive.

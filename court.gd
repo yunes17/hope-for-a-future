@@ -5,6 +5,7 @@ const Map=preload("res://province.gd")
 var realm:=Crown.new()
 var ink:InkStory
 var lex:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/lexicon.json"))
+var cables:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/cables.json"))
 var chapter:String
 var region:String="Venn"
 var story_text:String=""
@@ -33,6 +34,8 @@ func menu():
  if FileAccess.file_exists(save_path): btn(v,"Continue  •  2050",resume)
  if FileAccess.file_exists(save_path+".auto"): btn(v,"Resume monthly checkpoint",resume.bind(save_path+".auto"))
  for suffix in ["",".auto"]:
+  var previous_slot="user://hope027.json"+suffix
+  if FileAccess.file_exists(previous_slot): btn(v,"Continue 0.2.7 "+("checkpoint" if suffix else "reign"),resume.bind(previous_slot))
   var preceding="user://hope026.json"+suffix
   if FileAccess.file_exists(preceding): btn(v,"Continue 0.2.6 "+("checkpoint" if suffix else "reign"),resume.bind(preceding))
   var recent="user://hope025.json"+suffix
@@ -50,7 +53,7 @@ func menu():
  if FileAccess.file_exists(prior.path_join("reign01.json")): slot=prior.path_join("reign01.json")
  if FileAccess.file_exists(slot): btn(v,"Open original 2027 save",legacy)
  btn(v,"Exit",get_tree().quit)
- line(v,notice if notice else "0.2.7    /    F11 toggles full screen in a separate window",17,MUTED)
+ line(v,notice if notice else "0.2.8    /    F11 toggles full screen in a separate window",17,MUTED)
 
 func legacy():
  clear()
@@ -301,11 +304,12 @@ func briefing():
  elif ended:
   line(external,realm.outcome(),19)
  else:
-  var cable=["Background   •   Karsin also claims the survey waters. The ministry has no confirmation of a closure.","Confirmed   •   A Karsin patrol boarded a fishing boat. The survey lane is still open.","Confirmed   •   Buoys across the survey lane. Passenger ferries retain access.","No new incident has been reported."][realm.s.turn-1]
-  if realm.get_var("Passage"): cable="Confirmed   •   Hostilities with Karsin. Parliament authorised two payments of 180M."
-  elif realm.get_var("accord") or realm.get_var("standstill"): cable=realm.foreign_result()
-  elif realm.get_var("mera"): cable+=" Mera has agreed to host talks."
-  line(external,cable,19)
+  var dispatch:=realm.dispatch_id()
+  if dispatch!="":
+   var cable:Array=cables[dispatch]
+   line(external,cable[0],18,GREEN)
+   line(external,"“"+cable[1]+"”",19)
+  else: line(external,"No new dispatch this session.",19,MUTED)
   line(external,"Defence staff   /   Assessment",24,GOLD,true)
   line(external,"Patrol refit   •   "+("Complete" if realm.get_var("refit") else "No refit recorded"),19)
   var outlook:=realm.reserve_outlook()

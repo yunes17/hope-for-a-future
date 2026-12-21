@@ -1,11 +1,52 @@
-> Historical 2027 material. For the current 2050 game see CURRENT_STATE.md and ../architecture/CRISIS.md.
+# Verification playbook
 
-# Running and extending tests
-All headless tests run with Godot 4.8 and no account or network. Use tools/test.sh or tools/test.ps1 (pass the executable path if Godot is not in PATH). Run tests in the project root. The test files create synthetic local saves at names prefixed narrows_foundation_test_ or narrows_smoke_test_ plus process ID; they never target the normal game slot.
+Run from the directory containing project.godot using Godot 4.8 standard. No editor plugin or online service is needed to play. Substitute an absolute Godot path or set GODOT in Bash. On Windows pass the console binary to the PowerShell runner.
 
-- foundation.gd: no scene instance. Frozen content/answer indices, baseline digest over all 16,384 order subsets, nine labeled fixtures, independent monthly and quarterly arithmetic, preview and candidate immutability, save round trips, invalid data rejection.
-- prologue.gd: graph connectivity, reachable choices and valid legacy answer indices, every edge in a real route, reversible choices, full and brief paths, callbacks, save replay and malformed path rejection.
-- run.gd: updated headless scene and UI navigation checks, draft review, save/load, resolution and all combinations (accept required concessions).
-- capture_baseline.gd: historical tool, only allowed when project version is 0.1.0. Do not regenerate the reference to make a regression disappear.
+~~~sh
+bash tools/test.sh
+~~~
 
-The next increment must add calendar boundaries, source-save preservation, monthly idempotency, real Q2 carry-over and identical results after a May reload. Manual verification should include imported editor play on the user's Windows computer. No graphical performance or export testing has been done in this environment.
+~~~powershell
+powershell -ExecutionPolicy Bypass -File tools/test.ps1 -Godot "C:\Godot\Godot_console.exe"
+~~~
+
+The runners import unconditionally and check errors as well as process status. A new extraction must import before running individual scripts so InkGD class names are available.
+
+~~~sh
+godot --headless --import
+godot --headless --check-only --script court.gd
+godot --headless --script tools/check_handoff.gd
+godot --headless --script tests/dispatches.gd
+godot --headless --script tests/ink_check.gd
+~~~
+
+## Which evidence answers which question?
+
+| Script under tests/ | Scope |
+|---|---|
+| foundation.gd, prologue.gd, run.gd | Frozen legacy campaign, order packages and 2027 UI. Never run capture_baseline.gd as ordinary verification. |
+| ink_check.gd, origins.gd | Opposite full-year paths with real Ink, name, navigation and interrupts. Opening combinations and older saves. |
+| economy.gd, recovery.gd | 32 policy combinations, pure forecast, prices, tax, power, jobs, sectors, recovery and calibration 022 replay. |
+| loyalty.gd | Rescheduled family promise, Varo, project visibility, expansion payments and 023 history. |
+| state_council.gd | War, ceasefire, economic outcomes, confidence, political promises and diplomacy. Some routes use a simulation shortcut. |
+| briefing.gd, dispatches.gd | District reconciliation, policy separation, bill support, reserve estimates and all dispatch types. |
+| cabinet.gd | Invitations, private memories, endorsements, deadline, diplomacy and letters. |
+| panel_bounds.gd | Logical sizes and overflow. Physical font rendering is outside the test. |
+
+Add new tests to both runners. Use unique user data paths and remove only files created by that test. Include successful and invalid actions, duplicates, missing prerequisites, boundary dates, late decisions, save/reload and cash equality. For Ink, edit content/reign.ink then regenerate content/reign.json using the compiler command in [README](../../README.md). Verify the compiled game in Godot.
+
+## Keep documentation executable
+
+The default command checks the release and slot, selected local document links, runners, proposal data, minister weights and industry tables. If a deliberate data change affects a table, first check calibration compatibility. Then run the command below and inspect the actual diff. It writes only between the unique markers in the manual. It cannot verify narrative meaning or infer new hard-coded effects.
+
+~~~sh
+godot --headless --script tools/check_handoff.gd -- --write
+git diff -- GAME_RULES_AND_ENGINE.md
+godot --headless --script tools/check_handoff.gd
+~~~
+
+## First-time desktop playtest
+
+Start a new reign. Give no instructions other than “Find out what is happening at the hospital before spending money.” Observe navigation, what the player thinks the king can sign, and whether they discover the other claims. Ask for their prediction before the signature. Do not count a designer-led walkthrough as unaided discovery.
+
+Designer key after the test: defer Tal’s fuel offer, open Venn and Cavo, hear Leda and the foreman, locate Fuel under Royal decrees → Health and Port under Transport. Check if the player understands why Grid appears only after Port. Verify Grid’s second payment and the extension delay. Ask whether an emergency should cost Elin’s trust. Record where text clipped or required a hint. Repeat a close vote and the December report at 1156 × 697 and a high-DPI setting. In a separate game window try F11, keyboard focus and scrolling. Preserve save copies. Report actual observations separately from design opinions.

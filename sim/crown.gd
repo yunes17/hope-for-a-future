@@ -1,5 +1,5 @@
 extends RefCounted
-const SLOT="user://hope027.json"
+const SLOT="user://hope028.json"
 const Economy=preload("res://sim/economy.gd")
 const Legacy=preload("res://sim/economy022.gd")
 var current:=Economy.new()
@@ -359,6 +359,25 @@ func minister_advice(k:String)->String:
    var gap:=get_var("Inland")-get_var("Coast")
    if (k=="Water" and gap>=0) or (k=="Ferries" and gap<=0): return "Iven Tal   /   This favours a district that is already keeping pace. The other delegation will want its turn."
  return ""
+
+# Read-only dispatch. The same flags drive the council and December result.
+func dispatch_id()->String:
+ if s.calibration!="023" or s.turn>4: return ""
+ if get_var("Passage"):
+  if get_var("truce"): return "truce"
+  if get_var("convoy"): return "lift"
+  if get_var("hold_line"): return "hold"
+  if s.turn==4: return "pier" if get_var("lit_port") else "missed"
+  return "war"
+ if get_var("accord"): return "accord"
+ if get_var("safe_return"): return "safe"
+ if get_var("standstill"): return "pause"
+ if get_var("war_motion"): return "motion"
+ if s.turn==3: return "draft" if get_var("mera") else "buoys"
+ if get_var("refit"): return "refit"
+ if get_var("mera"): return "mediator"
+ if s.turn==2: return "boarding"
+ return "claim"
 
 func crisis_note()->String:
  var notes:=PackedStringArray()

@@ -1,8 +1,14 @@
-# Hope for a Future • 0.2.7
+# Hope for a Future • 0.2.8
+
+**Resuming development?** Start with [AGENTS.md](AGENTS.md), [current state](docs/development/CURRENT_STATE.md) and [the handoff](docs/development/HANDOFF.md). [Game rules and engine](GAME_RULES_AND_ENGINE.md) explains all active systems and contains spoilers.
 
 Extract to a fresh directory. Import project.godot in Godot 4.8 standard, let the editor finish importing, then press F5. Choose Begin a reign. All play is offline. The Ink source has already been compiled.
 
-## New in 0.2.7
+## New in 0.2.8
+
+The national briefing now carries dispatches from Karsin and Mera. Their messages change after negotiations, mobilisation, resupply and a ceasefire. The developer guide includes a rules table check and a single active backlog.
+
+## Starting a reign
 
 Open **Council → Cabinet profiles**. In January, Elena has a private question about an application. Rima, Tarin and Tal each have a later invitation. Meet Tarin before discussing the survey in July. These conversations are optional. The cabinet remembers your choices and can offer political and diplomatic alternatives. See docs/architecture/CABINET.md for details and spoilers.
 
@@ -14,7 +20,7 @@ In January open Council and choose **A committee afternoon**. Return to the Coun
 
 The Treasury tracks the peacetime growth target. The Gazette remembers political agreements. The December review combines the economy, foreign affairs and confidence vote. This release still covers one year. For exact outcome rules see docs/architecture/STATE_COUNCIL.md, which contains spoilers.
 
-The 21 proposals appear as circumstances change. Check the Cavo manifest, release the transformer and fund Venn early enough to finish both construction quarters. The maternity wing can then go to a vote. Elin helps during the February emergency. The autumn council offers a decision on Assembly security. You can continue a 0.2.6, 0.2.5, 0.2.4 or 0.2.3 save without overwriting it. In Council meet Elena and Rima during January or April. Return in July or October for their follow-up. Treasury → National economy → Explore 19 industries shows the breakdown. To resume an old campaign use the menu entry for 0.2.2. Those worlds keep their original economics and 12 proposals. Saving uses a separate 0.2.7 slot.
+The 21 proposals appear as circumstances change. Check the Cavo manifest, release the transformer and fund Venn early enough to finish both construction quarters. The maternity wing can then go to a vote. Elin helps during the February emergency. The autumn council offers a decision on Assembly security. You can continue a 0.2.7, 0.2.6, 0.2.5, 0.2.4 or 0.2.3 save without overwriting it. In Council meet Elena and Rima during January or April. Return in July or October for their follow-up. Treasury → National economy → Explore 19 industries shows the breakdown. To resume an old campaign use the menu entry for 0.2.2. Those worlds keep their original economics and 12 proposals. Saving uses a separate 0.2.8 slot.
 
 ## The economy
 
@@ -30,7 +36,7 @@ Save at the board between audiences. One manual 2050 slot and a separate checkpo
 
 Start with AGENTS.md and docs/development/CURRENT_STATE.md. The 2050 scenario supersedes the old calendar and constitutional scope for new games. Historical docs and the original 2027 prototype are retained as references. Run tools/test.sh or tools/test.ps1. No remote is configured.
 
-The bundled MIT InkGD runtime is from ephread/inkgd Godot 4 branch fea9098ee18d6cdbe9a5e25f8f0296bcdf0fd96a. See addons/inkgd/LICENSE. The optional Mono files are omitted. Do not enable the editor plugin. When exporting include content/*.json as resource data. Desktop export has not been verified.
+The bundled MIT InkGD runtime is from ephread/inkgd Godot 4 branch fea9098ee18d6cdbe9a5e25f8f0296bcdf0fd96a. See addons/inkgd/LICENSE. The optional Mono files are omitted. Do not enable the editor plugin. When exporting include JSON data under content/ and content/v022/ as well as the Ink runtime resources. Desktop export has not been verified.
 
 For writers, edit content/reign.ink. Rebuild with Node and npm using the command below from this directory. The compiler is only needed after editing the story.
 

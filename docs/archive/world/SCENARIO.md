@@ -1,0 +1,2 @@
+# Scenario index
+The canonical world remains V4 §§4–7, including Varenna's population, twelve parent districts, provinces and international actors. Begin January 2027 after Queen Mara's death. Iven Tal is PM, the Greens want a funded inland grid project by September and a 600M note matures then. The current story centers on Leda's hospital and Ren's memories. Preserve all named people and source dates. Do not expand the territory until actual route and project behavior require it. V4 §28 contains the playable Charter.

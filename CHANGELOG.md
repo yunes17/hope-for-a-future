@@ -1,3 +1,9 @@
+# Hope for a Future • 0.2.8
+
+The handoff now starts at AGENTS.md, a single current snapshot and GAME_RULES_AND_ENGINE.md. Replaced old live instructions and archived historical material under docs/archive. Added source and test ownership, known limits, a prioritised queue, resume checklist and executable table checks. Both runners check for missing tests, rule drift, selected broken references and economic examples.
+
+Briefing now distinguishes 15 authored foreign messages. B2 closed after correcting an active-war report that survived the ceasefire. No new score, financial coefficient or ending was added. Current saves use hope028.json and its checkpoint. Older slots remain available for import. See docs/development/TEST_REPORT.md for checks and CURRENT_STATE.md for the next playtest.
+
 # Hope for a Future • 0.2.7
 
 Fixed five inherited member shadowing warnings in court.gd and made the check a build error. Added cabinet profiles, four private Ink audiences, remembered decisions, bill endorsements, a fishing passage agreement and personal closing letters. Corrected the June training deadline and added F11 for standalone fullscreen. Read docs/architecture/CABINET.md before editing. Manual saves use hope027.json.

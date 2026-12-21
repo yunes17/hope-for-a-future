@@ -1,8 +1,6 @@
 # State Council and the 2050 settlement
 
-See CABINET.md for the 0.2.7 private audiences, minister endorsements, deadlines and save compatibility.
-
-See BRIEFING.md for the current vote calculations, portfolio navigation, district data and migration rules.
+Use [the common manual](../../GAME_RULES_AND_ENGINE.md) for the complete rules and [the persistence guide](SAVE_SYSTEM.md) for compatibility.
 
 The player governs with a cabinet, an elected Assembly and personal powers over the royal household and emergency stores. The first year ends in December. Future campaigns may continue from a stable settlement, diplomatic accord or economic success. The current build does not simulate 2051.
 
@@ -19,7 +17,7 @@ Six new optional Ink audiences run from the map, Council or quarterly review. On
 | October | The last supply run | Only during war. Spend two energy units, hold with existing stores, or withdraw under a ceasefire. Waiting defaults to holding. |
 | October | The relief road | Cash below 1,500M and support below 106 expose a relief blockade. Joint escorts add two deputies. Armed clearance costs two and creates the risk of civil war. Inaction does not order clearance. |
 
-Party support is a bounded aggregate. A vote gained at the counter cap can be absorbed by the cap. Ministers remember specific commitments through durable flags. They have no separate autonomous daily schedules. Family members can disagree and always remain loyal. The security hearing and General Varo remain independent of the Karsin crisis.
+Party support is a bounded aggregate. A vote gained at the counter cap can be absorbed by the cap. Ministers remember specific commitments through durable flags. They have no separate autonomous daily schedules. See [the cabinet guide](CABINET.md) for private meetings and endorsements. Family members can disagree and always remain loyal. The security hearing and General Varo remain independent of the Karsin crisis.
 
 ## Fiscal and strategic rules
 

@@ -23,6 +23,8 @@ try {
     Invoke-GodotCheck @("--headless", "--resolution", "784x473", "--script", "tests/briefing.gd")
     Invoke-GodotCheck @("--headless", "--script", "tests/cabinet.gd")
     Invoke-GodotCheck @("--headless", "--script", "tests/panel_bounds.gd")
+    Invoke-GodotCheck @("--headless", "--script", "tests/dispatches.gd")
+    Invoke-GodotCheck @("--headless", "--script", "tools/check_handoff.gd")
 }
 finally {
     Pop-Location

@@ -1,0 +1,18 @@
+{
+ "claim":["Karsin · Foreign ministry","Our survey licences cover the same strip of seabed. We will discuss shared royalties before either government renews them."],
+ "boarding":["Karsin · Coast guard","We have returned the boat’s papers. The logbook stays with our patrol until the survey boundary is settled."],
+ "refit":["Karsin · Harbour office","Our lookouts report newly repaired patrol boats leaving your yard. The passenger channel will stay open. We will challenge survey vessels."],
+ "mediator":["Mera · Port delegation","The fishers have agreed to sit down with both governments. Their first condition is simple. Nobody boards a fishing boat alone."],
+ "buoys":["Karsin · Harbour notice","Survey craft must turn at the buoys. Passenger ferries may pass. We will accept a six-month pause without prejudice to either claim."],
+ "draft":["Mera · Conference secretariat","Karsin signed the draft this morning. Equal access, shared royalties and a witness from each coast guard. We need Varenna’s answer before the ship turns back."],
+ "motion":["Mera · Radio desk","Both captains are waiting for word from your Assembly. No vote has passed. We can still relay a withdrawal order."],
+ "accord":["Mera · Joint survey office","Two crews turned up early. They spent the first hour arguing about what to name the boat. The survey has begun."],
+ "safe":["Karsin · Harbour master","We have the list of fishing boats. Both harbours will answer at six. The survey vessel is to stay in port."],
+ "pause":["Karsin · Harbour notice","Our patrols have acknowledged the withdrawal. The survey lane stays closed under the six-month standstill."],
+ "war":["Mera · Emergency desk","We have received reports of fighting at the buoy line. We will keep a civilian radio watch. Neither delegation has agreed to a ceasefire."],
+ "pier":["Mera · Harbour observers","The lights came back. The supply boats made the crossing. We can still carry a ceasefire proposal between the two crews."],
+ "missed":["Mera · Harbour observers","The pier stayed dark and the supply run was missed. We can relay a ceasefire request before the crews go out again."],
+ "lift":["Mera · Harbour observers","We have logged the final supply boats leaving Cavo. Families can leave messages for the crews at our consulate."],
+ "hold":["Mera · Harbour observers","No further supply run is scheduled. The crews at sea have been told to hold with what they have."],
+ "truce":["Karsin · Joint radio notice","The recall has been read back by both captains. Keep the homeward lane clear. Neither government has conceded its claim."]
+}

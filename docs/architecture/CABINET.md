@@ -1,5 +1,7 @@
 # Cabinet relationships in 2050
 
+Use [the common manual](../../GAME_RULES_AND_ENGINE.md) for the complete rules and [the persistence guide](SAVE_SYSTEM.md) for compatibility.
+
 From Council, read Cabinet profiles or accept the current private invitation. The reports separate the minister’s personal history from events the player actually witnessed. Opening a profile is read-only. A conversation takes two replies, has no calendar or cash cost and ends back at the profile. Save between scenes. The current invitation also appears at quarterly review.
 
 ## Calendar and consequences
@@ -18,7 +20,6 @@ From Council, read Cabinet profiles or accept the current private invitation. Th
 - A minister’s endorsement needs a completed private meeting. It is added to the relevant division once, independent of the public hearing. It does not grant general confidence. A bill already signed keeps its recorded tally. A missed meeting does not cause a penalty.
 - Acquisition time matters. A Training signature in Q3 can improve Rima’s view of current policy, but cannot recover the June pledge or reopen its associated negotiation. The funded_june key checks the signing quarter. Tarin cannot offer new survey terms after a hearing or after the motion has been tabled.
 - VISITS in sim/crown.gd maps each quarter to a character and mutually exclusive closing flags. The ink knots are carbon, stool, radio_hour and spare_plate. Recompile content/reign.ink with inkjs-compiler -o content/reign.json content/reign.ink. Keep private matters in the profile and letters. Do not publish them in the Gazette.
-- The 0.2.7 slot is hope027.json with an independent .auto checkpoint. The previous 0.2.6 slots remain readable. Older 023 campaigns derive memories from existing policies and flags. No conversation is backfilled. Calibration 022 keeps the original audience catalogue.
 
 ## Verification and display
 

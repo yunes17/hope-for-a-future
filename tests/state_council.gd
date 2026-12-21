@@ -66,7 +66,15 @@ func run()->void:
   check(g.get_var("Cash")==baseline-180000*int(war),"actual close")
   if war:
    check(g.forecast().fees==180000+15000,"second instalment plus refinancing")
+   check(g.dispatch_id()==("pier" if ending=="victory" else "missed"),"actual August supply report")
    audience("fleet",{"victory":0,"defeat":1,"truce":2}[ending])
+   check(g.dispatch_id()=={"victory":"lift","defeat":"hold","truce":"truce"}[ending],"fleet report")
+   if ending=="truce":
+    ui.briefing()
+    var shown:=""
+    for node in ui.find_children("*","Label",true,false): shown+=node.text
+    check(shown.contains("recall") and not shown.contains("Hostilities with Karsin"),"ceasefire replaces fighting report")
+    check(g.forecast().fees==195000 and g.s.news.any(func(item): return item.contains("Ceasefire")),"ceasefire news and costs")
   elif ending=="withdraw":
    check(g.get_var("standstill")==1 and not g.revealed("Passage"),"motion lapses")
   if ending=="power":
