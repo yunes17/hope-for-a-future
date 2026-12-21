@@ -10,6 +10,7 @@ function Invoke-GodotCheck([string[]]$Arguments) {
 }
 try {
     Invoke-GodotCheck @("--headless", "--import")
+    Invoke-GodotCheck @("--headless", "--check-only", "--script", "court.gd")
     Invoke-GodotCheck @("--headless", "--script", "tests/foundation.gd")
     Invoke-GodotCheck @("--headless", "--script", "tests/prologue.gd")
     Invoke-GodotCheck @("--headless", "--script", "tests/run.gd")
@@ -20,6 +21,8 @@ try {
     Invoke-GodotCheck @("--headless", "--script", "tests/loyalty.gd")
     Invoke-GodotCheck @("--headless", "--script", "tests/state_council.gd")
     Invoke-GodotCheck @("--headless", "--resolution", "784x473", "--script", "tests/briefing.gd")
+    Invoke-GodotCheck @("--headless", "--script", "tests/cabinet.gd")
+    Invoke-GodotCheck @("--headless", "--script", "tests/panel_bounds.gd")
 }
 finally {
     Pop-Location

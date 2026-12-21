@@ -16,6 +16,7 @@ run_check() {
   rm -f "$output"
 }
 run_check --headless --import
+run_check --headless --check-only --script court.gd
 run_check --headless --script tests/foundation.gd
 run_check --headless --script tests/prologue.gd
 run_check --headless --script tests/run.gd
@@ -26,3 +27,5 @@ run_check --headless --script tests/recovery.gd
 run_check --headless --script tests/loyalty.gd
 run_check --headless --script tests/state_council.gd
 run_check --headless --resolution 784x473 --script tests/briefing.gd
+run_check --headless --script tests/cabinet.gd
+run_check --headless --script tests/panel_bounds.gd

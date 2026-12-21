@@ -1,4 +1,6 @@
-# Hope for a Future • 0.2.6
+# Hope for a Future • 0.2.7
+
+See CABINET.md for the 0.2.7 private audiences, minister endorsements, deadlines and save compatibility.
 
 See BRIEFING.md for the current vote calculations, portfolio navigation, district data and migration rules.
 
@@ -32,4 +34,4 @@ content/council.json entries contain stable ID, then an array of title, district
 
 ## Persistence
 
-Manual save is user://hope026.json. Interrupt checkpoint is user://hope026.json.auto. The menu can open hope025.json, hope024.json, hope023.json, hope022.json and their checkpoints without writing to either. Older economic worlds retain balance 022 when continued and re-saved. New campaigns use 023. Pre-economic files without econ use the older ledger until the next full quarter. The 2027 game retains its own slot.
+Manual save is user://hope027.json. Interrupt checkpoint is user://hope027.json.auto. The menu can open hope026.json, hope025.json, hope024.json, hope023.json, hope022.json and their checkpoints without writing to either. Older economic worlds retain balance 022 when continued and re-saved. New campaigns use 023. Pre-economic files without econ use the older ledger until the next full quarter. The 2027 game retains its own slot.

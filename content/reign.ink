@@ -466,10 +466,17 @@ In East Sound, our eastern neighbour Karsin has tied a chain of buoys across the
 {GetVar("mera") > 0:“We have a draft from Mera,” Tarin says. “Equal access, shared royalties if they find anything. The crews insisted that neither coast guard can board a fishing boat alone.”|“Their minister offered a six-month standstill,” Tarin says. “They’ll leave the buoys where they are. We’ll lose the rest of the survey season.”}
 {GetVar("refit") > 0:The patrols are back from the yard. Their crews have had eleven days together at sea.}
 “An armed crossing means war,” Tal says. “I’ll need 106 votes, and 180 million this quarter and again in winter. Until the vote, the captain waits outside.”
+{GetVar("crew_terms") > 0:Tarin has a second sheet. “Both harbours have signed. We can suspend the survey and keep the fishing lane open. The seasonal survey crews will still be out of work.”}
 + {GetVar("mera") > 0} [Sign the joint survey. Reopen the lane and gain coastal support.]
     ~ SetFlag("accord",true)
     ~ Shift("Coast",2)
     Tarin rings the captain. He asks her to repeat the order. The second time you can hear cheering through the bridge door.
+    -> END
++ {GetVar("crew_terms") > 0} [Suspend the survey with a guaranteed fishing passage. Lose one coastal point.]
+    ~ SetFlag("safe_return",true)
+    ~ SetFlag("standstill",true)
+    ~ Shift("Coast",-1)
+    At six, the first list comes over the radio. The harbour master reads it slowly enough for the families to write down every name.
     -> END
 + [Accept the standstill. Keep the peace and lose coastal support.]
     ~ SetFlag("standstill",true)
@@ -520,14 +527,14 @@ Rima Sol, the labour minister, wants the River Fellowship and Lantern Church to 
 
 === whip ===
 Prime Minister Tal has pencilled a circle around the names of four deputies. “They keep asking who gets the second delivery. I can get them back in the room if we can show them the route.”
-{GetVar("yard_pact") > 0:{GetVar("Training") > 0:Rima brings in the tutors. The yard kept its end of the agreement.|Rima closes her folder. “I told them in June. I won’t ask them to come back on another promise.”}}
+{GetVar("yard_pact") > 0:{GetVar("funded_june") > 0:Rima brings in the tutors. The yard kept its end of the agreement.|Rima closes her folder. “I told them in June. I won’t ask them to come back on another promise.”}}
 {GetVar("books_pact") > 0:Elena has brought the repayment register. “The committee checked the figures. They’ll listen to me.”}
 + {GetVar("books_pact") > 0} [Let Elena lead a public budget hearing. Recover two votes.]
     ~ Shift("Chamber",2)
     ~ SetFlag("hearing_done",true)
     Elena refuses the chair at the head of the table. “I’ll sit by the screen. Last time nobody could see what I was pointing at.”
     -> END
-+ {GetVar("yard_pact") > 0 && GetVar("Training") > 0} [Ask Rima and the tutors to negotiate a coastal delivery. Improve coastal standing by two.]
++ {GetVar("yard_pact") > 0 && GetVar("funded_june") > 0} [Ask Rima and the tutors to negotiate a coastal delivery. Improve coastal standing by two.]
     ~ Shift("Coast",2)
     ~ SetFlag("hearing_done",true)
     A tutor hands Tal the keys to the training van. “Bring it back with a full tank.”
@@ -536,4 +543,122 @@ Prime Minister Tal has pencilled a circle around the names of four deputies. “
     ~ SetFlag("equalise",true)
     ~ SetFlag("hearing_done",true)
     Tal pins the amended route outside his office. By evening somebody has put a bus timetable beside it.
+    -> END
+
+=== carbon ===
+Elena Marović, your finance minister, has a smudge of blue on her cheek. You tap your own cheek to show her where. She wipes the wrong side.
+“Other one.”
+“Oh, leave it. I’ve been through sixty of these.”
+She hands you the top sheet. The yard in Cavo wants a place on the technical college course for a first-year apprentice. The paper is so thin you can see the grain of the desk through it.
+“My son,” she says. “I knew his handwriting before I got to the name. He puts little roofs on his sevens. I taught him that.”
++ [“Does he know you’ve seen it?”]
+    “He’d die. He made me walk two streets behind him on his first day at the yard.”
+    -> clerk
++ [“I take it you’re on the selection panel.”]
+    “I’m supposed to chair it. My husband suggested I put on a false moustache. Very helpful man.”
+    -> clerk
+
+=== clerk ===
+“The clerk can appoint a deputy chair,” Elena says. “Or we could send the whole pile back and ask for numbered copies. We’ve got time to do either before the shortlist goes up.”
+{GetVar("books_pact") > 0:“I’ve just asked a roomful of people to publish their accounts. I’d rather they didn’t find out about this from the papers.”}
++ [“Number every application. Give the key to the clerk.”]
+    ~ SetFlag("blind_review", true)
+    “All sixty?”
+    “You said we had time.”
+    She smiles. “I was hoping you’d say that. It sounds so much better when it’s somebody else’s idea.”
+    She leaves you the clean half of her eraser. “For when you do your estimates. I’ll help you take the borrowing figures to committee.”
+    -> END
++ [“Let your deputy chair it. You can go home and ask him how his day was.”]
+    ~ SetFlag("recused", true)
+    “He’ll say ‘fine’. Then he’ll disappear upstairs and tell his sister everything.”
+    She puts the forms away. “I’ll ring the clerk first.”
+    -> END
+
+=== stool ===
+Rima Sol, the labour minister, turns a photograph round so you can see it. A row of apprentices in borrowed overalls. Half a bicycle. A green wooden stool.
+“See that stool? Ask our finance minister about it sometime. Elena and I bought it for three crowns when we shared a flat in Lyr. See the burn on the seat? She used to put a hot pan there when the gas went out.”
+“You gave it to the yard?”
+“My brother borrowed it in March. Nineteen years ago.”
+{GetVar("blind_review") > 0:“Elena told me about the numbered forms. She spent a whole Sunday covering up little roofs on sevens.”}
+{GetVar("recused") > 0:“Elena stepped off the panel. Her boy still thinks it’s because she had a dentist’s appointment.”}
++ [“What’s the stool doing in the photograph?”]
+    “That’s where they sit when the foreman wants a word. Yesterday one of the girls put it on the other side of his desk.”
+    -> rota
++ [“You two never sit together at council. I thought you hardly knew her.”]
+    “I know what she puts in her tea. I also know she’ll cost a lost hour to the last penny and forget to ask who lost it.”
+    -> rota
+
+=== rota ===
+“The college is reviewing the early shift. Elena wants us to give them one answer. I want them to hear what the students have to say about getting the first boat.”
+{GetVar("Training") > 0:“We’ve got the stipends now. It’d be nice if they could get to class.”}
++ [“Let the apprentices elect someone. Give that person the stool.”]
+    ~ SetFlag("apprentice_chair",true)
+    The photograph comes back an hour later. The girl has drawn a crown on the stool in green ink.
+    Rima has added a note. “I think you’ve started something. I’ll bring their representative to the next committee.”
+    -> END
++ [“Write it together. Put both views in the minutes if you disagree.”]
+    ~ SetFlag("joint_minutes",true)
+    “We’ll need a long lunch.”
+    At four, an empty plate comes back from the cabinet room with a pencilled list of sailing times underneath. Two different hands, arguing even in the margins.
+    -> END
+
+=== radio_hour ===
+Tarin Vale, your foreign minister, asks if you mind turning the radio down. Then she sets another radio on your desk.
+“This is the one we use at home. My father repaired the dial with a shirt button. You have to push quite hard.”
+There’s a burst of static. A man gives his boat’s name and the number of people aboard. Another voice repeats the figures in the language of Karsin.
+“My father,” Tarin says. “And the woman who bought his old boat. They do this every day at six.”
++ [“Why does she count them twice?”]
+    “Last winter he came home with two men he’d taken off a sinking launch. She’d counted them as missing. She spent the night looking for them.”
+    -> channel
++ [Wait for the second boat to finish.]
+    A little voice comes over the speaker. “Goodnight, Grandad.” Tarin turns the dial down quickly. “That’s my niece. She’ll be mortified if she finds out who’s listening.”
+    “I was out of the room.”
+    -> channel
+
+=== channel ===
+{GetVar("refit") > 0:“Our patrols are back at sea. The skippers would like to know what happens if they meet one of theirs on the way home.”}
+“The skippers want an official daily call between the two ports. If we stop surveying, they could still bring both fleets home without having to guess where the patrols are.”
++ [“Give the crews the channel. Let them set the times.”]
+    ~ SetFlag("crew_line",true)
+    “I’ll ask them. If they agree, I can put a safe return clause on the table before the survey vote.”
+    She reaches for the radio. You hear her say, “Dad, I’m at work. I’ll do the voices when I get home.”
+    -> END
++ [“Keep the family call private. Have the ministry contact the harbour masters.”]
+    ~ SetFlag("official_line",true)
+    “That’ll take longer. We’ll have to use the existing terms for the survey.”
+    She switches the radio off. “Thank you for asking. I hadn’t realised how much I wanted to keep that tape.”
+    -> END
+
+=== spare_plate ===
+Prime Minister Iven Tal is clearing the dining table. He’s carrying three plates down his sleeve with the confidence of a man who has done this for wages.
+“Hotel work,” he says, catching you looking. “Before law school. I could do five then.”
+{GetVar("guard_mandate") > 0:“The Speaker asked me today if she’ll have to show a soldier her pass to get into her own chamber. I couldn’t give her an answer.”}
+{GetVar("Passage") > 0:“The first question in December will be about East Sound. I’ll take that one. I asked for the vote.”}
+He sets a plate down again. “There’s a question about the yard. Finance and Labour have each prepared a statement for the Assembly. Neither of them has read the other’s.”
+{GetVar("joint_minutes") > 0:“I’d like them to do what they did over the timetable. Get the differences out in the open.”}
+{GetVar("yard_pact") > 0:{GetVar("funded_june") > 0:“You got the tutors paid. Rima remembers.”|“Rima had to send those tutors home in June. She hasn’t forgotten.”}}
++ [“How bad is it between them?”]
+    “Elena left a scarf on Rima’s chair this morning because she sits in a draught. Then she spent an hour trying to get her figures thrown out.”
+    -> minutes
++ [“Tell me what you’d do.”]
+    “When two people sent the same dinner back I used to take the cook out to the table.”
+    -> minutes
+
+=== minutes ===
+{GetVar("joint_ready") > 0:Both ministers have agreed to sit down with you. Tal thinks a common statement could bring two undecided deputies back.|Tal has room for two statements on the order paper. The ministers haven’t agreed on a joint appearance.}
++ {GetVar("joint_ready") > 0} [Set two more places. Ask them to present together. Gain two confidence votes.]
+    ~ SetFlag("shared_desk",true)
+    ~ Shift("Chamber",2)
+    Elena arrives first. Rima brings the green stool.
+    “You kept that thing?”
+    “No. I stole it back.”
+    By the time the soup arrives they’ve agreed on a timetable. Tal is standing behind you with the ladle, grinning.
+    -> END
++ [“Take the questions yourself. I’ll sit behind you.”]
+    ~ SetFlag("tal_floor",true)
+    “Then for heaven’s sake try to look interested. Last time I spoke for twenty minutes and your mother did the crossword.”
+    -> END
++ [“Let them both speak. Put the full disagreement on the record.”]
+    ~ SetFlag("separate_record",true)
+    “Fair enough.” Tal picks up the last plate. “I’ll have to move the transport debate. The two of them can go on for hours.”
     -> END

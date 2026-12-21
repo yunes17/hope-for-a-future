@@ -1,5 +1,5 @@
 extends RefCounted
-const SLOT="user://hope026.json"
+const SLOT="user://hope027.json"
 const Economy=preload("res://sim/economy.gd")
 const Legacy=preload("res://sim/economy022.gd")
 var current:=Economy.new()
@@ -18,17 +18,73 @@ var current_rules:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("re
 var unlocks:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/unlocks.json"))
 var s: Dictionary={"politics":2,"calibration":"023","months":[],"offset":0,"pending":"","schema":2050,"king":"Sam","turn":1,"flags":{},"opinions":{"River":0,"Lantern":0,"Tomas":0,"Elin":0,"Coast":0,"Inland":0,"Chamber":0},"pools":{"Energy":4,"Authority":4,"Cash":2800000},"signed":{},"news":[],"ledger":[],"debug":false}
 
+var cabinet:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/cabinet.json"))
+const VISITS=[["Elena","blind_review","recused"],["Rima","apprentice_chair","joint_minutes"],["Tarin","crew_line","official_line"],["Tal","shared_desk","tal_floor","separate_record"]]
+
+func met(person:String)->bool:
+ for entry in VISITS:
+  if entry[0]!=person: continue
+  for flag in entry.slice(1):
+   if s.flags.get(flag,false): return true
+ return false
+
+func private_visit()->String:
+ if s.calibration=="022" or s.turn>4 or s.pending!="": return ""
+ var person:String=VISITS[s.turn-1][0]
+ if met(person): return ""
+ if person=="Tarin" and "crossing" not in hearing_ids(): return ""
+ return person
+
+func recollections(person:String)->Array:
+ var notes:Array=[]
+ for item in cabinet[person].memories:
+  if get_var(item[0]): notes.append(item)
+ if person=="Rima" and s.turn>=3 and get_var("yard_pact") and int(s.signed.get("Training",99))>2:
+  notes.append(["missed_june",-1,"The June deadline passed without funding. She had to tell the tutors herself."])
+ return notes
+
+func rapport(person:String)->int:
+ var value:=0
+ for note in recollections(person): value+=int(note[1])
+ return clampi(value,-3,4)
+
+func sponsor(k:String)->String:
+ if s.calibration!="023": return ""
+ var person:=""
+ if k in ["Notes","Bond"]: person="Elena"
+ if k in ["Training","Clinics"]: person="Rima"
+ if person!="" and met(person) and rapport(person)>=2: return person
+ return ""
+
+func personal_post()->String:
+ if s.turn!=5: return ""
+ var lines:=PackedStringArray()
+ if met("Tal") and coup(): return "The clerk slips you the last page of the chamber minutes. Tal has signed it in the margin, next to the vote the guard tried to erase."
+ if met("Tal") and national_result().begins_with("Civil war"): return "Tal sends a list of schools with intact kitchens. Beside each address someone has written how many people can eat there tonight."
+ if get_var("shared_desk"): lines.append("A photograph from Rima. Two women in their twenties carrying a green stool up a flight of stairs. On the back Elena has written, “Third floor. No lift.”")
+ elif get_var("separate_record"): lines.append("Two envelopes from the cabinet. The ministers still disagree on the numbers. Both have underlined the same sentence about the early shift.")
+ elif get_var("tal_floor"): lines.append("Tal sends you the crossword from the day of the debate. He’s filled in just one answer. Seven letters. Service.")
+ if met("Tal") and rapport("Tal")>=2 and not get_var("shared_desk"):
+  lines.append("Tal has added a line in his own hand. “The hotel was the Mirren. Ask for the onion soup if you’re ever there. I still make it on Sundays.”")
+ if get_var("safe_return"): lines.append("At six, Tarin sends a recording. Two harbour masters count the boats home. A child says goodnight.")
+ elif get_var("crew_line") and get_var("Passage"): lines.append("Tarin sends the crews’ last peacetime log. In the margin someone has written the names of the boats still waiting to come home.")
+ return "\n\n".join(lines)
+
 func _init()->void:
  current_rules.merge(JSON.parse_string(FileAccess.get_file_as_string("res://content/extensions.json")))
  s.econ=model.initial()
 
 func get_var(key:String)->int:
+ if cabinet.has(key): return rapport(key)
+ if key=="joint_ready": return int(met("Elena") and met("Rima") and rapport("Elena")>=2 and rapport("Rima")>=2)
+ if key=="crew_terms": return int(get_var("crew_line") and rapport("Tarin")>=2)
+ if key=="funded_june": return int(int(s.signed.get("Training",99))<=2)
  if key in ["inflation","unemployment","food","housing","real_pay","confidence","rate"]: return s.econ[key]
  if key in s.signed: return 1
  return int(s.pools.get(key,s.opinions.get(key,s.flags.get(key,false))))
 
 func set_flag(key:String,value:bool)->bool:
- if key in rules or key in s.pools or key in s.opinions: return false
+ if key in cabinet or key in rules or key in s.pools or key in s.opinions: return false
  if key=="equalise" and value and not get_var(key):
   var gap:=get_var("Coast")-get_var("Inland")
   shift("Inland" if gap>0 else "Coast",mini(2,absi(gap)))
@@ -73,7 +129,8 @@ func division(k:String)->Dictionary:
   extra=int(briefs[k][3])
   if k in ["Notes","Bond","Tariff","Levy"] and forecast().close<1500000 and forecast(k).close>forecast().close: rescue=4
   if get_var("committee_"+k): hearing=3
- return {"base":votes(),"bloc":extra,"rescue":rescue,"hearing":hearing,"total":votes()+extra+rescue+hearing}
+ var advocate:=sponsor(k)
+ return {"sponsor":advocate,"base":votes(),"bloc":extra,"rescue":rescue,"hearing":hearing,"total":votes()+extra+rescue+hearing+int(advocate!="")}
 
 func can_hear(k:String)->bool:
  if s.turn>4 or s.pending!="" or s.calibration=="022" or not revealed(k) or k in s.signed: return false
@@ -333,6 +390,7 @@ func foreign_result()->String:
   if readiness()>=2: return "Victory over Karsin. The patrols keep the lane open until Karsin withdraws its buoys. The first civilian boat through is carrying mail."
   return "Defeat by Karsin. The patrols run short of supplies. Under the armistice Varenna gives up access to East Sound."
  if get_var("accord"): return "The Mera accord holds. Fishers from both countries witness the first joint survey."
+ if get_var("safe_return"): return "The survey is suspended. Both fishing fleets use the agreed check-in channel. The patrols leave their passage open."
  if get_var("standstill"): return "The survey season ends without a shot. Karsin still controls the lane."
  return ""
 
@@ -389,6 +447,12 @@ func read_save(path:String)->Dictionary:
  if v.months.size()+v.offset!=(v.turn-1)*3+int(v.pending!=""): return {}
  for k in v.flags:
   if not v.flags[k] is bool: return {}
+ for visit in VISITS:
+  var chosen:=0
+  for flag in visit.slice(1):
+   if v.flags.get(flag,false): chosen+=1
+  if chosen>1: return {}
+ if v.flags.get("safe_return",false) and not (v.flags.get("standstill",false) and v.flags.get("crew_line",false)): return {}
  for k in ["opinions","pools"]:
   for key in s[k]:
    if not v[k].get(key) is float or v[k][key]!=floor(v[k][key]): return {}

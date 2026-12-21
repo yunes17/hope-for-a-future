@@ -1,4 +1,6 @@
-# Governing Varenna in 0.2.6
+# Governing Varenna in 0.2.7
+
+See CABINET.md for the 0.2.7 private audiences, minister endorsements, deadlines and save compatibility.
 
 ## Reading before acting
 
@@ -23,7 +25,7 @@ For example, at 103 confidence votes the night clinics receive 106. Machine tool
 - Political sentiment is the existing shared Inland or Coast counter. The parliamentary seats are historical election results. Neither is an independent district opinion poll.
 - Each parent sector belongs to one operating district per sectors.json. Its industries follow that assignment even where the physical project is elsewhere. Opening estimates use existing weights and largest remainders. Thereafter use the last posted quarter’s detail and employment. All four profiles must sum to national output and jobs.
 - Stores is a defence decree under an existing appropriation, available in October after Passage, before the fleet decision, with fewer than two reserve units. The decree costs 45M once, one authority and one coastal point. It transfers two stock units. A fleet order is still necessary to dispatch them. Existing fiscal calibration remains 023.
-- hope026.json and its .auto checkpoint are independent of older files. In-progress 023 saves adopt the new voting rules without altering past receipts. Previously completed campaigns retain their original tally. The older 022 model keeps the original voting formula and reports parent sectors only.
+- hope027.json and its .auto checkpoint are independent of older files. In-progress 023 saves adopt the new voting rules without altering past receipts. Previously completed campaigns retain their original tally. The older 022 model keeps the original voting formula and reports parent sectors only.
 
 ## Regression checks
 

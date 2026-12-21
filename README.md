@@ -1,8 +1,12 @@
-# Hope for a Future • 0.2.6
+# Hope for a Future • 0.2.7
 
 Extract to a fresh directory. Import project.godot in Godot 4.8 standard, let the editor finish importing, then press F5. Choose Begin a reign. All play is offline. The Ink source has already been compiled.
 
-## New in 0.2.6
+## New in 0.2.7
+
+Open **Council → Cabinet profiles**. In January, Elena has a private question about an application. Rima, Tarin and Tal each have a later invitation. Meet Tarin before discussing the survey in July. These conversations are optional. The cabinet remembers your choices and can offer political and diplomatic alternatives. See docs/architecture/CABINET.md for details and spoilers.
+
+If Godot’s embedded game looks tiny, run the project in a separate game window. F11 toggles fullscreen there. The editor’s debugger and toolbar can otherwise leave very little space for the game.
 
 Choose **Briefing** to read the national outlook. Click any map pin for its district report. In **Council**, hear the cabinet or select **Royal decrees** or **Assembly** and then a portfolio. Open a file to read the background. Choose **Read cost and terms** when ready. Close votes may qualify for a public hearing. See docs/architecture/BRIEFING.md for the rules and assumptions.
 
@@ -10,7 +14,7 @@ In January open Council and choose **A committee afternoon**. Return to the Coun
 
 The Treasury tracks the peacetime growth target. The Gazette remembers political agreements. The December review combines the economy, foreign affairs and confidence vote. This release still covers one year. For exact outcome rules see docs/architecture/STATE_COUNCIL.md, which contains spoilers.
 
-The 21 proposals appear as circumstances change. Check the Cavo manifest, release the transformer and fund Venn early enough to finish both construction quarters. The maternity wing can then go to a vote. Elin helps during the February emergency. The autumn council offers a decision on Assembly security. You can continue a 0.2.5, 0.2.4 or 0.2.3 save without overwriting it. In Council meet Elena and Rima during January or April. Return in July or October for their follow-up. Treasury → National economy → Explore 19 industries shows the breakdown. To resume an old campaign use the menu entry for 0.2.2. Those worlds keep their original economics and 12 proposals. Saving uses a separate 0.2.6 slot.
+The 21 proposals appear as circumstances change. Check the Cavo manifest, release the transformer and fund Venn early enough to finish both construction quarters. The maternity wing can then go to a vote. Elin helps during the February emergency. The autumn council offers a decision on Assembly security. You can continue a 0.2.6, 0.2.5, 0.2.4 or 0.2.3 save without overwriting it. In Council meet Elena and Rima during January or April. Return in July or October for their follow-up. Treasury → National economy → Explore 19 industries shows the breakdown. To resume an old campaign use the menu entry for 0.2.2. Those worlds keep their original economics and 12 proposals. Saving uses a separate 0.2.7 slot.
 
 ## The economy
 

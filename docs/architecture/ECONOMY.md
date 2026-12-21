@@ -1,5 +1,7 @@
 # Economic simulation in 0.2.3
 
+See CABINET.md for the 0.2.7 private audiences, minister endorsements, deadlines and save compatibility.
+
 See BRIEFING.md for the current vote calculations, portfolio navigation, district data and migration rules.
 
 The accounting unit is one thousand crowns. The UI divides by 1,000 for millions. Rates and index changes use basis points. Employment is stored in persons. The new engine is a deterministic 2050 scenario calibration with a twelve-month horizon. All parameters describe fictional Varenna.
@@ -18,9 +20,9 @@ Tax bases for the next session respond to employment and pay, confidence, nomina
 
 ## Saves and verification
 
-Use user://hope026.json for manual games and its .auto sibling for interruptions. Calibration 023 is the model in sim/economy.gd with sectors, industries and council tables under content/. Before changing a released coefficient, copy the current implementation and tables to a new immutable archive, dispatch prior calibrations to them and add a new version ID for new games. The loader rejects unknown versions. Saves with econ but no calibration predate this protocol and use 022. They replay and continue with sim/economy022.gd and content/v022, including the original twelve decisions. Saves without econ retain their old financial records. A mid-quarter import completes the outstanding quarter at its original terms. All new entries and balances are checked on restore.
+Use user://hope027.json for manual games and its .auto sibling for interruptions. Calibration 023 is the model in sim/economy.gd with sectors, industries and council tables under content/. Before changing a released coefficient, copy the current implementation and tables to a new immutable archive, dispatch prior calibrations to them and add a new version ID for new games. The loader rejects unknown versions. Saves with econ but no calibration predate this protocol and use 022. They replay and continue with sim/economy022.gd and content/v022, including the original twelve decisions. Saves without econ retain their old financial records. A mid-quarter import completes the outstanding quarter at its original terms. All new entries and balances are checked on restore.
 
-The 0.2.6 slot still uses calibration 023. The new wing uses the existing fee ledger once. It produces no new recurring income. Prior saves carry their original signed obligations.
+The 0.2.7 slot still uses calibration 023. The new wing uses the existing fee ledger once. It produces no new recurring income. Prior saves carry their original signed obligations.
 
 For 023 the nine sectors allocate output and jobs across nineteen industries by the opening weights in industries.json, using largest remainders. Ice works, training, clinics, guesthouses and freight affect the corresponding industries while active. Machine tools raise productive output after installation. Parent production incorporates increments once before employment, taxes and trade. The register reconciles to each parent, never adding children to parent GDP. These are industrial estimates using parent constraints. They are not nineteen independent firm simulations.
 

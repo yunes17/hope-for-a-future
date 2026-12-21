@@ -1,3 +1,9 @@
+# Hope for a Future • 0.2.7
+
+Fixed five inherited member shadowing warnings in court.gd and made the check a build error. Added cabinet profiles, four private Ink audiences, remembered decisions, bill endorsements, a fishing passage agreement and personal closing letters. Corrected the June training deadline and added F11 for standalone fullscreen. Read docs/architecture/CABINET.md before editing. Manual saves use hope027.json.
+
+Godot 4.8 headless verification includes 109 cabinet checks, 177 button bounds checks and a synthetic 0.2.6 save migration. The editor’s physical preview size, Windows rendering and fullscreen behaviour still need a desktop visual test. Next playtest an uninterrupted year, especially the order of private meetings and public hearings.
+
 # Hope for a Future • 0.2.6
 
 Read docs/architecture/BRIEFING.md. This release separates royal and parliamentary business, introduces portfolio navigation, context pages, national and district reports, bill-specific voting, public hearings and an emergency naval depot decree. The engine selection warnings were corrected at both sites. Current slot is hope026.json. A synthetic 0.2.5 save resumed with unchanged accounts. The completed test save retained its 101 votes and confidence defeat.
