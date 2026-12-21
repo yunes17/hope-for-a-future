@@ -1,5 +1,5 @@
 extends RefCounted
-const SLOT="user://hope024.json"
+const SLOT="user://hope025.json"
 const Economy=preload("res://sim/economy.gd")
 const Legacy=preload("res://sim/economy022.gd")
 var current:=Economy.new()
@@ -27,6 +27,11 @@ func get_var(key:String)->int:
 
 func set_flag(key:String,value:bool)->bool:
  if key in rules or key in s.pools or key in s.opinions: return false
+ if key=="equalise" and value and not get_var(key):
+  var gap:=get_var("Coast")-get_var("Inland")
+  shift("Inland" if gap>0 else "Coast",mini(2,absi(gap)))
+ if value and not get_var(key) and headlines.has(key):
+  s.news.push_front(SEASONS[s.turn-1]+"   /   "+headlines[key])
  s.flags[key]=value
  return value
 
@@ -117,6 +122,10 @@ func run_months(expected:int,answer:String="")->bool:
  while s.months.size()+s.offset<s.turn*3:
   var m:int=s.months.size()+s.offset+1
   var cost:int=-(Legacy.installment(f.net,m) if s.calibration=="022" else Economy.installment(f.net,m))-(f.issue if m%3==0 else 0)+(f.fees+f.due if m%3==0 else 0)
+  if m==7 and s.calibration=="023" and not (get_var("Passage") or get_var("accord") or get_var("standstill")):
+   set_flag("standstill",true)
+   shift("Coast",-2)
+
   var before:int=get_var("Energy")
   var supply:int=1+int(get_var("Grid") and s.turn>s.signed.Grid)
   var demand:int=2 if m in [1,2,7,8,12] else 1
@@ -143,6 +152,11 @@ func run_months(expected:int,answer:String="")->bool:
   s.news.push_front("Q%d    /    Inflation %.1f%%    •    Unemployment %.1f%%    •    Exports %.1fM"%[s.turn,s.econ.inflation*0.01,s.econ.unemployment*0.01,report.exports*0.001])
  f.close=s.pools.Cash
  s.ledger.append([start,f.fees,f.due,f.close])
+ if s.turn==2 and get_var("yard_pact"):
+  if not get_var("Training"):
+   shift("Chamber",-3)
+   s.news.push_front("June   /   The tutors go home. Rima releases three deputies from their pledge.")
+  else: s.news.push_front("June   /   Training funded. Rima retains all three yard votes.")
  if s.turn==2 and get_var("command") and get_var("Port"):
   shift("Authority",1)
   s.news.push_front("June   /   Port release strengthens the royal mandate.")
@@ -164,9 +178,85 @@ func close_turn(expected:int)->bool:
  if s.pending!="": return run_months(expected,s.pending)
  return true
 
+func hearing_ids()->Array[String]:
+ var result:Array[String]=[]
+ if s.calibration!="023" or s.pending!="" or s.turn>4: return result
+ match s.turn:
+  1:
+   if not (get_var("books_pact") or get_var("yard_pact") or get_var("faith_pact")): result.append("caucus")
+  2:
+   if not (get_var("mera") or get_var("refit")): result.append("shoal")
+  3:
+   if not (get_var("accord") or get_var("standstill") or get_var("war_motion")): result.append("crossing")
+   if not get_var("hearing_done") and (get_var("books_pact") or get_var("yard_pact") or get_var("Coast")!=get_var("Inland")): result.append("whip")
+  4:
+   if get_var("Passage") and not (get_var("convoy") or get_var("truce") or get_var("hold_line")): result.append("fleet")
+   if get_var("Cash")<1500000 and votes()<106 and not (get_var("clearance") or get_var("relief_talks")): result.append("bread")
+ return result
+
+func readiness()->int:
+ return get_var("refit")+get_var("lit_port")+get_var("convoy")
+
+func minister_advice(k:String)->String:
+ if k in s.signed or s.calibration!="023": return ""
+ match k:
+  "Training":
+   if get_var("yard_pact") and s.turn<=2: return "Rima Sol   /   The tutors have until June. Funding now keeps three yard deputies with Tal."
+   if get_var("yard_pact"): return "Rima Sol   /   The June vote has passed. Training can still help students, but the deputies are free to vote as they please."
+  "Passage":
+   return "Tarin Vale   /   "+("The refit gives us a head start. Either supply run will do." if get_var("refit") else "We missed the refit. We need both the August pier and a winter convoy. Each takes two reserve units.")
+  "Bond","Notes":
+   if get_var("books_pact"): return "Elena Marović   /   I’ll publish the terms. Every crown we borrow goes on the books as debt."
+  "Freight":
+   if get_var("yard_pact"): return "Rima Sol   /   These are the same apprentices we brought before the committee. They travel on the morning boat."
+  "Water","Ferries":
+   var gap:=get_var("Inland")-get_var("Coast")
+   if (k=="Water" and gap>=0) or (k=="Ferries" and gap<=0): return "Iven Tal   /   This favours a district that is already keeping pace. The other delegation will want its turn."
+ return ""
+
+func crisis_note()->String:
+ var notes:=PackedStringArray()
+ if s.calibration!="023": return ""
+ if get_var("Passage"):
+  if get_var("truce"): notes.append("Ceasefire signed. Winter demobilisation still costs 180M.")
+  else: notes.append("War with Karsin   •   %d/2 supply conditions met. Refits, August lights and the final convoy each count once. Fewer than two means defeat."%readiness())
+ elif get_var("accord"): notes.append("Mera accord   •   Both survey crews have access.")
+ elif get_var("standstill"): notes.append("East Sound   •   Survey suspended under the standstill.")
+ elif s.turn==3: notes.append("East Sound   •   Without an agreement or a funded crossing the crews must withdraw. Coastal support will fall.")
+ if get_var("yard_pact") and s.turn<=2 and not get_var("Training"): notes.append("Rima needs training funded by June to keep three votes.")
+ if s.turn<=4 and forecast().close<900000: notes.append("Crash risk   •   Below 900M in December, output under 19,500M will trigger a crash. Protect power and liquidity.")
+ if get_var("clearance"): notes.append("Armed district units have split. A crash and a lost majority now mean civil war.")
+ return "\n".join(notes)
+
+func national_result()->String:
+ if s.turn!=5 or s.calibration!="023" or s.econ.reports.is_empty(): return ""
+ var r:Dictionary=s.econ.reports.back()
+ if get_var("Cash")<900000 and r.real<19500000:
+  if get_var("clearance") and votes()<106: return "Civil war. The economic crash leaves the guard unpaid. District commanders refuse the clearance order and seize the relief depots. Elin and Tomas open the palace to displaced families."
+  return "Economic crash. Production has contracted and the Treasury cannot cover the next payroll cycle. The banks restrict withdrawals. At the Cavo yard, the Friday shift goes home before noon."
+ if get_var("Cash")>=1500000 and r.real>=20850000 and r.exports>=5080000 and r.jobs>=7750000 and votes()>=106 and not get_var("Passage"):
+  return "Economic powerhouse. Output, exports and employment have all cleared the winter targets with the reserve intact. For the first time in years, the yard is interviewing apprentices for a second shift."
+ return ""
+
+func foreign_result()->String:
+ if get_var("Passage"):
+  if get_var("truce"): return "Ceasefire with Karsin. The crews come home. The maritime claim remains unresolved."
+  if readiness()>=2: return "Victory over Karsin. The patrols keep the lane open until Karsin withdraws its buoys. The first civilian boat through is carrying mail."
+  return "Defeat by Karsin. The patrols run short of supplies. Under the armistice Varenna gives up access to East Sound."
+ if get_var("accord"): return "The Mera accord holds. Fishers from both countries witness the first joint survey."
+ if get_var("standstill"): return "The survey season ends without a shot. Karsin still controls the lane."
+ return ""
+
 func outcome()->String:
+ var result:=PackedStringArray()
+ for paragraph in [national_result(),foreign_result(),constitutional_result()]:
+  if paragraph!="": result.append(paragraph)
+ return "\n\n".join(result)
+
+func constitutional_result()->String:
  if coup(): return "After Tal loses the vote, General Varo bars the Speaker from the chamber and suspends the Charter. Tomas gets the signed result to Elin before the guard seals the building. Your reign ends in a military coup."
  if votes()<106: return "Confidence lost. Tal resigns and the Speaker begins coalition talks."
+ if national_result()!="" or get_var("Passage"): return "Tal retains the confidence of the Assembly."
  if get_var("Grid") and abs(get_var("River")-get_var("Lantern"))<=1: return "The settlement holds. The ward has permanent power and both councils sign the winter accord."
  return "A narrow settlement. Tal survives the vote. "+("The grid is secured, but the faith councils remain divided." if get_var("Grid") else "Venn enters winter without a permanent connection.")
 
@@ -213,6 +303,7 @@ func read_save(path:String)->Dictionary:
  for k in v.signed:
   if not tables.has(k) or not v.signed[k] is float or v.signed[k]<1 or v.signed[k]>mini(v.turn,tables[k][7]) or v.signed[k]!=floor(v.signed[k]): return {}
   v.signed[k]=int(v.signed[k])
+ if v.signed.has("Passage") and (v.signed.Passage!=3 or not v.flags.get("war_motion",false) or v.flags.get("accord",false) or v.flags.get("standstill",false)): return {}
  if v.signed.has("Extension") and (not v.signed.has("Grid") or v.signed.Extension<v.signed.Grid+2): return {}
  for item in v.news:
   if not item is String: return {}

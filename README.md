@@ -1,10 +1,14 @@
-# Hope for a Future • 0.2.4
+# Hope for a Future • 0.2.5
 
 Extract to a fresh directory. Import project.godot in Godot 4.8 standard, let the editor finish importing, then press F5. Choose Begin a reign. All play is offline. The Ink source has already been compiled.
 
-## New in 0.2.4
+## New in 0.2.5
 
-The 19 proposals appear as circumstances change. Check the Cavo manifest, release the transformer and fund Venn early enough to finish both construction quarters. The maternity wing can then go to a vote. Elin helps during the February emergency. The autumn council offers a decision on Assembly security. You can continue a 0.2.3 save without overwriting it. In Council meet Elena and Rima during January or April. Return in July or October for their follow-up. Treasury → National economy → Explore 19 industries shows the breakdown. To resume an old campaign use the menu entry for 0.2.2. Those worlds keep their original economics and 12 proposals. Saving uses a separate 0.2.4 slot.
+Start a new reign and choose **A committee afternoon** on the map. Return to the Council before closing each season. In April, meet the foreign minister about neighbouring Karsin. July decides whether a dispute over survey rights can be settled peacefully. In October the cabinet may need to manage a war or a blockade at home.
+
+The Treasury tracks the peacetime growth target. The Gazette remembers political agreements. The December review combines the economy, foreign affairs and confidence vote. This release still covers one year. For exact outcome rules see docs/architecture/STATE_COUNCIL.md, which contains spoilers.
+
+The 20 proposals appear as circumstances change. Check the Cavo manifest, release the transformer and fund Venn early enough to finish both construction quarters. The maternity wing can then go to a vote. Elin helps during the February emergency. The autumn council offers a decision on Assembly security. You can continue a 0.2.4 or 0.2.3 save without overwriting it. In Council meet Elena and Rima during January or April. Return in July or October for their follow-up. Treasury → National economy → Explore 19 industries shows the breakdown. To resume an old campaign use the menu entry for 0.2.2. Those worlds keep their original economics and 12 proposals. Saving uses a separate 0.2.5 slot.
 
 ## The economy
 

@@ -1,4 +1,6 @@
-# Hope for a Future • 0.2.4
+# Hope for a Future • 0.2.5
+
+Read STATE_COUNCIL.md for the new political calendar, foreign policy, economic outcomes and civil war. These rules supplement the original crisis.
 
 ## Current entry points
 
@@ -28,4 +30,4 @@ content/council.json entries contain stable ID, then an array of title, district
 
 ## Persistence
 
-Manual save is user://hope024.json. Interrupt checkpoint is user://hope024.json.auto. The menu can open hope023.json, hope022.json and their checkpoints without writing to either. Older economic worlds retain balance 022 when continued and re-saved. New campaigns use 023. Pre-economic files without econ use the older ledger until the next full quarter. The 2027 game retains its own slot.
+Manual save is user://hope025.json. Interrupt checkpoint is user://hope025.json.auto. The menu can open hope024.json, hope023.json, hope022.json and their checkpoints without writing to either. Older economic worlds retain balance 022 when continued and re-saved. New campaigns use 023. Pre-economic files without econ use the older ledger until the next full quarter. The 2027 game retains its own slot.

@@ -1,3 +1,9 @@
+# Hope for a Future • 0.2.5
+
+Six conditional audiences connect the Assembly, ministers, faith councils and district grievances to a dispute with Karsin. Drafting a war motion reveals a separate vote. December can combine a foreign victory or defeat, ceasefire or settlement with a domestic crash, civil war, economic powerhouse or ordinary conditions and the constitutional result. Read docs/architecture/STATE_COUNCIL.md before editing. The 2050 scenario remains a four-quarter prototype.
+
+Godot 4.8 headless tests passed including 154 state council checks, 1,016 economic checks and 72 family and eligibility checks. A synthetic 0.2.4 save preserved Q1 and Q2 accounts across import and resumed into Q3. Manual saves now use hope025.json. The new Passage obligation uses calibration 023’s existing fee calculation. The 022 campaign keeps its original catalogue. Next playtest the debate order, end-of-year explanations and readability in a desktop window. No Windows playtest or export was performed.
+
 # Hope for a Future • 0.2.4
 
 Godot 4.8 headless verification passed 1,016 economic checks and 72 family, proposal and save checks. The 0.2.3 fixture was generated from the previous release. Windows rendering and individual player files remain untested.

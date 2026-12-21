@@ -24,3 +24,4 @@ run_check --headless --script tests/origins.gd
 run_check --headless --script tests/economy.gd
 run_check --headless --script tests/recovery.gd
 run_check --headless --script tests/loyalty.gd
+run_check --headless --script tests/state_council.gd

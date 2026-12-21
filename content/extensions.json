@@ -14,5 +14,21 @@
     "Venn connects the maternity wing to the tested substation.",
     "Grid",
     106
+  ],
+  "Passage": [
+    "Authorise the armed crossing",
+    "Cavo",
+    "Karsin has closed the survey lane. The captain awaits a parliamentary mandate. A yes vote starts a war.",
+    "180M now and 180M in winter even after a ceasefire. Victory needs any two of a spring refit, restarting the port in August and sending two reserve units in autumn. Otherwise expect defeat unless you negotiate a ceasefire.",
+    180,
+    0,
+    2,
+    3,
+    {
+      "Chamber": -1
+    },
+    "War with Karsin begins in East Sound. The Assembly releases the first 180M.",
+    "",
+    106
   ]
 }

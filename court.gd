@@ -1,4 +1,5 @@
 extends "res://main.gd"
+const HEARINGS={"caucus":"A committee afternoon","shoal":"The eastern claim","crossing":"The buoy line","fleet":"The last supply run","bread":"The relief road","whip":"Four undecided deputies"}
 const Crown=preload("res://sim/crown.gd")
 const Map=preload("res://province.gd")
 var realm:=Crown.new()
@@ -32,6 +33,8 @@ func menu():
  if FileAccess.file_exists(save_path): btn(v,"Continue  •  2050",resume)
  if FileAccess.file_exists(save_path+".auto"): btn(v,"Resume monthly checkpoint",resume.bind(save_path+".auto"))
  for suffix in ["",".auto"]:
+  var last_slot="user://hope024.json"+suffix
+  if FileAccess.file_exists(last_slot): btn(v,"Continue 0.2.4 "+("checkpoint" if suffix else "reign"),resume.bind(last_slot))
   var newer="user://hope023.json"+suffix
   if FileAccess.file_exists(newer): btn(v,"Continue 0.2.3 "+("checkpoint" if suffix else "reign"),resume.bind(newer))
   var path="user://hope022.json"+suffix
@@ -59,6 +62,7 @@ func start():
  begin("winter")
 
 func begin(k:String):
+ if k in HEARINGS and k not in realm.hearing_ids(): return
  chapter=k
  board_open=false
  ink=InkStory.new(FileAccess.get_file_as_string("res://content/reign.json").trim_prefix("\ufeff"),get_node("/root/__InkRuntime"))
@@ -99,7 +103,7 @@ func read_page():
  art(890,470)
  var v=column(54,42,790,678)
  line(v,({"quay":"CAVO","bedside":"VENN"}.get(chapter,"LYR"))+"    /    "+date().to_upper(),17,GOLD)
- line(v,{"safeguards":"Who holds the keys?","ministers":"The early crossing","return_visit":"Sixteen signatures","february":"The ward phone","august":"The last ferry","quay":"The freight office","bedside":"The night shift","winter":"Wednesday morning","study":"The royal seal","spring":"The hearing","summer":"The heat wave","autumn":"The family accounts"}[chapter],44,WHITE,true)
+ line(v,HEARINGS[chapter] if chapter in HEARINGS else {"safeguards":"Who holds the keys?","ministers":"The early crossing","return_visit":"Sixteen signatures","february":"The ward phone","august":"The last ferry","quay":"The freight office","bedside":"The night shift","winter":"Wednesday morning","study":"The royal seal","spring":"The hearing","summer":"The heat wave","autumn":"The family accounts"}[chapter],44,WHITE,true)
  prose(v,story_text.replace("KINGNAME",realm.s.king).replace("\n","\n\n"))
  if ink.current_choices.is_empty():
   var caption={"february":"Close February and March  →  April hearing","august":"Close August and September  →  October council","spring":"Open the April session","summer":"Open the July session","autumn":"Open the October session"}.get(chapter,"Continue    →")
@@ -118,6 +122,10 @@ func choose(i:int):
  advance()
 
 func finish_chapter():
+ if chapter in HEARINGS:
+  if chapter=="crossing" and realm.get_var("war_motion"): dossier("Passage")
+  else: council()
+  return
  if chapter in ["february","august"]:
   var t=realm.s.turn
   if realm.run_months(t,chapter): next_audience(t)
@@ -197,11 +205,15 @@ func board():
  var v=column(785,104,531,613)
  if realm.s.turn==5:
   line(v,"December   /   After the final division",18,MUTED)
-  line(v,"The winter vote",32,GOLD,true)
+  line(v,"The year in review",32,GOLD,true)
   line(v,realm.outcome(),21)
   line(v,"A message from Elin",25,GOLD,true)
   if realm.coup():
    line(v,"“I’m with Uncle Tomas. We’ve got the record of the vote. If you can hear this, please just ring once.”",20)
+  elif realm.national_result().begins_with("Civil") or realm.national_result().begins_with("Economic crash"):
+   line(v,"“I’ve got Leda on the other line. We can get thirty beds into the old ballroom if you help me move the piano. Come downstairs.”",20)
+  elif realm.get_var("Passage"):
+   line(v,"“Uncle Tomas is driving to the quay to meet the families. I’ve put your coat in the car. We’ll wait for you.”",20)
   elif realm.get_var("Elin")>0:
    line(v,"“Come round on Wednesday. Bring oranges. I’ve got something for you.” Attached is a twelve-second recording. This time, just before the sneeze, you can hear your mother laughing.",20)
   else:
@@ -210,6 +222,8 @@ func board():
   btn(v,"Read the year’s headlines",gazette)
   return
  line(v,["The hospital hold","The supply hearing","Summer rationing","The confidence vote"][realm.s.turn-1],33,GOLD,true)
+ if not realm.hearing_ids().is_empty(): btn(v,"Council   /   "+HEARINGS[realm.hearing_ids()[0]],begin.bind(realm.hearing_ids()[0]),true)
+ if realm.crisis_note()!="": line(v,realm.crisis_note(),18,GOLD)
  var port="The hold is lifted." if realm.get_var("Port") else "Release the transformer at Cavo by June."
  var repair="The installation is funded." if realm.get_var("Grid") else "The substation still needs 106 votes by September."
  if not realm.get_var("Port"): repair="The engineers need the transformer before they can cost the work." if realm.s.turn<=2 else "The summer delivery window closed without a release."
@@ -240,6 +254,9 @@ func district(town:String):
 func council(filter_by:String="All"):
  shell("Royal council")
  if realm.s.turn<=4:
+  for k in realm.hearing_ids(): btn(content,"Convene   /   "+HEARINGS[k],begin.bind(k),true)
+  if realm.crisis_note()!="": line(content,realm.crisis_note(),19,GOLD)
+  line(content,"Whip’s count   •   %d votes, 106 needed    /    Regional gap %d    /    Faith gap %d"%[realm.votes(),absi(realm.get_var("Coast")-realm.get_var("Inland")),absi(realm.get_var("River")-realm.get_var("Lantern"))],19)
   if not realm.get_var("briefed") and realm.s.turn<=2: btn(content,"Meet the finance and labour ministers",begin.bind("ministers"),true)
   elif realm.get_var("briefed") and not realm.get_var("followed") and realm.s.turn>=3: btn(content,"Receive Rima’s report from Cavo",begin.bind("return_visit"),true)
   if realm.s.turn==4 and not realm.get_var("security_set"): btn(content,"Hear the Speaker’s request for protection",begin.bind("safeguards"),true)
@@ -276,6 +293,7 @@ func dossier(k:String):
  line(v,r[2],22)
  line(v,"Advice from the council",29,GOLD,true)
  line(v,r[3],21)
+ if realm.minister_advice(k)!="": line(v,realm.minister_advice(k),19,GREEN)
  if k=="Bond": line(v,"The principal stays on the books after 2050.",18,MUTED)
  if k=="Port" and realm.get_var("depot"): line(v,"Your depot records confirm the serial number. The cargo can leave under your seal.",18,GREEN)
  if r.size()>11: line(v,"The whip expects %d votes. A majority needs 106."%realm.votes(),19,GREEN)
@@ -323,6 +341,12 @@ func treasury_view():
  var v=column(42,110,592,595)
  btn(v,"National economy    →",economy_view,true)
  btn(v,"Revenue, spending and debt    →",accounts_view)
+ if realm.s.calibration=="023":
+  line(v,"Peacetime target   /   December",21,GOLD)
+  line(v,"Keep 106 votes and 1,500M in reserve without going to war. Reach 20,850M real output, 5,080M exports and 7,750,000 jobs.",18)
+  if not realm.s.econ.reports.is_empty():
+   var report:Dictionary=realm.s.econ.reports.back()
+   line(v,"Latest quarter   •   "+money(report.real)+" output   /   "+money(report.exports)+" exports   /   "+str(report.jobs)+" jobs",18,GREEN)
  line(v,"Year-end cash" if done else "Projected closing cash",22,GOLD)
  line(v,money(close),44,WHITE,true)
  line(v,("Below the protected reserve by " if close<1500000 else "Available above the reserve    ")+money(abs(close-1500000)),20,GREEN if close>=1500000 else GOLD)
@@ -373,6 +397,8 @@ func gazette():
 
 func review2050():
  shell("Quarterly review")
+ if realm.crisis_note()!="": line(content,realm.crisis_note(),19,GOLD)
+ for k in realm.hearing_ids(): btn(content,"Still available   /   "+HEARINGS[k],begin.bind(k))
  var f=realm.forecast()
  line(content,"This quarter closes at "+money(f.close)+".",26,GOLD,true)
  line(content,"Receipts "+money(f.revenue)+"     •     Operations "+money(f.operations)+"     •     Interest "+money(f.interest)+"     •     Borrowing "+money(f.issue),19)

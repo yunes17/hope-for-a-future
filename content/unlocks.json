@@ -12,5 +12,11 @@
   "Extension": {
     "completed": "Grid",
     "quarters": 2
+  },
+  "Passage": {
+    "start": 3,
+    "any": [
+      "war_motion"
+    ]
   }
 }

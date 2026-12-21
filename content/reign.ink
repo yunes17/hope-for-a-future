@@ -410,3 +410,126 @@ Elin puts the Speaker on the other line. “She’s offered parliamentary escort
     ~ Shift("Chamber",2)
     Tomas folds his copy of the order. “I’ll stay with the Speaker. If he tries to close the chamber, you’ll hear it from me.”
     -> END
+
+=== caucus ===
+Prime Minister Iven Tal has taken the place nearest the radiator. He’s laid three handwritten amendments across it to dry.
+“Somebody put flowers on my desk for your mother,” he says. “I’ve knocked them over twice.”
+Elena Marović, the finance minister, peels off the first sheet. “The budget committee will back borrowing if we publish every repayment. I can bring two deputies. They’ll want to see those accounts before we ask for another ship.”
+Rima Sol, the labour minister, has a different offer. “Three coast members will come with me if the yards get a hearing on apprenticeships. One of them spent twenty years teaching kids to weld. He’d quite like to see the classroom again.”
+“We have one committee afternoon,” Tal says. “Which file do I take upstairs?”
++ [Open the debt books. Gain two votes and Elena’s backing.]
+    ~ SetFlag("books_pact",true)
+    ~ Shift("Chamber",2)
+    Tal puts the sheet back on the radiator. “Five more minutes. The last zero’s still running.”
+    -> END
++ [Hear the apprentices. Gain three votes, but lose their backing in July without funded training.]
+    ~ SetFlag("yard_pact",true)
+    ~ Shift("Chamber",3)
+    “I’ll have the foreman keep the classroom open,” Rima says. “If we can’t pay the tutors by June, I want to be the one to tell them.”
+    -> END
++ [Reserve the afternoon for the two faith councils. Narrow the gap between them.]
+    ~ SetFlag("faith_pact",true)
+    {GetVar("River") < GetVar("Lantern"):
+        ~ Shift("River",2)
+    - else:
+        {GetVar("Lantern") < GetVar("River"):
+            ~ Shift("Lantern",2)
+        - else:
+            ~ Shift("Chamber",1)
+        }
+    }
+    The Lantern Church sends a priest. The River Fellowship sends the woman who drives the clinic bus. They spend most of the afternoon rearranging the stops.
+    -> END
+
+=== shoal ===
+Tarin Vale, your foreign minister, passes you a plastic bag. Inside is a child’s drawing of a fishing boat with seven enormous windows.
+“My niece drew this for her father. He keeps it above the radio. Yesterday a patrol from Karsin boarded his boat and took the logbook. They sent this back with the papers.”
+Karsin, our eastern neighbour, claims the waters around East Sound. Both countries have issued survey licences there since the border fighting in 1996. Now Karsin wants a share of the seabed royalties before it lets survey crews through.
+“The island republic of Mera will host talks if we give the fishing crews a seat,” Tarin says. “Or we can use the repair berth for our patrol boats. We have to tell the yard today.”
+{GetVar("books_pact") > 0:Elena has already put the maintenance accounts on the table. “You can have the berth. The passenger launch waiting for its engine goes to the back of the queue.”}
++ [Send both crews to Mera. Secure a chance at a joint survey.]
+    ~ SetFlag("mera",true)
+    Tarin goes into the corridor. You hear her say, “Yes, you can wear those trousers. It’s a meeting, Dad, they’re not going to marry you off.”
+    -> END
++ [Give the berth to the patrols. Improve readiness at the cost of coastal support.]
+    ~ SetFlag("refit",true)
+    ~ Shift("Coast",-1)
+    The yard sends the revised list. At the bottom someone has added, in pencil, the number of commuters who’ll need a lift.
+    -> END
+
+=== crossing ===
+In East Sound, our eastern neighbour Karsin has tied a chain of buoys across the survey lane. The passenger channel remains open. Tarin Vale, your foreign minister, puts a recording on the table. The captain of our survey ship is asking permission to turn around. You can hear a spoon rattling in a cup.
+{GetVar("mera") > 0:“We have a draft from Mera,” Tarin says. “Equal access, shared royalties if they find anything. The crews insisted that neither coast guard can board a fishing boat alone.”|“Their minister offered a six-month standstill,” Tarin says. “They’ll leave the buoys where they are. We’ll lose the rest of the survey season.”}
+{GetVar("refit") > 0:The patrols are back from the yard. Their crews have had eleven days together at sea.}
+“An armed crossing means war,” Tal says. “I’ll need 106 votes, and 180 million this quarter and again in winter. Until the vote, the captain waits outside.”
++ {GetVar("mera") > 0} [Sign the joint survey. Reopen the lane and gain coastal support.]
+    ~ SetFlag("accord",true)
+    ~ Shift("Coast",2)
+    Tarin rings the captain. He asks her to repeat the order. The second time you can hear cheering through the bridge door.
+    -> END
++ [Accept the standstill. Keep the peace and lose coastal support.]
+    ~ SetFlag("standstill",true)
+    ~ Shift("Coast",-2)
+    The survey ship turns back. Rima starts calling the seasonal crews before they hear it on the news.
+    -> END
++ [Ask the Assembly to consider an armed crossing. A separate vote is required.]
+    ~ SetFlag("war_motion",true)
+    “I’ll leave the line open,” Tarin says. “If July closes without a vote, I’m bringing them home under the standstill.”
+    -> END
+
+=== fleet ===
+Since the July vote, the patrols have been fighting to keep the survey lane open. The first letter from the patrol ship is addressed to the palace laundry. A sailor wants to know if there’s a way to get engine oil out of a baby blanket.
+Rima Sol, the labour minister, lays it beside the casualty list. “He was going home on leave. The other crew can’t get out to replace him.”
+{GetVar("lit_port") > 0:The August restart kept the supply pier open.|The blackout cost the fleet a resupply run in August.}
+{GetVar("refit") > 0:The refitted boats are still on station.|Two patrols are waiting for parts.}
+“Two of three things can carry us through,” the admiral says. “Refitted patrols, the August convoy, or a final lift from the emergency reserve. Otherwise we have to give up the lane.”
++ {GetVar("Energy") >= 2} [Send the final lift. Use two reserve units.]
+    ~ Shift("Energy",-2)
+    ~ SetFlag("convoy",true)
+    The quartermaster rings back at dusk. “They’ve taken the stores. I sent a clean blanket out with them.”
+    -> END
++ [Hold with the supplies already at sea.]
+    ~ SetFlag("hold_line",true)
+    Rima takes the letter home. “My brother worked in that yard for years. He’ll know what to do about the oil.”
+    -> END
++ [Accept a ceasefire. Withdraw the survey and recognise neither claim.]
+    ~ SetFlag("truce",true)
+    ~ Shift("Coast",-1)
+    The admiral reads the recall twice. Tarin waits for the captain to read it back before she sits down.
+    -> END
+
+=== bread ===
+The Treasury has fallen below its protected reserve. Tal cannot count on a majority. Two district councils have begun holding back relief trucks for their own queues. Volunteers at one roadblock are carrying rifles.
+Elin spreads out a map on the kitchen table. “Leda drove this road yesterday. They made her open every box. Even the one with her lunch in it.”
+{GetVar("faith_pact") > 0:The clinic driver from the winter hearing has already persuaded both congregations to send witnesses.}
+Rima Sol, the labour minister, wants the River Fellowship and Lantern Church to escort the trucks together. The governor wants the guard to clear the road by force. Tal warns that if the Treasury fails and local units split, armed clearance could start a civil war.
++ [Send joint relief teams. Recover two votes and give both districts the same manifest.]
+    ~ SetFlag("relief_talks",true)
+    ~ Shift("Chamber",2)
+    The first lorry crosses with a priest in the passenger seat. At the next checkpoint he gets out to let the clinic driver take his place.
+    -> END
++ [Order armed clearance. Risk civil war if the economy crashes and the government loses confidence.]
+    ~ SetFlag("clearance",true)
+    ~ Shift("Chamber",-2)
+    The governor reports the road open. Then a second message arrives. Half the local guard has gone home with its weapons.
+    -> END
+
+=== whip ===
+Prime Minister Tal has pencilled a circle around the names of four deputies. “They keep asking who gets the second delivery. I can get them back in the room if we can show them the route.”
+{GetVar("yard_pact") > 0:{GetVar("Training") > 0:Rima brings in the tutors. The yard kept its end of the agreement.|Rima closes her folder. “I told them in June. I won’t ask them to come back on another promise.”}}
+{GetVar("books_pact") > 0:Elena has brought the repayment register. “The committee checked the figures. They’ll listen to me.”}
++ {GetVar("books_pact") > 0} [Let Elena lead a public budget hearing. Recover two votes.]
+    ~ Shift("Chamber",2)
+    ~ SetFlag("hearing_done",true)
+    Elena refuses the chair at the head of the table. “I’ll sit by the screen. Last time nobody could see what I was pointing at.”
+    -> END
++ {GetVar("yard_pact") > 0 && GetVar("Training") > 0} [Ask Rima and the tutors to negotiate a coastal delivery. Improve coastal standing by two.]
+    ~ Shift("Coast",2)
+    ~ SetFlag("hearing_done",true)
+    A tutor hands Tal the keys to the training van. “Bring it back with a full tank.”
+    -> END
++ [Give the overlooked district the next delivery. Reduce the territorial gap by up to two.]
+    ~ SetFlag("equalise",true)
+    ~ SetFlag("hearing_done",true)
+    Tal pins the amended route outside his office. By evening somebody has put a bus timetable beside it.
+    -> END
