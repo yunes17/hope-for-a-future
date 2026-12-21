@@ -23,3 +23,4 @@ run_check --headless --resolution 1156x697 --script tests/ink_check.gd
 run_check --headless --script tests/origins.gd
 run_check --headless --script tests/economy.gd
 run_check --headless --script tests/recovery.gd
+run_check --headless --script tests/loyalty.gd

@@ -81,7 +81,7 @@ func run():
     ui.finish_chapter()
   print(g.outcome())
   if friendly: check(g.outcome().contains("settlement holds"),"settlement")
-  else: check(g.outcome().contains("coup"),"coup")
+  else: check(g.outcome().contains("Confidence lost"),"constitutional defeat")
   check((g.votes()>=106)==friendly,"contrasting vote")
   ui.board()
   await layout(ui)

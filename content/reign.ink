@@ -145,18 +145,19 @@ Tomas is trying to work the little brass catch on his briefcase. He used to open
 He lays the dispatch sheet beside yours. “A trustee of our family foundation owns the carrier. If I’d let that truck leave without a review, we’d have been accused of paying our own people twice.”
 “How long have you known?”
 “Since the week before she died.”
-Elin comes in without knocking. “I want the hold lifted. And I want a copy of that slip before it disappears.”
+Elin comes in without knocking. “Can we get the truck moving while you check the invoices? The ward can’t wait for the accountants.”
+Tomas takes off his glasses. “Yes. If you sign the release, I’ll take responsibility for the delay. I should have brought it to you sooner.”
 + [Hand Elin the original. Keep a copy for the council.]
     ~ SetFlag("copy", true)
     ~ Shift("Elin", 2)
     ~ Shift("Tomas", -2)
-    Tomas puts his keys on the desk. “I’d have given you the file if you’d asked.”
+    “Let me find the first invoice too,” Tomas says. “You’ll need both if you’re going to explain why I stopped it.”
     -> council
 + [“Tomas, bring me the freight register tonight. Keep this in the family until then.”]
     ~ SetFlag("private", true)
     ~ Shift("Tomas", 2)
     ~ Shift("Elin", -2)
-    Elin takes a photograph of the slip before you can fold it. “Just in case.”
+    “Can I photograph it for our records?” Elin waits for your nod. “I think the nurses deserve an explanation. I’ll leave that call to you.”
     -> council
 
 === council ===
@@ -165,7 +166,7 @@ By two you’re back in the study. Iven Tal, the prime minister, has brought a c
 “Your mother used to feed me on days like this. I thought somebody should remember to feed you.”
 He unfolds the division list. His coalition has 112 of the Assembly’s 210 seats. Six names are circled.
 “Those six represent ferry towns. If we send fuel inland, they want to know which sailings they’ll lose.”
-“The palace controls the ports and emergency stores. Your seal will get fuel to Venn today. A new substation needs money from my budget, and I have to get that through the Assembly.”
+“The palace controls the ports and emergency stores. Your seal will get fuel to Venn today. The engineers can draw up a proposal for the Assembly once the transformer leaves the quay.”
 + [“Open the emergency stores today.”  •  40M and 1 authority]
     ~ TriggerDecree("Fuel")
     Tal calls the duty officer. “Get a driver to the depot. I have the king’s order.”
@@ -183,9 +184,9 @@ The last week of March goes into a brown box marked WINTER ACCOUNTS. On the firs
 {GetVar("estranged") > 0:There’s a petrol station birthday card on your desk. Inside, Elin has written “Two years left to go.”}
 {GetVar("carers") > 0:Elin rings before the hearing. “He’s fine,” she says, and you both laugh.}
 
-{GetVar("Fuel") > 0:Leda sends a photograph of the generator log. The ward got through winter without moving a patient.|Leda sends the transfer list. Three patients spent the coldest night in the corridor of another hospital.}
+{GetVar("Fuel") > 0:Leda sends a photograph of the generator log. The ward got through winter without moving a patient.|Leda sends the transfer list. In January, three patients spent the coldest night in the corridor of another hospital.}
 At the spring budget hearing, the Speaker asks who held up the transformer.
-{GetVar("Elin") >= 2:Elin slides a signed statement under your hand. “You can use my name.”|Elin takes her seat in the public gallery. She has brought her own lawyer.}
+{GetVar("Elin") >= 2:Elin slides a signed statement under your hand. “You can use my name.”|Elin squeezes your shoulder. “I’d rather stay out of the papers. I’ll be right behind you.”}
 + {GetVar("Elin") >= 2} [Call Elin as a witness.]
     ~ SetFlag("witness", true)
     ~ Shift("Chamber", 3)
@@ -196,7 +197,7 @@ Tomas looks up for the first time. She meets his eye and reads the date aloud. T
 + [Release the freight register to the committee.]
     ~ SetFlag("register", true)
     ~ Shift("Chamber", 1)
-    The clerk breaks the seal in front of the committee. Tomas leaves before the reading.
+    The clerk breaks the seal in front of the committee. Tomas moves his chair so the clerk can spread out the invoices.
     -> END
 + [Invoke household privilege and withhold the names.]
     ~ Shift("Tomas", 2)
@@ -230,8 +231,8 @@ On the first Sunday of October, Elin brings the household books to lunch. The co
 {GetVar("Bond") > 0:September’s note has been rolled over. Tal has sent the first interest statement.|The September note has been paid. Tal has underlined the remaining cash balance twice.}
 {GetVar("food") < 5400:Elin is wrapping the leftover bread in a napkin. “Do you remember when we used to feed the ends to the gulls? The woman at the bakery told me people buy them by the bag now.”}
 {GetVar("unemployment") > 1450:There’s a message on your old phone from the quay. A supervisor you know is asking if the palace is hiring. He’s asking for himself.}
-{GetVar("family_first") > 0:{GetVar("breakfast") > 0:Elin sets two places before the household arrives. Wednesday breakfast has survived the year.|Elin has stopped putting Wednesdays in your diary.}}
-{GetVar("listen") > 0:{GetVar("called") > 0:Leda’s handwritten note begins “Dear KINGNAME”. She’s crossed out “Your Majesty”.|A reminder on your phone still reads “Ring the ward”.}}
+{GetVar("family_first") > 0:{GetVar("breakfast") > 0:Elin sets two places before the household arrives. Wednesday breakfast has survived the year.|{GetVar("lunch") > 0:Elin brings a bag of rolls. “Breakfast at lunchtime. We’re getting quite good at this.”|Elin nudges your plate closer. “Eat before it gets cold.”}}}
+{GetVar("listen") > 0:{GetVar("called") > 0:Leda’s handwritten note begins “Dear KINGNAME”. She’s crossed out “Your Majesty”.|{GetVar("generator") > 0:Leda’s note ends with a thank-you for the loan of the generator.|Elin asks if you’ve heard from the ward lately.}}}
 {GetVar("command") > 0:{GetVar("Port") > 0:Tomas has framed your first release order. He hung it where the old household warrants used to be.|Tomas has brought the unsigned freight release. “You wanted to open the door yourself,” he says.}}
 
 The annual council meets in the dining room. This time you sit in your mother’s chair.
@@ -242,12 +243,15 @@ Tomas asks to keep control of the household accounts. “Someone has to tell the
     ~ Shift("Elin", 1)
     ~ Shift("Tomas", -2)
     ~ SetFlag("auditor", true)
-    Tomas surrenders the keys. He asks the clerk to forward his personal letters.
+    Tomas takes the accounts key off his ring. “It’ll take me a while to get used to this.”
+He keeps turning the ring round his finger. “Am I still taking you fishing on Sunday?”
+“You’d better. I’ve already bought the worms.”
     -> END
 + [Retain Tomas and require him to report directly to you.]
     ~ Shift("Tomas", 2)
     ~ Shift("Chamber", -2)
-    Elin leaves her copy with the Speaker. Tomas takes the keys back.
+    “I’d have picked the auditor,” Elin says. “Can we at least agree to read the figures together once a month?”
+Tomas pulls his chair over. “We can start now. You’ve got better eyes than I have.”
     -> END
 
 === quay ===
@@ -257,7 +261,7 @@ The foreman at Cavo turns his camera towards the dispatch office. {GetVar("Port"
     ~ Shift("Chamber", 1)
     ~ Shift("Tomas", -1)
     ~ SetFlag("manifest",true)
-    “I’ll keep the original here. Your uncle’s office will know who sent it.”
+    “I’ll keep the original here. Your uncle’s office has offered to help us trace the second seal.”
     -> END
 + [Have the household check both numbers privately.]
     ~ Shift("Tomas", 1)
@@ -281,23 +285,34 @@ Leda answers from the ward. Someone in the background is trying to find a missin
     -> END
 
 === february ===
-Four Wednesdays have passed since the oath. {GetVar("kept_voice") > 0:Your mother’s voice wakes you a minute before the phone rings.|The kettle has just boiled when the phone rings.}
-Elin is downstairs with breakfast. Leda is on the other line. A cold snap has taken another feeder out of service. The ward has enough heat until noon.
-{GetVar("engineer") > 0:You recognise the fault code. The crew can safely switch one of the reserve lines.}
-{GetVar("listen") > 0:“You gave me this number,” Leda says. “I hope you meant it.”}
-{GetVar("family_first") > 0:Elin looks at the two plates. “I could put yours in the oven.”}
-+ {GetVar("Energy") >= 2} [Take Leda’s call and switch two reserve units to Venn.]
+On the first Wednesday of February, Elin arrives with a paper bag tucked inside her coat. “The baker said these would stay warm all the way up the hill. He was lying.”
+You’re halfway through splitting a roll when Leda rings from Venn. The west wing has lost its heating. The backup sockets still work, but the radiators are already cold.
+“Go on,” Elin says. She takes the knife from you, still holding the other half of the roll. “I’ll find out who’s on duty at the port.”
+{GetVar("listen") > 0:“You said I could call,” Leda says. “I know what time it is.”}
+“You’ve got me. Let’s get you some heat.”
+{GetVar("Energy") >= 2:The dispatcher can switch the ward to the national reserve. That leaves two fewer units for the next outage.|The dispatcher rules out a transfer. There aren’t two units left in the reserve.}
+Elin comes back with the harbour master on her phone. He can send a mobile generator if he takes the crew off the morning ferry.
++ {GetVar("Energy") >= 2} [Draw two reserve units. Keep the ferry running.]
     ~ SetFlag("called",true)
+    ~ SetFlag("ward_answered",true)
     ~ Shift("Energy",-2)
     ~ Shift("Inland",1)
-    The connection crackles. “Hear that?” Leda asks. Somewhere on the ward a child is complaining that his radiator is too hot.
-    -> END
-+ [Keep breakfast with Elin. Ask the port to lend its mobile generator.]
-    ~ SetFlag("breakfast",true)
-    ~ Shift("Elin",1)
+    Leda holds the phone against a radiator. There’s a knock, a gurgle, then somebody asking her why on earth she’s doing that.
+    “His Majesty wanted to hear it,” she says. You can hear her laughing.
+    -> later
++ [Send the mobile generator. Ask the port to rebook the morning passengers.]
+    ~ SetFlag("generator",true)
+    ~ SetFlag("ward_answered",true)
     ~ Shift("Coast",-1)
-    Elin halves an orange. “Mum always gave me the half with the sticker.” The port cancels a ferry sailing to spare the generator. Before lunch the harbour master rings to tell you how many people had to turn back.
-    -> END
+    The van reaches Venn a little before ten. Leda rings back to say the first radiator is hot. The harbour master sends you a list of passengers still waiting for a place on the afternoon boat.
+    -> later
+
+=== later ===
+By the time you get back to the kitchen, the rolls are gone. There’s a note in Elin’s handwriting.
+“Had to go. Ate yours too. You can take it up with me at lunch.”
+{GetVar("family_first") > 0:You find her in the garden at one with a second paper bag. “I thought Wednesdays were sacred,” you tease. “They are,” she says. “Nobody said anything about the hour.”}
+    ~ SetFlag("lunch",GetVar("family_first") > 0)
+-> END
 
 === august ===
 July ends with six days of unbroken heat. Shortly after midnight on the first of August the grid dispatcher sends a photograph of the harbour. Only the red navigation lights are on.
@@ -377,4 +392,21 @@ Rima has come back with an envelope addressed to you in sixteen different hands.
 + [Ask the Speaker to display it outside the committee room.]
     ~ Shift("Chamber",1)
     The following week a deputy sends you a photograph of the bench in use. An old man is asleep on it, his newspaper folded under his head.
+    -> END
+
+
+=== safeguards ===
+As the autumn session opens, the Speaker phones from the Assembly. Several deputies have been threatened on their way to work. Two are considering staying home.
+General Varo, the commander of the national guard, wants sole control of access to the chamber until the result is announced. The two deputies say they’ll attend if he gets it.
+“I served with Varo,” your uncle Tomas says. “He’ll keep the door safe. I’m less sure he’ll give the keys back if Tal loses.”
+Elin puts the Speaker on the other line. “She’s offered parliamentary escorts. The two deputies still aren’t happy about it, but the chamber would keep its own keys.”
++ [Keep the Speaker in charge. Offer parliamentary escorts.]
+    ~ SetFlag("security_set",true)
+    “I’ll go in with the first group,” Tomas says. “Some of those people have known me since I had hair.”
+    -> END
++ [Give Varo sole command. Gain two votes and risk a coup if Tal loses.]
+    ~ SetFlag("security_set",true)
+    ~ SetFlag("guard_mandate",true)
+    ~ Shift("Chamber",2)
+    Tomas folds his copy of the order. “I’ll stay with the Speaker. If he tries to close the chamber, you’ll hear it from me.”
     -> END

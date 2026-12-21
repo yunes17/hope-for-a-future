@@ -1,5 +1,5 @@
 extends RefCounted
-const SLOT="user://hope023.json"
+const SLOT="user://hope024.json"
 const Economy=preload("res://sim/economy.gd")
 const Legacy=preload("res://sim/economy022.gd")
 var current:=Economy.new()
@@ -13,9 +13,11 @@ var old_rules:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://
 var rules:Dictionary:
  get: return old_rules if s.calibration=="022" else current_rules
 var current_rules:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/council.json"))
+var unlocks:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/unlocks.json"))
 var s: Dictionary={"calibration":"023","months":[],"offset":0,"pending":"","schema":2050,"king":"Sam","turn":1,"flags":{},"opinions":{"River":0,"Lantern":0,"Tomas":0,"Elin":0,"Coast":0,"Inland":0,"Chamber":0},"pools":{"Energy":4,"Authority":4,"Cash":2800000},"signed":{},"news":[],"ledger":[],"debug":false}
 
 func _init()->void:
+ current_rules.merge(JSON.parse_string(FileAccess.get_file_as_string("res://content/extensions.json")))
  s.econ=model.initial()
 
 func get_var(key:String)->int:
@@ -52,13 +54,39 @@ func forecast(extra:String="")->Dictionary:
  if s.pending!="": result.close+=s.months.back()[1]
  return result
 
+func revealed(k:String)->bool:
+ if not rules.has(k): return false
+ if s.signed.has(k): return true
+ var row:Array=rules[k]
+ if s.turn>row[7]: return false
+ if row.size()>10 and row[10]!="" and not s.signed.has(row[10]): return false
+ var gate:Dictionary=unlocks.get(k,{})
+ if s.turn<gate.get("start",1): return false
+ if gate.has("completed"):
+  if not s.signed.has(gate.completed) or s.ledger.size()<s.signed[gate.completed]+gate.quarters-1: return false
+ if gate.has("any"):
+  for flag in gate["any"]:
+   if get_var(flag): return true
+  return false
+ return true
+
+func visible_orders()->Array[String]:
+ var result:Array[String]=[]
+ for k in rules:
+  if revealed(k): result.append(k)
+ return result
+
+func coup()->bool:
+ return s.turn==5 and votes()<106 and get_var("guard_mandate")==1
+
 func blocked(k:String)->String:
  if s.pending!="" or not rules.has(k) or s.turn>4: return "Session closed."
  var r:Array=rules[k]
  if k in s.signed: return "Already enacted."
  if s.turn>r[7]: return "The deadline has passed."
  if r.size()>10 and r[10]!="" and not s.signed.has(r[10]): return "First enact "+rules[r[10]][0]+"."
- if r.size()>11 and votes()<r[11]: return "Only %d of 106 votes secured. Publish the manifests or address regional grievances."%votes()
+ if not revealed(k): return "This proposal is not yet available."
+ if r.size()>11 and votes()<r[11]: return "Only %d of 106 votes secured. Consult the council or address regional grievances."%votes()
  if get_var("Authority")<r[5]: return "Insufficient authority. Recover two next quarter."
  var after:int=forecast(k).close
  if after<1500000 and after<forecast().close: return "This would deepen a reserve shortfall. Raise cash or defer."
@@ -68,6 +96,7 @@ func trigger_decree(k:String)->bool:
  if blocked(k)!="": return false
  var r:Array=rules[k]
  s.signed[k]=s.turn
+ if k=="Extension": shift("Energy",1)
  s.pools.Authority-=int(r[5])
  for key in r[8]: shift(key,int(r[8][key]))
  s.news.push_front(SEASONS[s.turn-1]+"   /   "+r[9])
@@ -77,9 +106,9 @@ func run_months(expected:int,answer:String="")->bool:
  if expected!=s.turn or expected>4 or s.pending!=answer: return false
  if answer!="":
   if answer=="february":
-   if get_var("family_first"): shift("Elin",1 if get_var("breakfast") else -1)
-   if get_var("listen"): shift("Chamber",1 if get_var("called") else -1)
-   s.news.push_front("February   /   "+("Leda confirms the ward has heat." if get_var("called") else "The coast lends Venn a generator. A sailing is cancelled."))
+   if get_var("listen") and get_var("ward_answered"): shift("Chamber",1)
+   if get_var("ward_answered"):
+    s.news.push_front("February   /   "+("Leda confirms the ward has heat." if get_var("called") else "The coast lends Venn a generator. A sailing is cancelled."))
   else:
    s.news.push_front("August   /   "+("Harbour lights restored." if get_var("lit_port") else "Hundreds stranded at Cavo overnight."))
   s.pending=""
@@ -114,9 +143,9 @@ func run_months(expected:int,answer:String="")->bool:
   s.news.push_front("Q%d    /    Inflation %.1f%%    •    Unemployment %.1f%%    •    Exports %.1fM"%[s.turn,s.econ.inflation*0.01,s.econ.unemployment*0.01,report.exports*0.001])
  f.close=s.pools.Cash
  s.ledger.append([start,f.fees,f.due,f.close])
- if s.turn==2 and get_var("command"):
-  shift("Authority",1 if get_var("Port") else -1)
-  s.news.push_front("June   /   "+("Port release strengthens the royal mandate." if get_var("Port") else "The unsigned release weakens royal authority."))
+ if s.turn==2 and get_var("command") and get_var("Port"):
+  shift("Authority",1)
+  s.news.push_front("June   /   Port release strengthens the royal mandate.")
  if f.close<1500000:
   shift("Chamber",-3)
   s.news.push_front(headlines.breach)
@@ -136,7 +165,7 @@ func close_turn(expected:int)->bool:
  return true
 
 func outcome()->String:
- if votes()<106 and get_var("Tomas")>=4 and get_var("Elin")<0: return "Palace takeover. With Tal defeated, Tomas and the household seize the council chamber. Elin is refused entry. Your reign ends in a palace coup."
+ if coup(): return "After Tal loses the vote, General Varo bars the Speaker from the chamber and suspends the Charter. Tomas gets the signed result to Elin before the guard seals the building. Your reign ends in a military coup."
  if votes()<106: return "Confidence lost. Tal resigns and the Speaker begins coalition talks."
  if get_var("Grid") and abs(get_var("River")-get_var("Lantern"))<=1: return "The settlement holds. The ward has permanent power and both councils sign the winter accord."
  return "A narrow settlement. Tal survives the vote. "+("The grid is secured, but the faith councils remain divided." if get_var("Grid") else "Venn enters winter without a permanent connection.")
@@ -184,6 +213,7 @@ func read_save(path:String)->Dictionary:
  for k in v.signed:
   if not tables.has(k) or not v.signed[k] is float or v.signed[k]<1 or v.signed[k]>mini(v.turn,tables[k][7]) or v.signed[k]!=floor(v.signed[k]): return {}
   v.signed[k]=int(v.signed[k])
+ if v.signed.has("Extension") and (not v.signed.has("Grid") or v.signed.Extension<v.signed.Grid+2): return {}
  for item in v.news:
   if not item is String: return {}
  var cash:=2800000

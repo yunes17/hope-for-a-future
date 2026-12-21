@@ -1,0 +1,16 @@
+{
+  "Audit": {
+    "any": [
+      "manifest",
+      "register",
+      "witness"
+    ]
+  },
+  "Freight": {
+    "start": 3
+  },
+  "Extension": {
+    "completed": "Grid",
+    "quarters": 2
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "Extension": [
+    "Connect the maternity wing",
+    "Venn",
+    "The substation passed its final load test. The maternity wing still runs on a separate feeder. Engineers have a spare connection ready.",
+    "A one-time 60M appropriation connects the wing. Its old standby unit returns to the national reserve, adding one unit immediately. If the reserve is full, the ward keeps it as backup.",
+    60,
+    0,
+    1,
+    4,
+    {
+      "Inland": 1
+    },
+    "Venn connects the maternity wing to the tested substation.",
+    "Grid",
+    106
+  ]
+}

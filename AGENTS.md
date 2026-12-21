@@ -7,6 +7,10 @@
 4. Inspect the live repository and run tools/test.sh (or tools/test.ps1 on Windows) before modifying a completed system.
 
 ## Product constraints
+- Keep the economy at medium depth. Each policy needs a traceable trigger, timing, cost and result, with matching forecast, actual ledger and save replay. Prefer fixing missing links over adding sectors or coefficients.
+- Family members remain loyal, even at minimum trust. Write disagreements, personal boundaries and reconciliation. Never use relatives as conspirators or have them betray one another.
+- Give promises a human context. A legitimate emergency warrants help and rescheduling. Only deliberate neglect with an informed choice can justify resentment. Never force a choice between saving lives and a routine family event.
+- Reveal conditional proposals only when their facts exist. Distinguish authorisation from completed work. Use the same gate for map, council, dossier and enactment. Visible measures should explain temporary money, votes or authority constraints.
 - Original fictional contemporary Kingdom of Varenna. The player is the king of a unitary parliamentary semi-constitutional monarchy. Parliament and cabinet retain lawful independent powers.
 - Godot 4.8 standard, GDScript, native offline single player. Prewritten options and authored branching dialogue; no runtime LLM.
 - Keep the existing navy/brass palace style until visual improvements are needed for usability. The player liked the visuals but found the prologue a questionnaire, decisions insufficiently informed and Q1 too short. Build for those experiences, and preserve the open-ended vision.

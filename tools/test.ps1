@@ -17,6 +17,7 @@ try {
     Invoke-GodotCheck @("--headless", "--script", "tests/origins.gd")
     Invoke-GodotCheck @("--headless", "--script", "tests/economy.gd")
     Invoke-GodotCheck @("--headless", "--script", "tests/recovery.gd")
+    Invoke-GodotCheck @("--headless", "--script", "tests/loyalty.gd")
 }
 finally {
     Pop-Location

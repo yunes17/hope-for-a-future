@@ -32,6 +32,8 @@ func menu():
  if FileAccess.file_exists(save_path): btn(v,"Continue  •  2050",resume)
  if FileAccess.file_exists(save_path+".auto"): btn(v,"Resume monthly checkpoint",resume.bind(save_path+".auto"))
  for suffix in ["",".auto"]:
+  var newer="user://hope023.json"+suffix
+  if FileAccess.file_exists(newer): btn(v,"Continue 0.2.3 "+("checkpoint" if suffix else "reign"),resume.bind(newer))
   var path="user://hope022.json"+suffix
   if FileAccess.file_exists(path): btn(v,"Continue 0.2.2 "+("checkpoint" if suffix else "reign"),resume.bind(path))
  if FileAccess.file_exists("user://hope2050.json"): btn(v,"Import 0.2.1 campaign",resume.bind("user://hope2050.json"))
@@ -41,7 +43,7 @@ func menu():
  if FileAccess.file_exists(prior.path_join("reign01.json")): slot=prior.path_join("reign01.json")
  if FileAccess.file_exists(slot): btn(v,"Open original 2027 save",legacy)
  btn(v,"Exit",get_tree().quit)
- line(v,notice if notice else "The succession crisis    /    0.2.3",17,MUTED)
+ line(v,notice if notice else "The succession crisis    /    0.2.4",17,MUTED)
 
 func legacy():
  clear()
@@ -97,7 +99,7 @@ func read_page():
  art(890,470)
  var v=column(54,42,790,678)
  line(v,({"quay":"CAVO","bedside":"VENN"}.get(chapter,"LYR"))+"    /    "+date().to_upper(),17,GOLD)
- line(v,{"ministers":"The early crossing","return_visit":"Sixteen signatures","february":"Wednesday breakfast","august":"The last ferry","quay":"The freight office","bedside":"The night shift","winter":"Wednesday morning","study":"The royal seal","spring":"The hearing","summer":"The heat wave","autumn":"The family accounts"}[chapter],44,WHITE,true)
+ line(v,{"safeguards":"Who holds the keys?","ministers":"The early crossing","return_visit":"Sixteen signatures","february":"The ward phone","august":"The last ferry","quay":"The freight office","bedside":"The night shift","winter":"Wednesday morning","study":"The royal seal","spring":"The hearing","summer":"The heat wave","autumn":"The family accounts"}[chapter],44,WHITE,true)
  prose(v,story_text.replace("KINGNAME",realm.s.king).replace("\n","\n\n"))
  if ink.current_choices.is_empty():
   var caption={"february":"Close February and March  →  April hearing","august":"Close August and September  →  October council","spring":"Open the April session","summer":"Open the July session","autumn":"Open the October session"}.get(chapter,"Continue    →")
@@ -198,10 +200,10 @@ func board():
   line(v,"The winter vote",32,GOLD,true)
   line(v,realm.outcome(),21)
   line(v,"A message from Elin",25,GOLD,true)
-  if realm.votes()<106 and realm.get_var("Tomas")>=4 and realm.get_var("Elin")<0:
-   line(v,"“I’m outside. They won’t let me in. If you can hear this, please just ring once.”",20)
+  if realm.coup():
+   line(v,"“I’m with Uncle Tomas. We’ve got the record of the vote. If you can hear this, please just ring once.”",20)
   elif realm.get_var("Elin")>0:
-   line(v,"“Wednesday at mine this week. Bring oranges. I’ve got something for you.” Attached is a twelve-second recording. This time, just before the sneeze, you can hear your mother laughing.",20)
+   line(v,"“Come round on Wednesday. Bring oranges. I’ve got something for you.” Attached is a twelve-second recording. This time, just before the sneeze, you can hear your mother laughing.",20)
   else:
    line(v,"“I found another one of Mum’s messages. I thought you might want it.” The little typing dots appear twice, then disappear.",20)
   line(v,"The 2050 scenario ends here. Your record remains available.",18,MUTED)
@@ -210,6 +212,7 @@ func board():
  line(v,["The hospital hold","The supply hearing","Summer rationing","The confidence vote"][realm.s.turn-1],33,GOLD,true)
  var port="The hold is lifted." if realm.get_var("Port") else "Release the transformer at Cavo by June."
  var repair="The installation is funded." if realm.get_var("Grid") else "The substation still needs 106 votes by September."
+ if not realm.get_var("Port"): repair="The engineers need the transformer before they can cost the work." if realm.s.turn<=2 else "The summer delivery window closed without a release."
  var fuel="The ward has fuel for winter." if realm.get_var("Fuel") else "The ward needs emergency fuel."
  var debt="The note has been refinanced." if realm.get_var("Bond") else "A 600M payment falls due in September."
  line(v,[fuel+" "+port,port+" "+repair,debt+" "+repair,"Tal faces a confidence vote in December. A gap between districts or faith councils costs him support."][realm.s.turn-1],20)
@@ -225,7 +228,7 @@ func board():
  if realm.s.turn==1:
   if region=="Cavo" and not realm.get_var("manifest"): btn(v,"Call the quay foreman",begin.bind("quay"),true)
   if region=="Venn" and not realm.get_var("ward_call"): btn(v,"Call Leda at the hospital",begin.bind("bedside"),true)
- for k in realm.rules:
+ for k in realm.visible_orders():
   if realm.rules[k][1]==region:
    btn(v,realm.rules[k][0]+("   ✓" if k in realm.s.signed else "   →"),dossier.bind(k))
  if realm.s.news.size(): line(v,realm.s.news[0],18,GREEN)
@@ -239,6 +242,7 @@ func council(filter_by:String="All"):
  if realm.s.turn<=4:
   if not realm.get_var("briefed") and realm.s.turn<=2: btn(content,"Meet the finance and labour ministers",begin.bind("ministers"),true)
   elif realm.get_var("briefed") and not realm.get_var("followed") and realm.s.turn>=3: btn(content,"Receive Rima’s report from Cavo",begin.bind("return_visit"),true)
+  if realm.s.turn==4 and not realm.get_var("security_set"): btn(content,"Hear the Speaker’s request for protection",begin.bind("safeguards"),true)
   var gap=maxi(0,1500000-realm.forecast().close)
   if gap: line(content,"Reserve shortfall   "+money(gap)+"    •    Measures that improve cash remain eligible for a vote.",19,GOLD)
  line(content,"The Crown directs the ports, emergency stores, household and royal engineers. Tal must win a majority for borrowing and new appropriations.",20)
@@ -248,7 +252,7 @@ func council(filter_by:String="All"):
   var choice=btn(filters,category,council.bind(category),false,category==filter_by)
   choice.custom_minimum_size.x=180
  var count:=0
- for k in realm.rules:
+ for k in realm.visible_orders():
   var r=realm.rules[k]
   if filter_by=="Enacted" and k not in realm.s.signed: continue
   if filter_by=="Decrees" and r.size()>11: continue
@@ -259,9 +263,12 @@ func council(filter_by:String="All"):
   line(v,r[2],19)
   btn(v,r[0]+"    →    "+(realm.blocked(k) if realm.blocked(k) else "Review terms"),dossier.bind(k))
 
- if count==0: line(content,"No measures have been enacted yet.",19,MUTED)
+ if count==0: line(content,"No measures match this filter.",19,MUTED)
 
 func dossier(k:String):
+ if not realm.revealed(k):
+  council()
+  return
  var r=realm.rules[k]
  shell(r[0])
  var v=column(42,110,710,600)
@@ -353,7 +360,7 @@ func gazette():
   line(content,"Food affordability %.1f / 100    •    Real pay %.1f    •    Confidence %d / 100"%[e.food*0.01,e.real_pay*0.01,e.confidence],18,GREEN)
  line(content,"Private diary",27,GOLD,true)
  if realm.get_var("engineer") or realm.get_var("depot") or realm.get_var("accounts"): line(content,"The alarm went off at seven. I gave Elin the recording. I should have done that years ago.",19)
- for pair in [["engineer","Grid engineer. Two extra reserve units at accession."],["depot","Depot dispatcher. One extra point of opening authority."],["accounts","Cooperative bookkeeper. One more deputy backed the opening package."],["key","Elin still has my key."],["estranged","Three years without calling. We started again over breakfast."],["carers","Elin and I took turns looking after Dad."],["listen","I gave Leda my number."],["command","I meant to lift the hold myself."],["family_first","Wednesdays belong to Elin."],["called","I took the February call."],["breakfast","We kept our breakfast date."]]:
+ for pair in [["engineer","Grid engineer. Two extra reserve units at accession."],["depot","Depot dispatcher. One extra point of opening authority."],["accounts","Cooperative bookkeeper. One more deputy backed the opening package."],["key","Elin still has my key."],["estranged","Three years without calling. We started again over breakfast."],["carers","Elin and I took turns looking after Dad."],["listen","I gave Leda my number."],["command","I meant to lift the hold myself."],["family_first","Wednesdays belong to Elin."],["called","I switched Venn to the national reserve."],["generator","I sent Venn the port generator. The ferry crew had to cancel a sailing."],["lunch","Elin and I made up our Wednesday breakfast at lunch."],["breakfast","We kept our breakfast date."]]:
   if realm.get_var(pair[0]): line(content,pair[1],19)
  line(content,"Council dispatches",27,GOLD,true)
  for pair in [["River","Lantern"],["Inland","Coast"]]:
@@ -362,7 +369,7 @@ func gazette():
   line(content,("%s and %s delegates are aligned."%pair if gap==0 else "%s delegates say they have been overlooked. Tal has lost %d votes over the dispute."%[who,abs(gap)]),19)
  line(content,"Court correspondence",27,GOLD,true)
  line(content,"Elin has offered to testify." if realm.get_var("witness") else ("Elin holds the original freight slip." if realm.get_var("copy") else "Elin kept a photograph of the slip."),19)
- line(content,"Tomas is keeping his distance." if realm.get_var("Tomas")<0 else "Tomas remains on speaking terms with the palace.",19)
+ line(content,"Tomas disagrees with some decisions. He still brings the household reports himself." if realm.get_var("Tomas")<0 else "Tomas has offered to go through the household accounts with you.",19)
 
 func review2050():
  shell("Quarterly review")
@@ -375,7 +382,7 @@ func review2050():
   if r[4]>0 and (r[6]==0 or realm.s.turn-realm.s.signed[k]<r[6]): line(content,r[0]+"    •    "+str(int(r[4]))+"M",19)
  if f.close<1500000: line(content,"Reserve breach. Three deputies will withdraw support.",20,GOLD)
  if realm.s.turn==1 and not realm.get_var("Fuel"): line(content,"Without fuel the hospital will transfer patients. Inland support will fall.",19,GOLD)
- if realm.get_var("Tomas")>=2 and realm.get_var("Elin")<0: line(content,"Elin warns that Tomas has sounded out the household guard. A confidence defeat could cost you the throne.",19,GOLD)
+ if realm.get_var("guard_mandate"): line(content,"Varo controls the chamber doors. Tomas warns that a confidence defeat could cost you the throne.",19,GOLD)
  line(content,["January posts first. A February call pauses the calendar. March accounts close before the April hearing.","April through June will post before the July relief meeting.","July posts first. An August call interrupts the quarter. September accounts close before the October council.","October through December will post before the confidence vote."][realm.s.turn-1],18,MUTED)
  btn(content,"Close Q%d and continue"%realm.s.turn,close2050.bind(realm.s.turn),true)
  btn(content,"Keep deliberating",board)

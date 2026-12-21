@@ -113,7 +113,7 @@ func run()->void:
   var words:=""
   for node in ui.find_children("*","Label",true,false): words+=node.text
   check(words.contains("A message from Elin"),"unconditional ending")
-  check(words.contains("ring once")==(relationship<0),"coup message")
+  check(not words.contains("ring once") and not ui.realm.coup(),"loyal family")
  DirAccess.remove_absolute(ProjectSettings.globalize_path(slot))
  print("Recovery, industries and narrative checks ",count," failures ",failures)
  quit(failures)

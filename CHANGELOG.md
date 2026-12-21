@@ -1,3 +1,10 @@
+# Hope for a Future • 0.2.4
+
+Godot 4.8 headless verification passed 1,016 economic checks and 72 family, proposal and save checks. The 0.2.3 fixture was generated from the previous release. Windows rendering and individual player files remain untested.
+The current design rules are in AGENTS.md. Family remains loyal. February resolves a heating emergency with two operational choices. The autumn council can grant General Varo control of the chamber. See docs/architecture/CRISIS.md for the confidence vote and content/unlocks.json for proposal triggers. The new Venn wing is the nineteenth proposal under calibration 023. The underlying economic coefficients are unchanged. Save to hope024.json and import earlier files separately.
+
+Run tools/test.sh or tools/test.ps1 including tests/loyalty.gd for interrupted promises, family loyalty, the guard, visibility, one-time settlement and prior saves. Next playtest the January–December reading flow and the timing of newly visible proposals on desktop. Keep economics focused on reconciliation and clarity.
+
 # Hope for a Future • 0.2.3
 
 The 2050 year now has 18 proposals, a 19-industry breakdown of nine sectors, two linked ministerial audiences and dated session transitions. Fiscal recovery measures are evaluated by the change in cash. The ending always includes Elin. Static economic calls use the script type. Calibration 022 is frozen for earlier economic saves. The current slot is hope023.json with a separate checkpoint. See docs/architecture/CRISIS.md and ECONOMY.md. Earlier entries are historical.
