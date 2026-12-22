@@ -58,6 +58,12 @@ Designer key after the test: defer Tal’s fuel offer, open Venn and Cavo, hear 
 
 Run tests/clarity.gd for 40 seeded campaigns, dated travel claims, vote isolation, simultaneous blockers, an August 031 import, restartable audiences and paged layout. Try the mouse and keyboard on both columns of a long report. Check a 40-character royal name, all three forms of address, district edges, sound control, the law history and a replaced policy. Compare an emergency intervention against the no-intervention forecast. On Windows launch the x64 build from a clean folder, run through a winter call and reload. Repeat across platforms with a copied slot. Record discrepancies separately from the automated checks.
 
-## 0.3.3 cards
+## 0.3.4 narrative and ceremony
+
+Run `godot --headless --script tests/continuity.gd`. The route matrix is two January document choices × two fuel choices × two February responses × three hearings. It seeds high trust to keep all hearing choices reachable. The regular two-route Ink test also covers low trust. Read the October line after keeping the note private then releasing the register. Check the second question to Tomas too.
+
+On desktop, listen before and after the reminder, then toggle mute. Confirm assembly ambience stops outside government business. Verify a quiet reply, a cancelled decree, a seal pressed twice, a funded but unfinished grid and a later lit window. Check Lume and Marel at laptop size. Follow the first letter into April and the final letter into the year review.
+
+## Card checks
 
 Run godot --headless --resolution 1920x1080 --script tests/cards.gd. Confirm that a standalone Windows launch fills the display, F11 returns to a resizable window, controls remain reachable, and the last line of each reply is visible. Try the map arrows, every briefing topic, a cancelled signature, Treasury after a loan, and both routes of the Venn visit. Check who is speaking on a multi-person exchange and whether a reader can state the issue before answering. Keep the source checkout stable during the suite.

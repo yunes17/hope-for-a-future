@@ -1,7 +1,7 @@
 extends RefCounted
 const Policy=preload("res://sim/policy.gd")
 const Annals=preload("res://sim/annals.gd")
-const SLOT="user://hope033.json"
+const SLOT="user://hope034.json"
 const Economy=preload("res://sim/economy.gd")
 const Legacy=preload("res://sim/economy022.gd")
 const Development=preload("res://sim/development.gd")

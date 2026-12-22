@@ -34,6 +34,8 @@ func run():
   check(g.s.king=="Alex","signature")
   ui.choose(0)
   ui.choose(0 if friendly else 1)
+  check(ui.ink.current_choices.size()==1 and not ui.story_text.contains("Forty million"),"Tal before order")
+  ui.choose(0)
   ui.choose(0 if friendly else 1)
   ui.finish_chapter()
   check(ui.board_open and g.get_var("Fuel")==int(friendly),"Ink decree")

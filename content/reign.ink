@@ -166,12 +166,19 @@ By two you’re back in the study. Iven Tal, the prime minister, has brought a c
 Iven Tal::“Your mother used to feed me on days like this. I thought somebody should remember to feed you.”
 He unfolds the division list. His coalition has 112 of the Assembly’s 210 seats. Six names are circled.
 Iven Tal::“Those six represent ferry towns. If we send fuel inland, they want to know which sailings they’ll lose.”
-He turns over the sheet. Leda’s transfer list is clipped to the back. Three names, three hospital numbers. In the margin, in smaller writing, someone has asked whether a father can ride in the ambulance.
+You::“And if they all walk?”
+Iven Tal::“That leaves me 106. Exactly enough to keep the government in office.”
+He folds the list back along its crease. There’s a hospital stamp on the other side.
++ [“What did Venn send you?”] -> transfer_list
+
+=== transfer_list ===
+Tal hands you Leda’s transfer list. Three names, three hospital numbers. In the margin, in smaller writing, someone has asked whether a father can ride in the ambulance.
 You::“Can he?”
 Iven Tal::Tal looks at the list. “I don’t know. Shall we ask her?”
-Leda::You nod. It takes two calls to get through. “We can take him. I’d rather keep them both here. Give me enough diesel to get through the winter and I can take all three names off that list.”
+It takes two calls to get through to the ward. Tal puts the phone between you.
+Leda::“The father? Yes, we can take him. I’d rather keep them both here. Give me enough diesel to get through the winter and I can take all three names off that list.”
 Iven Tal::Tal moves his sandwich off the order. “Forty million for delivery. It’s your depot, so your seal is enough. That leaves the coast without its emergency allocation. We can hear from the harbour first if you like. Just give the driver his orders before January closes.”
-+ [“Open the emergency stores today.”  •  40M and 1 authority]
++ [“Send the fuel to Venn today.”]
     ~ TriggerDecree("Fuel")
     Iven Tal::Tal calls the duty officer. “Get a driver to the depot. I have the royal order.”
     -> END
@@ -189,6 +196,9 @@ Elin::{GetVar("estranged") > 0:There’s a petrol station birthday card on your 
 Elin::{GetVar("carers") > 0:Elin rings before the hearing. “He’s fine,” she says, and you both laugh.}
 
 {GetVar("Fuel") > 0:Leda sends a photograph of the generator log. The ward got through winter without moving a patient.|Leda sends the transfer list. In January, three patients spent the coldest night in the corridor of another hospital.}
+The next page is a statement from Nela Vos, who runs the ferry desk at Isel. One of Tal’s six deputies has attached her January shift sheet.
+Nela Vos::{GetVar("Fuel") > 0:“Once the depot sent the fuel to Venn, I had to take the spare boat off standby. On the 19th the usual boat needed a pump. I spent the afternoon ringing round to see who could put the crew up.”|“We still had our fuel when the pump went on the 19th. I put the spare boat on. The only people I had to ring were the two drivers who’d left their vans on the other one.”}
+Nela Vos::{GetVar("generator") > 0:“The morning we lost in February was different. They needed our crew for the generator. I’ve put the rebookings on a separate sheet.”}
 At the spring budget hearing, the Speaker asks who held up the transformer.
 Elin::{GetVar("Elin") >= 2:Elin slides a signed statement under your hand. “You can use my name.”|Elin squeezes your shoulder. “I’d rather stay out of the papers. I’ll be right behind you.”}
 + {GetVar("Elin") >= 2} [Call Elin as a witness.]
@@ -240,13 +250,13 @@ Elin::{GetVar("family_first") > 0:{GetVar("breakfast") > 0:Elin sets two places 
 Tomas::{GetVar("command") > 0:{GetVar("Port") > 0:Tomas has framed your first release order. He hung it where the old household warrants used to be.|Tomas has brought the unsigned freight release. “You wanted to open the door yourself,” he says.}}
 
 The annual council meets in the dining room. This time you sit in your mother’s chair.
-{GetVar("copy") > 0:Elin places the original delivery slip on the table.|Elin lays a print of her photograph beside the sealed register.}
+{GetVar("copy") > 0:Elin places the original delivery slip on the table.|{GetVar("register") > 0:Elin lays a print of her photograph beside the committee’s copy of the register. The clerk has marked the page in pencil.|Elin lays a print of her photograph beside the sealed register.}}
 ~ SetFlag("trustee_named",true)
 The transformer for Venn hospital was held at Cavo in January. The carrier’s bills have finally been checked against the hospital’s bank records.
 Tomas turns the last invoice over. On the back, in blue ink, someone has written “Credit agreed, 29 September.”
 Tomas::“Mira Senn. She’s the trustee who owns the carrier. Her company billed the port for unloading and billed the hospital again. The third invoice is for storage. That one we owe.”
-You::“You knew her name in January. Why did I have to wait until October to hear it?”
-Tomas::“I told the foundation’s lawyer. He asked me to keep it between us until we had the bank records.”
+You::{GetVar("register") > 0:“We gave the committee the register in April. Why did it take until September to get that credit?”|“You knew her name in January. Why did I have to wait until October to hear it?”}
+Tomas::{GetVar("register") > 0:“The register tells you who unloaded it. We needed both bank statements to show she’d been paid twice.”|“I told the foundation’s lawyer. He asked me to keep it between us until we had the bank records.”}
 You::“And the hospital?”
 Tomas::Tomas takes a moment. “I should have called them myself. I let them spend nine months trying to prove they’d paid a bill.”
 Elin::{GetVar("witness") > 0:Elin finds the date in her testimony. “The nurses kept asking if giving evidence had helped. Can I send them this?”}

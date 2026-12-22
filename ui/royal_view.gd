@@ -11,6 +11,10 @@ const GREEN="92d7bf"
 var slot:="user://reign01.json"
 var notice:=""
 var ambience:=AudioStreamPlayer.new()
+const Mark=preload("res://ui/insignia.gd")
+const KITCHEN=preload("res://assets/kitchen.png")
+const SOUNDS={"harbour":preload("res://assets/harbour.wav"),"kettle":preload("res://assets/kettle.wav"),"assembly":preload("res://assets/assembly.wav")}
+var muted:=false
 var content
 var last_art:TextureRect
 
@@ -28,10 +32,9 @@ func _ready():
  theme.set_stylebox("hover","Button",style("2c475c",9))
  theme.set_color("font_color","Button",Color(GOLD))
  add_child(ambience)
- ambience.stream=preload("res://assets/harbour.wav")
  ambience.volume_db=-13
- ambience.finished.connect(ambience.play)
- if DisplayServer.get_name()!="headless": ambience.play()
+ ambience.finished.connect(func():
+  if not muted and ambience.stream: ambience.play())
  menu()
 
 func style(color,pad=14):
@@ -73,7 +76,7 @@ func line(parent,s,sz=19,c=WHITE,serif=false):
  n.text=clean(s)
  n.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
  n.add_theme_color_override("font_color",Color(c))
- n.add_theme_font_size_override("font_size",28 if sz>=23 else 18)
+ n.add_theme_font_size_override("font_size",sz if sz>=40 else (28 if sz>=23 else 18))
  if serif and sz>=23: n.add_theme_font_override("font",TITLE)
  parent.add_child(n)
  return n
@@ -137,7 +140,7 @@ func illustration(id:int)->void:
  last_art.texture=portrait(id)
 
 func toggle_sound()->void:
- ambience.stream_paused=not ambience.stream_paused
+ muted=not muted
  menu()
 
 func centered(parent:Control,value:String,large:=false,tint:=WHITE)->Label:
@@ -162,25 +165,46 @@ func stat_tile(x:int,y:int,w:int,label:String,value:String,tint:=GREEN)->void:
  centered(stack,value,true,tint)
 
 func speaker_card(parent:Control,who:String,pic:int)->VBoxContainer:
- var panel:=PanelContainer.new()
- var skin:StyleBoxFlat=style("203c40" if who=="You" else "162940",12)
- skin.border_width_left=3
- skin.border_color=Color(GREEN if who=="You" else "95774d")
- panel.add_theme_stylebox_override("panel",skin)
- parent.add_child(panel)
  var row:=HBoxContainer.new()
- row.add_theme_constant_override("separation",18)
- panel.add_child(row)
+ row.add_theme_constant_override("separation",16)
+ parent.add_child(row)
  if pic>=0:
   var head:=TextureRect.new()
   head.texture=portrait(pic)
   head.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
   head.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
-  head.custom_minimum_size=Vector2(70,89)
+  head.custom_minimum_size=Vector2(48,60)
   head.size_flags_vertical=SIZE_SHRINK_BEGIN
   row.add_child(head)
  var words:=VBoxContainer.new()
  words.size_flags_horizontal=SIZE_EXPAND_FILL
  row.add_child(words)
- line(words,who,18,GREEN if who=="You" else GOLD)
+ var plate:=HBoxContainer.new()
+ words.add_child(plate)
+ var label:Label=line(plate,who,18,GREEN if who=="You" else GOLD)
+ label.autowrap_mode=TextServer.AUTOWRAP_OFF
+ var roles:={"Elin":"Your sister","Tomas":"Your uncle · Head of the household","Iven Tal":"Prime minister","Leda":"Night nurse at Venn","Nela Vos":"Ferry dispatcher at Isel","Marek":"Machinist from Keld","Elena Marović":"Finance minister","Rima Sol":"Labour minister","Tarin Vale":"Foreign minister"}
+ if roles.has(who):
+  var role:Label=line(plate,"   ·   "+roles[who],18,MUTED)
+  role.size_flags_horizontal=SIZE_EXPAND_FILL
  return words
+
+func soundscape(track:String)->void:
+ var target:AudioStream=SOUNDS.get(track)
+ if target!=ambience.stream:
+  ambience.stop()
+  ambience.stream=target
+ if muted or target==null: ambience.stop()
+ elif not ambience.playing and DisplayServer.get_name()!="headless": ambience.play()
+
+func scenery(texture:Texture2D)->void:
+ var painting:=Panel.new()
+ var paper:=StyleBoxTexture.new()
+ paper.texture=texture
+ painting.add_theme_stylebox_override("panel",paper)
+ painting.mouse_filter=MOUSE_FILTER_IGNORE
+ place(painting,0,0,1360,820)
+ var shade:=ColorRect.new()
+ shade.color=Color("08152655")
+ shade.mouse_filter=MOUSE_FILTER_IGNORE
+ place(shade,0,0,1360,820)

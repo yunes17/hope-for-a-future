@@ -31,6 +31,7 @@ func regalia(emblem:bool):
 func menu():
  board_open=false
  clear()
+ soundscape("harbour")
  art(555,805)
  regalia(true)
  var v=column(48,95,478,685)
@@ -38,11 +39,13 @@ func menu():
  line(v,"Hope for a Future",52,WHITE,true).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
  line(v,"T H E   S U C C E S S I O N",16,GOLD).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
  line(v,"\nThe flags above the harbour are at half-mast. Before the day is over, the royal seal will be yours.\n",21)
- btn(v,"Begin a reign    →",start,true)
+ btn(v,"Begin a reign    →",turn_card.bind(0),true)
  if FileAccess.file_exists(save_path): btn(v,"Continue  •  2050",resume)
  if FileAccess.file_exists(save_path+".auto"): btn(v,"Resume autosave",resume.bind(save_path+".auto"))
- btn(v,"Turn sound on" if ambience.stream_paused else "Mute sound",toggle_sound)
+ btn(v,"Turn sound on" if muted else "Mute sound",toggle_sound)
  for suffix in ["",".auto"]:
+  var prior_atlas="user://hope033.json"+suffix
+  if FileAccess.file_exists(prior_atlas): btn(v,"Continue 0.3.3 "+("checkpoint" if suffix else "reign"),resume.bind(prior_atlas))
   var prior_cards="user://hope032.json"+suffix
   if FileAccess.file_exists(prior_cards): btn(v,"Continue 0.3.2 "+("checkpoint" if suffix else "reign"),resume.bind(prior_cards))
   var previous_game="user://hope031.json"+suffix
@@ -72,7 +75,7 @@ func menu():
  if FileAccess.file_exists(prior.path_join("reign01.json")): slot=prior.path_join("reign01.json")
  if FileAccess.file_exists(slot): btn(v,"Open original 2027 save",legacy)
  btn(v,"Exit",get_tree().quit)
- line(v,notice if notice else "0.3.3    /    F11 toggles full screen in a separate window",17,MUTED)
+ line(v,notice if notice else "0.3.4    /    F11 toggles full screen in a separate window",17,MUTED)
 
 func legacy():
  clear()
@@ -82,6 +85,7 @@ func legacy():
  old.load_slot()
 
 func start():
+ last_values=[]
  realm=Crown.new()
  region="Venn"
  notice=""
@@ -120,6 +124,7 @@ func prose(v,body:String):
   return
  body=clean(body)
  var l=RichTextLabel.new()
+ l.add_theme_color_override("default_color",Color(WHITE))
  l.fit_content=true
  l.scroll_active=false
  l.add_theme_font_override("normal_font",BODY)
@@ -204,47 +209,79 @@ func dialogue(v:Control,text:String)->void:
 
 func read_page():
  clear()
- regalia(false)
+ var kitchen:bool=chapter=="winter" and not (realm.get_var("listen") or realm.get_var("command") or realm.get_var("family_first"))
+ var home:=kitchen or chapter in ["february","kitchen_table","sunday_home"]
+ var hearing:=chapter in ["spring","whip","caucus","law_review","cabinet_law","safeguards"]
+ var harbour:=chapter in ["quay","august","fleet","shoal","crossing","summit","return_visit"]
+ var early:bool=kitchen and not (realm.get_var("engineer") or realm.get_var("depot") or realm.get_var("accounts"))
+ var quiet:bool=early and (realm.get_var("kept_voice") or ink.current_choices.size()==2)
+ soundscape("" if quiet else ("kettle" if home else ("assembly" if hearing else ("harbour" if harbour else ""))))
+ if home: scenery(KITCHEN)
+ elif hearing or harbour:
+  scenery(ART)
+  for x in [-45,950]:
+   var scene:=Panel.new()
+   var skin:=StyleBoxTexture.new()
+   skin.texture=portrait(5 if hearing else 4)
+   scene.add_theme_stylebox_override("panel",skin)
+   place(scene,x,0,455,820)
+ else: scenery(ART)
  var seasonal:bool=realm.charter() and chapter in ["spring","summer","autumn"] and realm.s.news.any(func(entry):return entry.contains("   ·   2050     "))
- frame_at(179,106,1002,608,"101c2f","94764a")
- var v=column(211,125,938,576)
+ frame_at(236,12,888,796,"0b1627f8","94764a")
+ var v=column(279,100,802,683)
+ v.get_parent().bottom_replies=true
  var person:=private_name(chapter)
  var titles:Dictionary={"tal_check":"Ten minutes with Tal","safeguards":"Who holds the keys?","ministers":"The early crossing","return_visit":"Sixteen signatures","february":"The ward phone","august":"The last ferry","quay":"The freight office","bedside":"The night shift","winter":"Wednesday morning","study":"The royal seal","spring":"The hearing","summer":"The heat wave","autumn":"The family accounts"}
  var heading:String=titles.get(chapter,EVENTS.get(chapter,INVITES.get(chapter,HEARINGS.get(chapter,""))))
  if person!="": heading=realm.cabinet[person].title
- centered(column(115,14,1130,64),heading+"   ·   "+date(),true,GOLD)
+ centered(column(266,31,828,64),heading+"   ·   "+date(),true,GOLD)
  var context:String=CONTEXT.get(chapter,"")
+ if chapter=="winter" and not kitchen: context="Lyr Palace    ·    The memorial breakfast"
+ if chapter=="study" and (realm.get_var("copy") or realm.get_var("private")): context="The prime minister’s first audience    ·    Winter fuel"
  if person!="": context=realm.cabinet[person].name+"   ·   "+realm.cabinet[person].office
  if context!="":
   centered(v,context,false,MUTED)
   v.add_child(HSeparator.new())
  dialogue(v,story_text.replace("ROYALTITLE",royal_title()).replace("ROYALTHEY",["he","she","they"][int(realm.s.get("identity",0))]).replace("KINGNAME",realm.s.king))
  if seasonal:
-  var record=column(211,125,938,576)
+  var record=column(279,100,802,683)
   season_letters(record)
   var letters:Control=record.get_parent()
   move_child(letters,v.get_parent().get_index())
   letters.modulate.a=0
   letters.process_mode=Node.PROCESS_MODE_DISABLED
-  var switcher=fixed(1046,746,258,54,"Quarter letters",func():
+  var switcher=fixed(1134,746,217,54,"Quarter letters",func():
    v.get_parent().visible=not v.get_parent().visible
    letters.modulate.a=0 if v.get_parent().visible else 1
    get_node("CalendarToggle").text="Quarter letters" if v.get_parent().visible else "Back to conversation"
    letters.process_mode=Node.PROCESS_MODE_DISABLED if v.get_parent().visible else Node.PROCESS_MODE_INHERIT)
   switcher.name="CalendarToggle"
+ var replies:=VBoxContainer.new()
+ replies.size_flags_vertical=SIZE_EXPAND_FILL
+ replies.alignment=BoxContainer.ALIGNMENT_END
+ v.add_child(replies)
+ replies.add_theme_constant_override("separation",6)
+ replies.add_child(HSeparator.new())
  if ink.current_choices.is_empty():
   var caption={"february":"Close February and March  →  April hearing","august":"Close August and September  →  October council","spring":"Open the April session","summer":"Open the July session","autumn":"Open the October session"}.get(chapter,"Continue    →")
-  btn(v,caption,finish_chapter,true)
+  btn(replies,caption,finish_chapter,true)
  else:
-  var replies=card(v)
-  if ink.current_choices.size()>1: centered(replies,"Your response",false,GOLD)
+  if chapter=="study" and ink.current_choices.size()==2 and (realm.get_var("private") or realm.get_var("copy")):
+   var fuel:=realm.policy("Fuel")
+   line(replies,"Royal order    ·    %dM delivery    ·    %d authority"%[fuel.cost,fuel.authority],18,GOLD)
   for i in ink.current_choices.size():
-   btn(replies,ink.current_choices[i].text,choose.bind(i),ink.current_choices.size()==1)
+   var reply:Button=btn(replies,ink.current_choices[i].text,choose.bind(i))
+   reply.alignment=HORIZONTAL_ALIGNMENT_LEFT
+   var quiet_style:StyleBoxFlat=style("172a3d",10)
+   quiet_style.set_border_width_all(0)
+   quiet_style.border_width_left=2
+   quiet_style.border_color=Color("537a77")
+   reply.add_theme_stylebox_override("normal",quiet_style)
  footer()
 
 func footer():
- fixed(54,746,185,54,"Return to menu",confirm_leave)
- fixed(256,746,150,54,"Codex",glossary)
+ fixed(18,746,197,54,"Return to menu",confirm_leave)
+ fixed(18,682,197,54,"Codex",glossary)
 
 func choose(i:int):
  ink.choose_choice_index(i)
@@ -268,6 +305,8 @@ func finish_chapter():
   return
  if chapter=="winter":
   clear()
+  soundscape("")
+  scenery(ART)
   frame_at(221,80,918,603,"101e31")
   var v=column(285,132,790,515)
   line(v,"ACCESSION    /    JANUARY 2050",17,GOLD)
@@ -308,43 +347,60 @@ func glossary():
  var v=pages.rows
  for k in lex:
   line(v,k,24,GOLD,true)
-  line(v,lex[k]+"\n",19)
+  var entry:String=lex[k]
+  if k=="Authority" and not realm.charter(): entry="This earlier reign recovers %d authority per quarter up to six."%realm.recovery()
+  line(v,entry+"\n",19)
  d.confirmed.connect(d.queue_free)
  d.popup_centered(Vector2i(750,620))
+
+var last_values:Array=[]
+var shifts:Array=[]
 
 func shell(title:String):
  board_open=true
  clear()
  regalia(false)
- var v=column(38,12,1290,80)
- v.get_parent().size.x=700
+ soundscape("harbour" if title=="Kingdom of Varenna" else "")
+ var v=column(38,6,550,80)
  line(v,title+"    ·    "+date(),32,WHITE,true).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
- var tabs=["Kingdom","Briefing","Treasury","Council","Gazette","Codex","Save","Menu"]
+ var tabs=["Kingdom","Council","Treasury","Briefing","Gazette"]
  for i in tabs.size():
-  fixed(38+i*132,749,124,52,tabs[i],[board,briefing,treasury_view,council,gazette,glossary,save2050,confirm_leave][i])
- if realm.s.turn<=4: fixed(1100,749,219,52,"Review quarter   →",review2050,true)
- var top=column(754,28,567,58)
- line(top,"Crown %d of %d   ·   Energy %d of 8   ·   Votes %d   ·   %s"%[realm.get_var("Authority"),realm.authority_cap(),realm.get_var("Energy"),realm.votes(),money(realm.get_var("Cash"))],18,GREEN)
+  var tab:Button=fixed(38+i*190,749,177,52,tabs[i],[board,council,treasury_view,briefing,gazette][i])
+  if title.contains(tabs[i]) or (i==3 and title=="National briefing"):
+   tab.add_theme_stylebox_override("normal",style("24524f",9))
+ for i in 3:
+  var icon:Button=fixed(1150+i*59,18,52,52,"",[glossary,save2050,confirm_leave][i])
+  icon.tooltip_text=["Codex","Save","Menu"][i]
+  icon.accessibility_name=icon.tooltip_text
+  var glyph:=Mark.new(icon.tooltip_text)
+  icon.add_child(glyph)
+  glyph.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+ if realm.s.turn<=4: fixed(1051,749,269,52,"Review quarter   →",review2050,true)
+ var top=column(590,11,549,76)
+ var values:Array=[realm.get_var("Authority"),realm.get_var("Energy"),realm.votes(),realm.get_var("Cash")]
+ if values!=last_values:
+  shifts=[]
+  for i in 4:
+   var delta:int=values[i]-last_values[i] if last_values.size()==4 else 0
+   shifts.append("" if delta==0 else ("  (%+d)"%delta if i<3 else "  ("+("+" if delta>0 else "")+money(delta)+")"))
+  last_values=values
+ centered(top,"Authority %d of %d%s     ·     Energy %d of 8%s"%[values[0],realm.authority_cap(),shifts[0],values[1],shifts[1]],false,MUTED)
+ var amount:=String.num(values[3]*0.001,1).trim_suffix(".0").split(".")
+ var cash_text:=("-" if amount[0].begins_with("-") else "")+digits(absi(int(amount[0])))+("."+amount[1] if amount.size()>1 else "")
+ centered(top,"%d votes%s, 106 to pass     ·     Treasury %sM%s"%[values[2],shifts[2],cash_text,shifts[3]],false,GREEN)
  content=column(39,105,1280,613)
 
 func board():
  shell("Kingdom of Varenna")
  var m=Map.new()
- place(m,40,92,832,590)
+ place(m,40,92,832,520)
  m.focused=region
  m.chosen.connect(district)
- var names=["Daran","Venn","Cavo","Lyr"]
- var loc=[[144,151],[469,132],[145,337],[447,318]]
- for i in 4:
-  var town=names[i]
-  var done=false
-  for k in realm.s.signed:
-   if realm.policy(k).district==town: done=true
-  var b=fixed(40+roundi(loc[i][0]*1.18),92+roundi(loc[i][1]*1.18),151,56,("✓  " if done else "•  ")+town,district.bind(town),town==region)
-  b.tooltip_text=lex[town]
- var foot=column(40,688,833,53)
+ m.configure(realm)
+ var foot=column(40,632,833,94)
 
- line(foot,notice if notice else royal_title()+" "+realm.s.king+"    /    "+("Year in review" if realm.s.turn==5 else "Quarter "+str(realm.s.turn)+"   ·   Choose a district   ·   ✓ Measure passed"),18,GOLD)
+ line(foot,notice if notice else royal_title()+" "+realm.s.king+"    /    "+("Year in review" if realm.s.turn==5 else "Quarter "+str(realm.s.turn)+"   ·   Choose a district  "),18,GOLD)
+ centered(foot,"Venn   ·   "+m.hospital+"      Cavo   ·   "+("Released" if m.released else "Held")+"      East Sound   ·   "+m.sound,false,MUTED)
  notice=""
  var v=column(895,113,425,600)
  if realm.s.turn==5:
@@ -694,7 +750,16 @@ func council(body:String="Council",topic:String="",town:String=""):
  line(nav,"SUBJECTS",16,GOLD)
  for name_of_topic in available:
   btn(nav,name_of_topic+"    ·    "+str(realm.docket(body,name_of_topic,town).size()),council.bind(body,name_of_topic,town),false,name_of_topic==topic)
- line(agenda,body+("    /    "+town if town!="" else ""),30,GOLD,true)
+ if body=="Assembly": soundscape("assembly")
+ var banner:=HBoxContainer.new()
+ agenda.add_child(banner)
+ if body!="Assembly":
+  var crest:=Mark.new("crest")
+  crest.custom_minimum_size=Vector2(56,45)
+  banner.add_child(crest)
+ var heading:Label=line(banner,("National Assembly    ·    Bills" if body=="Assembly" else body)+("    ·    "+town if town!="" else ""),30,GREEN if body=="Assembly" else GOLD,true)
+ heading.size_flags_horizontal=SIZE_EXPAND_FILL
+ agenda.add_child(HSeparator.new())
  if body=="Assembly":
   if realm.charter(): btn(agenda,"View enacted laws",statutes.bind("In force"))
   line(agenda,"Tal has %d confidence votes. "%realm.votes()+("A bill can win independent support even when his government falls short of 106." if realm.s.calibration!="022" else "The original campaign uses this tally for every bill."),19)
@@ -724,6 +789,7 @@ func dossier(k:String,terms:bool=false,town:String=""):
  var body:=realm.house(k)
  shell(r.title)
  var royal:=body!="Assembly"
+ if not royal: soundscape("assembly")
  frame_at(42,108,721,606,"1d2633" if royal else "102338",GOLD if royal else GREEN)
  var v=column(70,128,665,563)
  centered(v,("ROYAL DECREE" if royal else "ASSEMBLY BILL")+"    ·    "+k.to_upper(),false,GOLD if royal else GREEN)
@@ -817,20 +883,58 @@ func signing(k:String,town:String="")->void:
   dossier(k,true,town)
   return
  var order:=realm.policy(k)
- shell("The royal seal")
- frame_at(207,115,946,593,"242637",GOLD)
- var page_body=column(270,144,820,535)
- centered(page_body,"CROWN OF VARENNA     ·     "+date().to_upper(),false,GOLD)
- centered(page_body,order.title,true)
- page_body.add_child(HSeparator.new())
- centered(page_body,order.advice)
+ clear()
+ board_open=false
+ soundscape("")
+ scenery(ART)
+ frame_at(251,29,858,760,"f4e8ca","a37b3c")
+ frame_at(266,44,828,730,"f4e8ca","cbb787")
+ var parchment=column(315,85,730,500)
+ var ink_color:="222e3b"
+ centered(parchment,"C R O W N    O F    V A R E N N A",false,"715128")
+ centered(parchment,"Royal decree    ·    "+date(),true,ink_color)
+ parchment.add_child(HSeparator.new())
+ centered(parchment,order.title,true,ink_color)
+ line(parchment,order.problem,18,ink_color)
+ line(parchment,order.advice,18,ink_color)
  var balance:int=realm.forecast(k).close
- centered(page_body,"Authority required    %d     ·     Closing cash    %s"%[order.authority,money(balance)],false,GREEN)
- if realm.reaction(k)!="": centered(page_body,realm.reaction(k))
- page_body.add_child(HSeparator.new())
- centered(page_body,royal_title()+" "+realm.s.king,true,GOLD)
- btn(page_body,"Affix the royal seal",enact.bind(k),true)
- btn(page_body,"Return without signing",dossier.bind(k,true,town))
+ centered(parchment,"Authority required    %d     ·     Closing cash    %s"%[order.authority,money(balance)],false,"18504e")
+ if realm.reaction(k)!="": centered(parchment,realm.reaction(k),false,ink_color)
+ parchment.add_child(HSeparator.new())
+ centered(parchment,royal_title()+" "+realm.s.king,true,"59421f")
+ var cancel:Button=fixed(327,666,303,57,"Return without signing",dossier.bind(k,true,town))
+ var approve:Button=fixed(730,666,303,57,"Affix the royal seal",func(): stamp(k,cancel),true)
+ approve.name="SignOrder"
+
+func stamp(k:String,cancel:Button)->void:
+ var button:Button=get_node("SignOrder")
+ if button.disabled: return
+ button.disabled=true
+ cancel.disabled=true
+ var changes:=realm.reaction(k) if realm.modern() else ""
+ if not realm.trigger_decree(k):
+  dossier(k,true)
+  return
+ region=realm.policy(k).district
+ notice="Approved   •   "+(changes if changes!="" else realm.policy(k).title)
+ button.hide()
+ cancel.hide()
+ var wax:=Mark.new("seal")
+ place(wax,630,626,100,100)
+ wax.pivot_offset=Vector2(50,50)
+ wax.scale=Vector2(1.9,1.9)
+ wax.modulate.a=0
+ var press:=wax.create_tween()
+ press.tween_property(wax,"modulate:a",1.0,0.16)
+ press.parallel().tween_property(wax,"scale",Vector2(0.94,0.94),0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+ if not muted and DisplayServer.get_name()!="headless":
+  var sound:=AudioStreamPlayer.new()
+  sound.stream=preload("res://assets/seal.wav")
+  wax.add_child(sound)
+  press.tween_callback(sound.play)
+ press.tween_property(wax,"scale",Vector2.ONE,0.08)
+ press.tween_interval(0.66)
+ press.tween_callback(board)
 
 func vote_detail()->String:
  return "Starting votes 109   ·   Assembly %+d   ·   Regional divide −%d   ·   Faith divide −%d"%[realm.get_var("Chamber"),realm.friction("Coast","Inland"),realm.friction("River","Lantern")]
@@ -1002,8 +1106,45 @@ func close2050(t:int):
 func next_audience(t:int):
  if t==4:
   if not realm.save_game(save_path+".auto"): notice="Could not write autosave."
-  board()
  else: begin(["","spring","summer","autumn"][t])
+ turn_card(t)
+
+func turn_card(t:int)->void:
+ clear()
+ board_open=false
+ soundscape("")
+ var image:Texture2D=[KITCHEN,portrait(5),portrait(4),ART,portrait(4)][t]
+ var scene:=TextureRect.new()
+ scene.texture=image
+ scene.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+ scene.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
+ place(scene,0,0,650,820)
+ var note=column(720,155,560,540)
+ centered(note,["THE ACCESSION","THE HEARING","THE HEAT WAVE","THE ACCOUNTS","THE YEAR IN REVIEW"][t],false,GOLD)
+ centered(note,["January","April","July","October","December"][t]+" 2050",true)
+ note.add_child(HSeparator.new())
+ if t==0:
+  line(note,"Lyr Palace, just before six. Yesterday the country buried Queen Mara. At noon you’ll take the oath in front of the Assembly. Your sister has been up all night.")
+  btn(note,"Go down to the kitchen",start,true)
+  return
+ var sender:String
+ var body:String
+ match t:
+  1:
+   sender="31 March    ·    Leda, Venn Hospital"
+   body="I’ve attached the fuel log. You can stop sending paper copies of the transfer forms. We’ve still got the first three, blank, in the drawer." if realm.get_var("Fuel") else "The other ward sent us back a bag of clothes from January. We’ve found the owners of everything except a grey cardigan. Could your office ask the ambulance crew?"
+  2:
+   sender="30 June    ·    Cavo freight office"
+   body="Please take the transformer off the list of goods in storage. We sent it to Venn. The yard is still getting a reminder every Monday." if realm.get_var("Port") else "We’ve moved the transformer under cover. The driver still has the keys. Please give us a morning’s notice before you send him back."
+  3:
+   sender="30 September    ·    Nela Vos, Isel ferry desk"
+   body="The medicine went out on time. Could we borrow that battery again for the winter drill?" if realm.get_var("battery_used") else ("I’ve enclosed the August restart times. The ramp worked as soon as the lights came on. The ticket machines took another twenty minutes." if realm.get_var("lit_port") else "I’ve enclosed the overnight expenses from August. The café stayed open until the first boat. The owner only wants the cost of the food.")
+  4:
+   sender="December    ·    Elin, Lyr Palace"
+   body="The auditor asked for the original invoices. I sent them over this morning. I’ve kept a copy for Uncle Tomas." if realm.get_var("auditor") else "Uncle Tomas asked me to go through the accounts with him on Friday. If you want to come, we’ll be in the small dining room."
+ centered(note,sender,false,GOLD)
+ line(note,"“"+body+"”",18,WHITE)
+ btn(note,"Read the year in review" if t==4 else "Continue   →",board if t==4 else read_page,true)
 
 func save2050():
  notice="Saved locally." if realm.save_game(save_path) else "Save failed."
@@ -1015,6 +1156,7 @@ func resume(path:String=""):
   notice="Cannot read the 2050 save."
   menu()
   return
+ last_values=[]
  realm.s=saved
  var scene:String=realm.s.get("resume_scene","") if realm.s.get("resume_scene","") is String else ""
  realm.s.erase("resume_scene")

@@ -7,6 +7,7 @@ var previous:Button
 var forward:Button
 var counter:Label
 var settled:=false
+var bottom_replies:=false
 
 func _ready()->void:
  clip_contents=true
@@ -20,6 +21,7 @@ func paginate()->void:
   await get_tree().process_frame
   if not is_inside_tree(): return
  if rows.get_combined_minimum_size().y<=size.y:
+  if bottom_replies: rows.size.y=size.y
   settled=true
   return
  var limit:=size.y-62
@@ -68,7 +70,7 @@ func show_sheet(number:int)->void:
  for child in rows.get_children(): child.visible=child in sheets[index]
  counter.text="   ".join(PackedStringArray(range(sheets.size()).map(func(n):return "◆" if n==index else "◇"))) if sheets.size()<=8 else "More"
  counter.add_theme_color_override("font_color",Color("e8c587"))
- rows.size.y=0
+ rows.size.y=size.y-62 if bottom_replies else 0.0
  if settled and is_visible_in_tree():
   var motion:=create_tween()
   motion.tween_property(rows,"position:x",0.0,0.16).from(-22.0 if number<last else 22.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)

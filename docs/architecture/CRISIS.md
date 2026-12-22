@@ -1,6 +1,6 @@
-# Scenario implementation index · 2050 · 0.3.3
+# Scenario implementation index · 2050 · 0.3.4
 
-Current calibration 032 opens with 2,800M. Quarterly interest starts at 810.2M and the no-order March balance is 2,389.8M. Use user://hope033.json and its .auto companion. Historical 031 imports retain the earlier calculations. The 2027 launcher is in archive/2027.
+Current calibration 032 opens with 2,800M. Quarterly interest starts at 810.2M and the no-order March balance is 2,389.8M. Use user://hope034.json and its .auto companion. Historical 031 imports retain the earlier calculations. The 2027 launcher is in archive/2027.
 
 For a blocked vote, trace court.dossier → Crown.division → can_hear or can_offer. For an economic forecast, trace Crown.projection → close_turn → run_months → model.settle → regional_response. A grant belongs in fees exactly once, including in read_save. See tests/clarity.gd.
 

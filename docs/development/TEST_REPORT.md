@@ -1,4 +1,4 @@
-# Release verification · 0.3.3
+# Release verification · 0.3.4
 
 The test environment is Linux with Godot 4.8 standard, headless. This is a point-in-time report. Rerun [the test plan](TEST_PLAN.md) for a changed checkout.
 
@@ -8,6 +8,12 @@ The test environment is Linux with Godot 4.8 standard, headless. This is a point
 - Windows rendering, native launch, a real player’s save and unaided player comprehension remain unverified. The editor’s small embedded viewport may scale down a logically valid canvas.
 
 See the changelog for release-specific evidence. Do not carry an earlier run forward as proof of later behaviour.
+
+## 0.3.4 evidence
+
+The isolated 0.3.3 baseline and the Bash runner passed. Continuity covered 24 combinations through December. The final reply placement adjustment was retested with 520 button bounds checks, 40 seeded campaigns, 360 column views and the exported pack. The 16:9 test now lays out a 1458 × 820 parent directly because the headless display can report a square viewport even when passed a resolution. It checks the centring of the stage and the last response position.
+
+The Windows release uses a fresh pack and the 4.8 x64 runtime from 0.3.3. In Linux headless Godot the final pack passed both campaign routes (1,031 checks) and 642 card checks. A separate visible-control run reached the map in 18 presses with Fuel signed, including three next-card arrows. The exercise activated button signals. Native mouse input, display scaling, paint quality, audio mix and native Windows launch remain open.
 
 ## 0.3.3 evidence
 

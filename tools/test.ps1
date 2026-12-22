@@ -29,6 +29,7 @@ try {
     Invoke-GodotCheck @("--headless", "--script", "tests/charter.gd")
     Invoke-GodotCheck @("--headless", "--script", "tests/clarity.gd")
     Invoke-GodotCheck @("--headless", "--resolution", "1920x1080", "--script", "tests/cards.gd")
+    Invoke-GodotCheck @("--headless", "--script", "tests/continuity.gd")
     Invoke-GodotCheck @("--headless", "--script", "tools/check_handoff.gd")
 }
 finally {

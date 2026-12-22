@@ -6,6 +6,12 @@ The 032 policy adapter is [sim/policy.gd](../../sim/policy.gd). Change named cou
 
 The current card pass lives in court.briefing, court.treasury_view, court.signing and court.dialogue. See [royal view](../../ui/royal_view.gd) for framing and portraits. [Folio](../../ui/folio.gd) measures long content after layout. Invisible containers cannot supply reliable text widths. The letters control therefore stays laid out while inactive. The two Venn visits use Crown.occasions, Ink knots last_bus and last_bus_return, and Crown.outcome. Verify an unused invitation, both routes, and a checkpoint resume with [cards](../../tests/cards.gd).
 
+### 0.3.4 continuity contract
+
+Edit content/reign.ink and recompile with inkjs-compiler 2.4.0 using `inkjs-compiler -o content/reign.json content/reign.ink`. The study route has four responses through the order. The third advances from council to transfer_list and spends nothing. See tests/ink_check.gd and tests/state_council.gd. Keep April’s Nela Vos statement consistent with Fuel and generator. The October document depends on copy and register independently. Check witness separately. Re-run tests/continuity.gd after changing dialogue. Its literal checks intentionally require review when lines change.
+
+The atlas coordinate system and labels live in province.gd. Update hit tests when replacing the painting. Use court.turn_card for dated correspondence, court.read_page for scene selection and ui/royal_view.gd for sound and roles. The kitchen and map are original generated stills. New ambient sounds are synthetic, with no voice samples. ui/insignia.gd draws the utility glyphs, crest and seal. The brief stamp is cosmetic. The same Crown method still validates and applies the decree.
+
 ## Find the owner
 
 | Change | Start here | Trace and regression |

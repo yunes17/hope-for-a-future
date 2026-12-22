@@ -1,4 +1,5 @@
 extends SceneTree
+const Atlas=preload("res://province.gd")
 const Folio=preload("res://ui/folio.gd")
 var ui
 var checks:=0
@@ -30,23 +31,55 @@ func fits(context:String)->void:
    for item in group.rows.get_children():
     if item.visible: verify(item.position.y+item.size.y<=extent+1 and item.size.x<=group.size.x+1,context+" content "+str(item.position+item.size))
  for b in ui.find_children("*","Button",true,false):
-  if b.is_visible_in_tree(): verify(b.global_position.y+b.size.y<=root.get_visible_rect().size.y+1,context+" bottom "+b.text)
+  if b.is_visible_in_tree(): verify(b.global_position.y+b.size.y<=821,context+" bottom "+b.text)
 
 func run()->void:
  verify(ProjectSettings.get_setting("display/window/size/mode")==3,"fullscreen")
  verify(ProjectSettings.get_setting("display/window/stretch/aspect")=="expand","expand")
+ # A headless display can report a square root even with --resolution.
+ # Exercise the centred stage at the real logical width of a 16:9 display.
+ var stage_width:=roundi(820.0*1920.0/1080.0)
+ var display:=Control.new()
+ root.add_child(display)
+ display.size=Vector2(stage_width,820)
  ui=load("res://main.tscn").instantiate()
- root.add_child(ui)
+ display.add_child(ui)
  ui.save_path="user://cards_%d.json"%OS.get_process_id()
- ui.start()
+ verify(ui.find_children("*","Label",true,false).any(func(n):return n.text=="Hope for a Future" and n.get_theme_font_size("font_size")==52),"title size")
+ button("Begin a reign    →").pressed.emit()
+ await fits("accession")
+ button("Go down to the kitchen").pressed.emit()
  await fits("kitchen")
+ verify(ui.size==Vector2(1360,820) and absf(ui.position.x-48.5)<1 and absf(ui.position.y)<1,"16:9 stage "+str(ui.position))
+ var reply:Button=button(ui.ink.current_choices[1].text)
+ verify(reply.global_position.y+reply.size.y-ui.global_position.y>=780,"bottom replies")
  ui.choose(0)
  await fits("Elin")
+ verify(ui.ambience.stream==null,"quiet after recording")
+ verify(button(ui.ink.current_choices[0].text).alignment==HORIZONTAL_ALIGNMENT_LEFT,"reply alignment")
  verify(ui.find_children("*","Label",true,false).any(func(n):return n.text=="Elin"),"speaker")
  for pic in ui.find_children("*","TextureRect",true,false): verify(pic.size.x<=80,"portrait width")
  ui.board()
  var g=ui.realm
  var initial:=JSON.stringify(g.s)
+ var atlas=ui.get_children().filter(func(n):return n is Atlas)[0]
+ for town in atlas.NAMES: verify(atlas.locate(atlas.NAMES[town])==town,town+" map target")
+ for town in g.districts:
+  for area in g.districts[town].areas:
+   if area in atlas.TOWNS: verify(atlas.locate(atlas.TOWNS[area])==town,area+" map target")
+ verify(atlas.locate(Vector2(643,266))=="" and not atlas.lit and not atlas.released,"atlas opening")
+ var model=ui.Crown.new()
+ verify(model.trigger_decree("Port") and model.trigger_decree("Grid"),"order grid")
+ var stage=ui.Map.new()
+ stage.configure(model)
+ verify(stage.released and not stage.lit,"freight first")
+ stage.free()
+ verify(model.close_turn(1),"commission")
+ stage=ui.Map.new()
+ stage.configure(model)
+ verify(stage.lit,"hospital after commissioning")
+ stage.free()
+ verify(ui.find_children("*","Label",true,false).any(func(n):return "109 votes, 106 to pass" in n.text and "2,800M" in n.text),"majority and grouped cash")
  for i in 4:
   ui.focus_district(1)
   await fits(ui.region)
@@ -62,7 +95,16 @@ func run()->void:
  verify(initial==JSON.stringify(g.s),"cancel")
  button("Review for signature").pressed.emit()
  button("Affix the royal seal").pressed.emit()
+ button("Affix the royal seal").pressed.emit()
  verify(g.get_var("Fuel")==1 and g.get_var("Authority")==7,"sign once")
+ await create_timer(1.1).timeout
+ verify(ui.board_open,"stamp returns to map")
+ for t in range(1,5):
+  verify(g.close_turn(t),"close for letter")
+  var before:=JSON.stringify(g.s)
+  ui.turn_card(t)
+  await fits("letter "+str(t))
+  verify(before==JSON.stringify(g.s),"letter is read-only")
  for option in 2:
   ui.start()
   g=ui.realm

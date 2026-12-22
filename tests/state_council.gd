@@ -32,7 +32,7 @@ func run()->void:
    for choice in [0,0,0,2,0,0,0]: ui.choose(choice)
    for b in ui.find_children("*","Button",true,false):
     if b.text.begins_with("Sign and"): b.pressed.emit()
-   for choice in [0,0,1]: ui.choose(choice)
+   for choice in [0,0,0,1]: ui.choose(choice)
    ui.finish_chapter()
    check(g.get_var("engineer")==1 and g.get_var("family_first")==1,"opening")
   audience("caucus",0)

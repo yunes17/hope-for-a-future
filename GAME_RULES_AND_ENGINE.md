@@ -1,6 +1,6 @@
 # Hope for a Future · Game rules and engine
 
-**Playable release 0.3.3 · 2050 campaign · Godot 4.8 standard · economic calibration 032.** This manual contains spoilers. A player can stop after section 2. A writer should also read 3–6 and 10. A simulation developer should read 7–12. For assignments and test commands see [AGENTS.md](AGENTS.md).
+**Playable release 0.3.4 · 2050 campaign · Godot 4.8 standard · economic calibration 032.** This manual contains spoilers. A player can stop after section 2. A writer should also read 3–6 and 10. A simulation developer should read 7–12. For assignments and test commands see [AGENTS.md](AGENTS.md).
 
 1. [The role and the calendar](#1-the-role-and-the-calendar)
 2. [How to read a decision](#2-how-to-read-a-decision)
@@ -41,9 +41,17 @@ If a file is missing, check its season, prerequisite, prior decision, completion
 
 **Example.** A hospital can have diesel for winter, lose heat in February and still need a permanent substation. The first decision protects January patients. The second concerns heating. The third is an infrastructure project requiring delivery, funding and two settlement dates. They solve different problems.
 
-### Card layout and responsibility in 0.3.3
+### Card layout and responsibility in 0.3.4
 
 The map is a geographic index. Arrow buttons change district focus. Its profile shows population, employment, output and local news. Invitations live in Council. Briefing displays Parliament, Households, Power, Foreign affairs, Defence or Treasury. A fleet mandate or ceasefire opens Foreign affairs. Otherwise a projected cash shortfall opens Treasury and Parliament is the default. No display change advances time. The Treasury presents signed cash flows with separate monthly balances. A royal order must go through review, then the seal. Leaving the signing card spends nothing. Assembly votes and direct choices inside Ink follow their own rules.
+
+### Reading the atlas and the year
+
+The atlas is drawn in a space of 832 × 520. The four district names and their eight localities open the corresponding district report. Venn uses backup power at first. Fuel covers winter, while Port releases the transformer from Cavo. Grid funds the work. The windows light in the first operating quarter after funding. The second payment still falls due that quarter. Expansion waits until both settlement dates pass. Ships show the status of the dispute, including patrols under Passage and a ceasefire under truce. They do not measure fleet strength.
+
+The top figures are authority, energy, government confidence against the 106 threshold and cash in millions. Parentheses show the most recent change seen on returning to government business. Loading resets the comparison. Individual bill votes remain in the proposal. In government, the book, disk and three lines open the Codex, save the reign and open the menu confirmation.
+
+After each quarter a dated note reflects Fuel, Port, the August response or the October audit. The next season’s scene has already been prepared. Continuing or reading the monthly reports posts nothing. An audience checkpoint returns to the conversation. A signed royal document applies once before the wax animation. The immediate fuel order during Tal’s call remains a direct Ink choice.
 
 ## 3. Opening memories and family
 
@@ -387,11 +395,11 @@ The Council lists unsigned proposals only. A legal replacement stays hidden unti
 
 ## 11. Save compatibility and replay
 
-Current manual file is `user://hope033.json`. Automatic interruptions use `user://hope033.json.auto`. These are Godot user data paths, outside the project. Each slot replaces its own previous entry. Resume an audience from the beginning of its conversation. Before a scene the automatic slot stores resume_scene. Loading removes the marker before entering Ink. A pending monthly call takes priority. At a quarter close, the next seasonal scene or the December board is saved. Starting another reign replaces the automatic slot. There is no mid-sentence save.
+Current manual file is `user://hope034.json`. Automatic interruptions use `user://hope034.json.auto`. These are Godot user data paths, outside the project. Each slot replaces its own previous entry. Resume an audience from the beginning of its conversation. Before a scene the automatic slot stores resume_scene. Loading removes the marker before entering Ink. A pending monthly call takes priority. At a quarter close, the next seasonal scene or the December board is saved. Starting another reign replaces the automatic slot. There is no mid-sentence save.
 
 - save_game writes a temporary file, closes it, checks read_save and renames on success. A failed read leaves the active campaign unchanged. Use an isolated path for tests.
 - The loader validates structure, integer counts, legal chronology for selected special projects, month counts and arithmetic, bounded resource pools and quarterly receipts. It rebuilds the economy using the original calibration and signed quarters. Compare reports and cash changes exactly. An imported government history is not exhaustively re-simulated from every line of dialogue.
-- Schema 2050 is separate from release version. Current calibration 032 uses new math, district responses and travel agreements. The original hope032.json, hope031.json and .auto are still offered in the menu. Calibration 031 extends 030 in sim/charter.gd. Version 0.3.0 imports keep 29 measures, a six-point cap and three or four recovery. Calibration 030 extends 029 via sim/living.gd. The 0.2.9 slots retain 029, its 25 measures, original reactions and two-point refresh. The shared Ink text may change. New seasonal invitations and policies require a fresh 030 reign. Calibration 029 extends sim/economy.gd in sim/development.gd. Imports from 0.2.8 and earlier using 023 retain sim/economy.gd, 21 files, no new construction options and the requirement to meet all three growth targets. Earlier 022 games use sim/economy022.gd and content/v022, twelve proposals and the original vote rule. Older saves containing econ without a calibration are interpreted as 022. Pre-economic history keeps former receipts and starts the newer model at a full-quarter boundary. The original 2027 schema remains isolated.
+- Schema 2050 is separate from release version. Current calibration 032 uses new math, district responses and travel agreements. The original hope033.json, hope032.json, hope031.json and .auto are still offered in the menu. Calibration 031 extends 030 in sim/charter.gd. Version 0.3.0 imports keep 29 measures, a six-point cap and three or four recovery. Calibration 030 extends 029 via sim/living.gd. The 0.2.9 slots retain 029, its 25 measures, original reactions and two-point refresh. The shared Ink text may change. New seasonal invitations and policies require a fresh 030 reign. Calibration 029 extends sim/economy.gd in sim/development.gd. Imports from 0.2.8 and earlier using 023 retain sim/economy.gd, 21 files, no new construction options and the requirement to meet all three growth targets. Earlier 022 games use sim/economy022.gd and content/v022, twelve proposals and the original vote rule. Older saves containing econ without a calibration are interpreted as 022. Pre-economic history keeps former receipts and starts the newer model at a full-quarter boundary. The original 2027 schema remains isolated.
 - Current politics version 2 applies to ongoing 023 imports. An earlier completed campaign keeps its historical confidence calculation. No meeting or promise is invented on migration. Earlier releases remain in their own slots. Back up copies before testing.
 
 ## 12. Worked checks and boundaries

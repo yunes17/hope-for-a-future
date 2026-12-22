@@ -35,4 +35,5 @@ run_check --headless --script tests/living.gd
 run_check --headless --script tests/charter.gd
 run_check --headless --script tests/clarity.gd
 run_check --headless --resolution 1920x1080 --script tests/cards.gd
+run_check --headless --script tests/continuity.gd
 run_check --headless --script tools/check_handoff.gd
