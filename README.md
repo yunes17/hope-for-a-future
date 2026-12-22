@@ -1,10 +1,18 @@
-# Hope for a Future • 0.3.1
+# Hope for a Future • 0.3.2
 
 **Resuming development?** Start with [AGENTS.md](AGENTS.md), [current state](docs/development/CURRENT_STATE.md) and [the handoff](docs/development/HANDOFF.md). [Game rules and engine](GAME_RULES_AND_ENGINE.md) explains all active systems and contains spoilers.
 
 Extract to a fresh directory. Import project.godot in Godot 4.8 standard, let the editor finish importing, then press F5. Choose Begin a reign. All play is offline. The Ink source has already been compiled.
 
-## New in 0.3.1
+## New in 0.3.2
+
+Choose a name and form of address at the proclamation. Select any district on the larger map. Use **Next** and **Back** on long reports. Each column turns independently. Sound can be muted from the main menu.
+
+**Council → Laws of the realm** separates proposals, laws in force and replaced laws. Open a proposal, read its terms and choose **Compare jobs, prices, cash and votes**. The two columns assume you issue no other orders. For a close vote in January through September, compare a free public hearing with a travel fund that will be billed next quarter. Tal also has a new conversation each quarter.
+
+**Windows** users can unpack the separate x64 build into one directory and run Hope.exe beside Hope.pck. The source project has a Windows Desktop preset. The archived game is available to users with an original save.
+
+### Starting a campaign
 
 Start a new reign for the latest rules. Open **Council → Laws of the realm**. Choose a proposal, read the likely effects, then check sponsorship, cash and votes. Authority starts at eight and refills completely every quarter. A district opens on Overview with separate Residents, Industry and Laws & orders pages. Hover over compact totals for the full numbers. Calendar entries accompany seasonal transitions and remain in the Gazette.
 
@@ -30,7 +38,7 @@ In January open Council and choose **A committee afternoon**. Return to the Coun
 
 The Treasury tracks the peacetime growth target. The Gazette remembers political agreements. The December review combines the economy, foreign affairs and confidence vote. This release still covers one year. For exact outcome rules see docs/architecture/STATE_COUNCIL.md, which contains spoilers.
 
-The 39 proposals appear as circumstances change. Check the Cavo manifest, release the transformer and fund Venn early enough to finish both construction quarters. The maternity wing can then go to a vote. Elin helps during the February emergency. The autumn council offers a decision on Assembly security. You can continue a 0.3.0, 0.2.9, 0.2.8, 0.2.7, 0.2.6, 0.2.5, 0.2.4 or 0.2.3 save without overwriting it. In Council meet Elena and Rima during January or April. Return in July or October for their follow-up. Treasury → National economy → Explore 19 industries shows the breakdown. To resume an old campaign use the menu entry for 0.2.2. Those worlds keep their original economics and 12 proposals. Saving uses a separate 0.3.1 slot.
+The 39 proposals appear as circumstances change. Check the Cavo manifest, release the transformer and fund Venn early enough to finish both construction quarters. The maternity wing can then go to a vote. Elin helps during the February emergency. The autumn council offers a decision on Assembly security. You can continue a 0.3.1, 0.3.0, 0.2.9, 0.2.8, 0.2.7, 0.2.6, 0.2.5, 0.2.4 or 0.2.3 save without overwriting it. In Council meet Elena and Rima during January or April. Return in July or October for their follow-up. Treasury → National economy → Explore 19 industries shows the breakdown. To resume an old campaign use the menu entry for 0.2.2. Those worlds keep their original economics and 12 proposals. Saving uses a separate 0.3.2 slot.
 
 ## The economy
 
@@ -38,9 +46,9 @@ Choose Treasury, then National economy or Revenue, spending and debt. The Counci
 
 ## Playing the 2050 crisis
 
-Join Elin in the kitchen the morning after the funeral, sign the proclamation, resolve the dispute over the freight slip and hear the prime minister. Gold names offer hover definitions. The Codex is always available during the story. On the map choose a district, read the district report, then choose an institution and portfolio. The hospital and quay also have optional calls in winter. A check identifies a district with an enacted measure. The Council shows available and enacted proposals. A royal seal or successful vote enacts a measure immediately. Close the quarter to run monthly accounts. Answer urgent calls in February and August to resume the clock. Treasury shows forecasts and cash history. The Gazette explains political divisions. Review the final confidence vote in December.
+Join Elin in the kitchen the morning after the funeral, sign the proclamation, resolve the dispute over the freight slip and hear the prime minister. Gold names offer hover definitions. The Codex is always available during the story. On the map choose a district, read the district report, then choose an institution and portfolio. The hospital and quay also have optional calls in winter. A check identifies a district with an enacted measure. The Council shows open proposals. Use the law register and Gazette to review previous decisions. A royal seal or successful vote enacts a measure immediately. Close the quarter to run monthly accounts. Answer urgent calls in February and August to resume the clock. Treasury shows forecasts and cash history. The Gazette explains political divisions. Review the final confidence vote in December.
 
-Save at the board between audiences. One manual 2050 slot and a separate checkpoint immediately before each urgent call. Resume monthly checkpoint replays the latest call from its beginning. Previous 2050 games can be imported from the original desktop user data folder. Old 2027 games use their original slot. Restart to return from that game to 2050. Back up any desktop saves before testing. To explore paths in a debug build use F8 at the board. Changes affect the active game and can be saved. Esc returns to the map.
+Save at the board between audiences. The manual slot is independent of Resume autosave. Starting a new reign replaces the autosave. Autosaves record the start of each audience and the close of each quarter. A resumed scene starts from its first line. Previous 2050 games can be imported from the original desktop user data folder. Old 2027 games use their original slot. Restart to return from that game to 2050. Back up any desktop saves before testing. To explore paths in a debug build use F8 at the board. Changes affect the active game and can be saved. Esc returns to the map.
 
 ## Development
 

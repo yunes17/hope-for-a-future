@@ -5,7 +5,7 @@ Scope is one complete, readable year. These are recommendations. User direction 
 | ID | Status | Player problem and smallest next step | Completion evidence |
 |---|---|---|---|
 | B1 | Ready for desktop playtest | Can a new player defer January fuel, find the hospital, identify who controls the shipment and explain the Q2 obligation? Follow the [test route](TEST_PLAN.md) without hints. | Record first hesitation and the player’s own prediction. If they understand, close the item without adding UI. |
-| B3 | Needs feedback | Learn whether the council’s vote explanation helps someone with 103–105 votes. Check if they distinguish public hearing, confidence and the final vote. | A player can explain the consequence of spending a hearing and find a remedy. Avoid adding currencies. |
+| B3 | Needs feedback | Learn whether the council’s vote explanation helps someone with 102–105 votes. Check if they distinguish a public hearing, the delayed travel bill, confidence and the final vote. | A player can explain the consequence of spending a hearing and find a remedy. Avoid adding currencies. |
 | B5 | Design before implementation | Beyond 2050. Decide what carries into January 2051, the authority of a replacement government and the status of unresolved agreements and repayments. | Written rollover examples for late bills, power, debt, cabinet and hard endings before changing month 12. |
 
 During B1 check whether the player finds the national register from a district and can explain the cash difference between selling half the network and repurchasing all of it.

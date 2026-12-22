@@ -1,11 +1,15 @@
-# Scenario implementation index
+# Scenario implementation index · 2050 · 0.3.2
+
+Current calibration 032 opens with 2,800M. Quarterly interest starts at 810.2M and the no-order March balance is 2,389.8M. Use user://hope032.json and its .auto companion. Historical 031 imports retain the earlier calculations. The 2027 launcher is in archive/2027.
+
+For a blocked vote, trace court.dossier → Crown.division → can_hear or can_offer. For an economic forecast, trace Crown.projection → close_turn → run_months → model.settle → regional_response. A grant belongs in fees exactly once, including in read_save. See tests/clarity.gd.
 
 The single [rules manual](../../GAME_RULES_AND_ENGINE.md) owns the calendar, exact effects, arithmetic and ending conditions. This index records **where to make changes**. Start with [the handoff](../development/HANDOFF.md) when resuming work.
 
 | Surface | Where to extend it | Main risk |
 |---|---|---|
 | Opening and seasonal scenes | [Story](../../content/reign.ink), court.begin and finish_chapter | Unexpected time jumps or repeating effects on resume |
-| Government action | [Policy rows](../../content/council.json), [additions](../../content/extensions.json), [gates](../../content/unlocks.json), [explanations](../../content/briefs.json) | Revealing a follow-up before completion, changing old receipts |
+| Government action | [Named policy records](../../content/council.json), [additions](../../content/extensions.json), [gates](../../content/unlocks.json), [explanations](../../content/briefs.json) | Revealing a follow-up before completion, changing old receipts |
 | Private invitation | [Cabinet guide](CABINET.md) | Losing the current visit or inventing a prior meeting |
 | Intelligence and reports | [Briefing guide](BRIEFING.md), [foreign dispatches](../../content/cables.json) | Revealing a future result or contradicting a ceasefire |
 | External and domestic settlement | [State council](STATE_COUNCIL.md) | Treating outcomes as mutually exclusive |

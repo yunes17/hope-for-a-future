@@ -1,6 +1,6 @@
 # Hope for a Future · Game rules and engine
 
-**Playable release 0.3.1 · 2050 campaign · Godot 4.8 standard · economic calibration 031.** This manual contains spoilers. A player can stop after section 2. A writer should also read 3–6 and 10. A simulation developer should read 7–12. For assignments and test commands see [AGENTS.md](AGENTS.md).
+**Playable release 0.3.2 · 2050 campaign · Godot 4.8 standard · economic calibration 032.** This manual contains spoilers. A player can stop after section 2. A writer should also read 3–6 and 10. A simulation developer should read 7–12. For assignments and test commands see [AGENTS.md](AGENTS.md).
 
 1. [The role and the calendar](#1-the-role-and-the-calendar)
 2. [How to read a decision](#2-how-to-read-a-decision)
@@ -33,7 +33,7 @@ A hearing at the start of a season follows settlement of the previous one. It ca
 ## 2. How to read a decision
 
 - **Kingdom** opens four reports. Daran covers Aster, Daran, Keld and Tor. Venn covers Venn, Senna, Rusk and Lume. Cavo includes Cavo and Isel. Lyr includes Lyr and Marel. A check mark means at least one measure was enacted there. It does not certify completed work.
-- **Briefing** gives the whip’s estimate, household confidence, current shortages, foreign messages and risks. A projection uses orders signed so far. Unchosen future emergency draws are excluded.
+- **Briefing** gives the expected vote count, household confidence, current shortages, foreign messages and risks. A projection uses orders signed so far. Unchosen future emergency draws are excluded.
 - **Council** offers conversations and cabinet profiles. Choose **Royal decrees** or **Assembly**, then a subject and a file. The same institutions can be filtered by district. Consequences of waiting, advice and terms precede the binding seal or vote. Reducing authority or changing support happens at enactment. Money is posted on the schedule below.
 - **Treasury** distinguishes cash, borrowing, fiscal balance, commitments, employment and industry output. **Gazette** keeps public news, the diary and political observations. **Codex** explains names and institutions. **Review quarter** previews the close. **Save** records the current board state. The automatic checkpoint is independent.
 
@@ -43,7 +43,7 @@ If a file is missing, check its season, prerequisite, prior decision, completion
 
 ## 3. Opening memories and family
 
-There is no chosen personality class. A recording, a kitchen conversation with your sister Elin, a visit by Leda from Venn hospital and a freight slip establish the king’s history. A proclamation lets the player enter up to 40 characters. The name is trimmed, with Sam as the blank fallback. The three independent memory choices give 27 combinations before other decisions.
+There is no chosen personality class. A recording, a kitchen conversation with your sister Elin, a visit by Leda from Venn hospital and a freight slip establish the monarch’s history. A proclamation lets the player enter up to 40 characters. The name is trimmed, with Sam as the blank fallback. The three independent memory choices give 27 combinations before other decisions.
 
 | Memory | Alternatives and initial effects |
 |---|---|
@@ -84,7 +84,7 @@ Use Coast versus Inland and River versus Lantern. Differences of 0–2, 3–4, 5
 
 Read-only profiles never grant a meeting. A deputy recruited for one vote does not revise an earlier receipt. Private memories can alter the end letters even when the same national outcome occurs.
 
-### Royal sponsorship and national laws in 031
+### Royal sponsorship and national laws in 031 and 032
 
 Open Council → Laws of the realm or choose a district’s Laws & orders page. A law applies nationwide. Its district is the place where the case originated. The king spends two authority on sponsorship, or three for ownership. The Assembly requires 106 votes. A failed action spends nothing. The independent bloc contributes two on each law before endorsements. Ordinary bills retain their original rules. Royal decrees still bypass the Assembly.
 
@@ -102,7 +102,7 @@ Percentages multiply both sector capacity and demand before development and cons
 
 The network begins half public. A half share is worth 120M. The Treasury posts the change in ownership at quarter close, separately from borrowing, revenue and operating costs. Each transaction costs 10M. Selling first provides 110M net. Buying back the entire network later costs 250M with the fee. Asset transfers affect cash, never debt or ordinary revenue. Preview, winter projection, month-end posting, settlement and replay use the same stake change.
 
-### Calendar and invitations in 031
+### Calendar and invitations in 031 and 032
 
 Every month leaves a dated note in the Gazette. Seasonal pages and December show the last three. The campaign retains four policy sessions and the February and August interruptions. A January cabinet debate can secure one deputy for either ownership bill. A completed campus allows an opening visit for Inland or Chamber support. A peaceful summer agreement permits a summit before the corridor vote, offering one point of diplomatic standing plus coastal support or one parliamentary point. A law passed before October permits an autumn review offering Chamber or Inland support. Each event is optional and distinct from private minister meetings.
 
@@ -340,12 +340,27 @@ The following reference is checked against the loaded game tables. Edit the sour
 
 <!-- END LIVE TABLES -->
 
+### Reading a decision in 032
+
+The Council lists unsigned proposals only. A legal replacement stays hidden until its prerequisites are real. Open the law register for proposals, current law and replaced texts. Non-law measures remain in the Gazette. Development separates investment options from construction and operating sites. The December estimate assumes no further orders, votes or emergency draws. It can change when a call is answered.
+
+**Compare.** The two columns settle separate copies of the same quarter with and without the proposed order. A blocked proposal is hypothetical. Only the preview bypasses permission checks. The engine computes cash, employment, annual inflation, household confidence, government votes and remaining energy. The term sheet separately lists support on signing, timing and the bill’s own vote. The model never credits jobs directly on approval.
+
+**Regional feedback.** Group the actual and starting output totals from the quarterly report by political region. Inland contains Venn and Daran. Coast contains Cavo and Lyr. At or above 103% of starting output, support rises by one that quarter. At or below 97% it falls by one. No effect inside the band. If both move in the same direction, Chamber moves by one in that direction. This runs before household confidence and other closing adjustments. Normal opinion bounds apply. A region can earn the change again while its production stays high. There is no second output or employment award.
+
+**Negotiated votes.** In Q1–Q3 a bill with 102–105 supporters can gain four bill-only votes through a binding district travel agreement. The public hearing remains a separate free option at 103–105. One agreement can pass each quarter. The deal and bill are accepted together. A failed attempt removes the offer without posting anything. The bill’s own effects still apply. In the following quarter hospital fares cost 45M when (campaign seed + payment quarter) is divisible by three, otherwise 20M. The offer shows both costs before a signature. Each quarter has a one-in-three high cost across seeds. Within a campaign the results are correlated. The payment is included in forecast, closing fees and replay even if a law is replaced. It can put cash below reserve. No deal is made in Q4.
+
+**Precision and compatibility.** 032 uses twelve precomputed CPI factors scaled by one billion and a weighted 65 to 35 employment calculation. Earlier versions retain pow and lerpf. Other operations use rounded floating point. Full Windows to Linux parity has not been demonstrated. A saved risk seed and the deal dates reproduce the payments. Government opinions are stored, while the economic ledger is replayed.
+
+**Story.** At the proclamation identity 0, 1 and 2 select King, Queen or Sovereign with matching pronouns. This has no economic effect. Once per quarter Tal has a short audience. Engineering, depot and accounts experience give different ways to link the records. The choice is remembered. In autumn Tomas identifies Mira Senn, the carrier owner and foundation trustee. The duplicated charge, testimony, released register, choice of auditor and follow-up procedure change the review. No family member engineered the delay for personal gain.
+
 ## 10. State, narrative and command flow
 
-**Runtime.** The main scene instantiates the Palace control with court.gd. It inherits rendering helpers from main.gd. Crown is a RefCounted domain object. It owns the campaign dictionary `s`. Economy works on `s.econ`. The UI reads projections and submits actions. The old 2027 game has a separate scene. It does not own new-game rules.
+**Runtime.** The main scene instantiates the Palace control with court.gd. It inherits the theme and view helpers from ui/royal_view.gd. ui/folio.gd groups full rows after layout. Crown is a RefCounted domain object. It owns the campaign dictionary `s`. Economy works on `s.econ`. The UI reads projections and submits actions. The old 2027 game has a separate scene. It does not own new-game rules.
 
 | State | Meaning and write boundary |
 |---|---|
+| identity, risk, deals | Form of address, persistent campaign seed and mapping of bill IDs to agreement quarters in 032. |
 | king, flags, opinions, pools | Biography, choices, bounded opinions and live resources. get_var also exposes derived rapport, milestones and economic indicators. Dates are stored in signed, not in boolean truth values. |
 | turn, months, offset, pending | Session 1–4 or review 5. Offset represents pre-monthly history. Pending is empty, february or august. Only the matching answer resumes an interrupted quarter. |
 | signed, news, ledger | One signature quarter per ID, newest-first headlines and closed-quarter cash facts. A headline is not proof of payment. |
@@ -354,17 +369,19 @@ The following reference is checked against the loaded game tables. Edit the sour
 
 **Authored story.** court.begin creates an Ink story from the compiled JSON, binds four functions, chooses a knot and renders until a choice or ending. GetVar reads an integer, SetFlag writes a fact, Shift adjusts a bounded pool or opinion and TriggerDecree reuses the legal enactment check. Ink cannot directly credit Treasury cash. Presentation interpolates the king’s name and offers glossary terms. Shared seasonal events converge while facts change later lines. Optional scenes have separate gates in Crown and court. The original English source is content/reign.ink.
 
+**Policy authoring.** The council and extensions JSON objects use named fields. Crown.read_policies calls sim/policy.gd to pack earlier model tables. Crown.policy returns a typed view to the active screens, eligibility checks, forecasts and enactment code. The historical, project, statute and update layers still use their existing positional schemas. Never change the order of a legacy row.
+
 **Execution order.** revealed controls discovery, docket selects institution and subject, division estimates bill support, forecast evaluates affordability, blocked checks legality, trigger_decree checks again before recording. A file rejected for one reason may still fail another check later. The order of signed bills can change the next majority. A minister’s endorsement can change a projected vote without rewriting a prior division.
 
 **Time boundary.** court.close2050 calls run_months with the expected turn. If it pauses, write the checkpoint and open the urgent knot. finish_chapter resumes with its ID. Once all three postings exist, settle, update confidence, record the ledger, resolve dated promises and pressures, increment the turn, then refresh authority. next_audience starts the next milestone. The simulation shortcut close_turn bypasses authored answers. Do not use it to claim a complete narrative playtest.
 
 ## 11. Save compatibility and replay
 
-Current manual file is `user://hope031.json`. Automatic interruptions use `user://hope031.json.auto`. These are Godot user data paths, outside the project. Each slot replaces its own previous entry. Resume a checkpoint from the beginning of its urgent conversation. There is no mid-sentence save.
+Current manual file is `user://hope032.json`. Automatic interruptions use `user://hope032.json.auto`. These are Godot user data paths, outside the project. Each slot replaces its own previous entry. Resume an audience from the beginning of its conversation. Before a scene the automatic slot stores resume_scene. Loading removes the marker before entering Ink. A pending monthly call takes priority. At a quarter close, the next seasonal scene or the December board is saved. Starting another reign replaces the automatic slot. There is no mid-sentence save.
 
 - save_game writes a temporary file, closes it, checks read_save and renames on success. A failed read leaves the active campaign unchanged. Use an isolated path for tests.
 - The loader validates structure, integer counts, legal chronology for selected special projects, month counts and arithmetic, bounded resource pools and quarterly receipts. It rebuilds the economy using the original calibration and signed quarters. Compare reports and cash changes exactly. An imported government history is not exhaustively re-simulated from every line of dialogue.
-- Schema 2050 is separate from release version. Current calibration 031 extends 030 in sim/charter.gd. Version 0.3.0 imports keep 29 measures, a six-point cap and three or four recovery. Calibration 030 extends 029 via sim/living.gd. The 0.2.9 slots retain 029, its 25 measures, original reactions and two-point refresh. The shared Ink text may change. New seasonal invitations and policies require a fresh 030 reign. Calibration 029 extends sim/economy.gd in sim/development.gd. Imports from 0.2.8 and earlier using 023 retain sim/economy.gd, 21 files, no new construction options and the requirement to meet all three growth targets. Earlier 022 games use sim/economy022.gd and content/v022, twelve proposals and the original vote rule. Older saves containing econ without a calibration are interpreted as 022. Pre-economic history keeps former receipts and starts the newer model at a full-quarter boundary. The original 2027 schema remains isolated.
+- Schema 2050 is separate from release version. Current calibration 032 uses new math, district responses and travel agreements. The original hope031.json and .auto are still offered in the menu. Calibration 031 extends 030 in sim/charter.gd. Version 0.3.0 imports keep 29 measures, a six-point cap and three or four recovery. Calibration 030 extends 029 via sim/living.gd. The 0.2.9 slots retain 029, its 25 measures, original reactions and two-point refresh. The shared Ink text may change. New seasonal invitations and policies require a fresh 030 reign. Calibration 029 extends sim/economy.gd in sim/development.gd. Imports from 0.2.8 and earlier using 023 retain sim/economy.gd, 21 files, no new construction options and the requirement to meet all three growth targets. Earlier 022 games use sim/economy022.gd and content/v022, twelve proposals and the original vote rule. Older saves containing econ without a calibration are interpreted as 022. Pre-economic history keeps former receipts and starts the newer model at a full-quarter boundary. The original 2027 schema remains isolated.
 - Current politics version 2 applies to ongoing 023 imports. An earlier completed campaign keeps its historical confidence calculation. No meeting or promise is invented on migration. Earlier releases remain in their own slots. Back up copies before testing.
 
 ## 12. Worked checks and boundaries

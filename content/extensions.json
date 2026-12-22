@@ -1,49 +1,49 @@
 {
-  "Extension": [
-    "Connect the maternity wing",
-    "Venn",
-    "The substation passed its final load test. The maternity wing still runs on a separate feeder. Engineers have a spare connection ready.",
-    "A one-time 60M appropriation connects the wing. Its old standby unit returns to the national reserve, adding one unit immediately. If the reserve is full, the ward keeps it as backup.",
-    60,
-    0,
-    1,
-    4,
-    {
+  "Extension": {
+    "title": "Connect the maternity wing",
+    "district": "Venn",
+    "problem": "The substation passed its final load test. The maternity wing still runs on a separate feeder. Engineers have a spare connection ready.",
+    "advice": "A one-time 60M appropriation connects the wing. Its old standby unit returns to the national reserve, adding one unit immediately. If the reserve is full, the ward keeps it as backup.",
+    "cost": 60,
+    "authority": 0,
+    "quarters": 1,
+    "deadline": 4,
+    "effects": {
       "Inland": 1
     },
-    "Venn connects the maternity wing to the tested substation.",
-    "Grid",
-    106
-  ],
-  "Passage": [
-    "Authorise the armed crossing",
-    "Cavo",
-    "Karsin has closed the survey lane. The captain awaits a parliamentary mandate. A yes vote starts a war.",
-    "180M now and 180M in winter even after a ceasefire. Victory needs any two of a spring refit, restarting the port in August and sending two reserve units in autumn. Otherwise expect defeat unless you negotiate a ceasefire.",
-    180,
-    0,
-    2,
-    3,
-    {
+    "news": "Venn connects the maternity wing to the tested substation.",
+    "requires": "Grid",
+    "votes": 106
+  },
+  "Passage": {
+    "title": "Authorise the armed crossing",
+    "district": "Cavo",
+    "problem": "Karsin has closed the survey lane. The captain awaits a parliamentary mandate. A yes vote starts a war.",
+    "advice": "180M now and 180M in winter even after a ceasefire. Victory needs any two of a spring refit, restarting the port in August and sending two reserve units in autumn. Otherwise expect defeat unless you negotiate a ceasefire.",
+    "cost": 180,
+    "authority": 0,
+    "quarters": 2,
+    "deadline": 3,
+    "effects": {
       "Chamber": -1
     },
-    "War with Karsin begins in East Sound. The Assembly releases the first 180M.",
-    "",
-    106
-  ],
-  "Stores": [
-    "Release naval depot stocks",
-    "Cavo",
-    "The fleet lacks reserve stores for the October lift.",
-    "Transfer two units for 45M and one authority. Coastal standing falls by one. A separate fleet order sends the convoy.",
-    45,
-    1,
-    1,
-    4,
-    {
+    "news": "War with Karsin begins in East Sound. The Assembly releases the first 180M.",
+    "requires": "",
+    "votes": 106
+  },
+  "Stores": {
+    "title": "Release naval depot stocks",
+    "district": "Cavo",
+    "problem": "The fleet lacks reserve stores for the October lift.",
+    "advice": "Transfer two units for 45M and one authority. Coastal standing falls by one. A separate fleet order sends the convoy.",
+    "cost": 45,
+    "authority": 1,
+    "quarters": 1,
+    "deadline": 4,
+    "effects": {
       "Coast": -1
     },
-    "Royal depot releases two units for the emergency reserve.",
-    "Passage"
-  ]
+    "news": "Royal depot releases two units for the emergency reserve.",
+    "requires": "Passage"
+  }
 }

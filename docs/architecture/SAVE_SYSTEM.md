@@ -8,3 +8,7 @@ Read [manual section 11](../../GAME_RULES_AND_ENGINE.md) for the slot names and 
 4. Compare after resaving. Confirm an old file remains untouched, interrupted calls restart at the prompt and the next valid action survives. Never relax validation solely to make one save pass.
 
 Fixtures are under tests/fixtures. The original 2027 loader is io/legacy_save.gd. Historical information is preserved under docs/archive.
+
+## 032
+
+The manual slot is user://hope032.json. Its automatic companion adds .auto. Resume at audience entry, at the monthly interruption or on the December board. Ignore the serialized scene marker after entering it. The 031 fixture is from the prior tag after Notes, Sell, Port and Grid, a Q2 repurchase and the July posting. The August balance is 2,569.945M. Test with tests/clarity.gd.

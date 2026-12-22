@@ -1,283 +1,283 @@
 {
-  "Fuel": [
-    "Release the emergency reserve",
-    "Venn",
-    "The ward has one working generator. The Crown can release fuel today while the transformer is held.",
-    "The inland clinics gain time. The port loses its emergency allocation.",
-    40,
-    1,
-    1,
-    1,
-    {
+  "Fuel": {
+    "title": "Release the emergency reserve",
+    "district": "Venn",
+    "problem": "The ward has one working generator. The Crown can release fuel today while the transformer is held.",
+    "advice": "The inland clinics gain time. The port loses its emergency allocation.",
+    "cost": 40,
+    "authority": 1,
+    "quarters": 1,
+    "deadline": 1,
+    "effects": {
       "Inland": 2,
       "Coast": -1
     },
-    "Fuel reaches the west wing before nightfall."
-  ],
-  "Port": [
-    "Lift the household hold",
-    "Cavo",
-    "The transformer is impounded at the royal quay. A release order bypasses your uncle’s review.",
-    "The installer can start work. Tomas loses control of the investigation.",
-    65,
-    2,
-    1,
-    2,
-    {
+    "news": "Fuel reaches the west wing before nightfall."
+  },
+  "Port": {
+    "title": "Lift the household hold",
+    "district": "Cavo",
+    "problem": "The transformer is impounded at the royal quay. A release order bypasses your uncle’s review.",
+    "advice": "The installer can start work. Tomas loses control of the investigation.",
+    "cost": 65,
+    "authority": 2,
+    "quarters": 1,
+    "deadline": 2,
+    "effects": {
       "Tomas": -2,
       "Inland": 1,
       "Coast": 1
     },
-    "Cranes lift the Venn transformer off the quay."
-  ],
-  "Grid": [
-    "Commission the substation",
-    "Venn",
-    "A released transformer still needs a crew. Tal seeks a special appropriation for permanent power.",
-    "Needs port release and 106 votes. The second installment follows next quarter.",
-    140,
-    0,
-    2,
-    3,
-    {
+    "news": "Cranes lift the Venn transformer off the quay."
+  },
+  "Grid": {
+    "title": "Commission the substation",
+    "district": "Venn",
+    "problem": "A released transformer still needs a crew. Tal seeks a special appropriation for permanent power.",
+    "advice": "Needs port release and 106 votes. The second installment follows next quarter.",
+    "cost": 140,
+    "authority": 0,
+    "quarters": 2,
+    "deadline": 3,
+    "effects": {
       "Inland": 3,
       "Chamber": 1
     },
-    "Assembly funds the Venn installation. Engineers start work.",
-    "Port",
-    106
-  ],
-  "Halls": [
-    "Open both faiths’ halls",
-    "Lyr",
-    "The two congregations operate separate relief networks. The Crown can open royal halls to both.",
-    "Clergy share the keys. Both networks receive supplies for two quarters.",
-    45,
-    2,
-    2,
-    3,
-    {
+    "news": "Assembly funds the Venn installation. Engineers start work.",
+    "requires": "Port",
+    "votes": 106
+  },
+  "Halls": {
+    "title": "Open both faiths’ halls",
+    "district": "Lyr",
+    "problem": "The two congregations operate separate relief networks. The Crown can open royal halls to both.",
+    "advice": "Clergy share the keys. Both networks receive supplies for two quarters.",
+    "cost": 45,
+    "authority": 2,
+    "quarters": 2,
+    "deadline": 3,
+    "effects": {
       "River": 2,
       "Lantern": 2
     },
-    "A single register opens for families of either faith."
-  ],
-  "Ferries": [
-    "Reserve the ferry fleet",
-    "Cavo",
-    "Coastal towns depend on ferries for food. The court wants the vessels for ceremonial travel.",
-    "Coastal households gain priority. The royal household cancels its tour.",
-    55,
-    1,
-    1,
-    4,
-    {
+    "news": "A single register opens for families of either faith."
+  },
+  "Ferries": {
+    "title": "Reserve the ferry fleet",
+    "district": "Cavo",
+    "problem": "Coastal towns depend on ferries for food. The court wants the vessels for ceremonial travel.",
+    "advice": "Coastal households gain priority. The royal household cancels its tour.",
+    "cost": 55,
+    "authority": 1,
+    "quarters": 1,
+    "deadline": 4,
+    "effects": {
       "Coast": 3,
       "Tomas": -1
     },
-    "Royal ferries return to the public timetable."
-  ],
-  "Audit": [
-    "Publish the manifests",
-    "Lyr",
-    "The same trustee appears on three invoices. Elin wants the ownership register opened.",
-    "The Assembly gains evidence. Tomas will see it as a breach of confidence.",
-    20,
-    1,
-    1,
-    4,
-    {
+    "news": "Royal ferries return to the public timetable."
+  },
+  "Audit": {
+    "title": "Publish the manifests",
+    "district": "Lyr",
+    "problem": "The same trustee appears on three invoices. Elin wants the ownership register opened.",
+    "advice": "The Assembly gains evidence. Tomas will see it as a breach of confidence.",
+    "cost": 20,
+    "authority": 1,
+    "quarters": 1,
+    "deadline": 4,
+    "effects": {
       "Chamber": 3,
       "Elin": 1,
       "Tomas": -2
     },
-    "Palace publishes the names behind the shipping contracts."
-  ],
-  "Water": [
-    "Protect inland wells",
-    "Daran",
-    "Heat has left the inland pumps short of electricity. Reassign a Crown engineering unit.",
-    "Two quarters of support improve inland distribution but delay harbour repairs.",
-    50,
-    1,
-    2,
-    3,
-    {
+    "news": "Palace publishes the names behind the shipping contracts."
+  },
+  "Water": {
+    "title": "Protect inland wells",
+    "district": "Daran",
+    "problem": "Heat has left the inland pumps short of electricity. Reassign a Crown engineering unit.",
+    "advice": "Two quarters of support improve inland distribution but delay harbour repairs.",
+    "cost": 50,
+    "authority": 1,
+    "quarters": 2,
+    "deadline": 3,
+    "effects": {
       "Inland": 2,
       "River": 1,
       "Coast": -1
     },
-    "Engineers restore water to three inland towns."
-  ],
-  "Bond": [
-    "Seek a refinancing vote",
-    "Lyr",
-    "A 600M note falls due in September. Rolling it over keeps cash available and leaves the principal outstanding.",
-    "Requires a majority. Interest rises by 15M each remaining quarter including this one.",
-    15,
-    0,
-    0,
-    3,
-    {
+    "news": "Engineers restore water to three inland towns."
+  },
+  "Bond": {
+    "title": "Seek a refinancing vote",
+    "district": "Lyr",
+    "problem": "A 600M note falls due in September. Rolling it over keeps cash available and leaves the principal outstanding.",
+    "advice": "Requires a majority. Interest rises by 15M each remaining quarter including this one.",
+    "cost": 15,
+    "authority": 0,
+    "quarters": 0,
+    "deadline": 3,
+    "effects": {
       "Chamber": -1
     },
-    "Deputies approve refinancing of the September note.",
-    "",
-    106
-  ],
-  "Levy": [
-    "Business surcharge",
-    "Lyr",
-    "Tal needs revenue to protect the reserve.",
-    "Add 10% to business tax receipts for two quarters. Manufacturers cut new orders.",
-    0,
-    0,
-    2,
-    4,
-    {
+    "news": "Deputies approve refinancing of the September note.",
+    "requires": "",
+    "votes": 106
+  },
+  "Levy": {
+    "title": "Business surcharge",
+    "district": "Lyr",
+    "problem": "Tal needs revenue to protect the reserve.",
+    "advice": "Add 10% to business tax receipts for two quarters. Manufacturers cut new orders.",
+    "cost": 0,
+    "authority": 0,
+    "quarters": 2,
+    "deadline": 4,
+    "effects": {
       "Chamber": -1
     },
-    "Assembly approves temporary business surcharge.",
-    "",
-    106
-  ],
-  "Tariff": [
-    "Reduce energy subsidies",
-    "Venn",
-    "The Treasury pays part of every household bill.",
-    "Save 120M per quarter for two quarters. Higher power bills push up the cost of living.",
-    0,
-    0,
-    2,
-    4,
-    {
+    "news": "Assembly approves temporary business surcharge.",
+    "requires": "",
+    "votes": 106
+  },
+  "Tariff": {
+    "title": "Reduce energy subsidies",
+    "district": "Venn",
+    "problem": "The Treasury pays part of every household bill.",
+    "advice": "Save 120M per quarter for two quarters. Higher power bills push up the cost of living.",
+    "cost": 0,
+    "authority": 0,
+    "quarters": 2,
+    "deadline": 4,
+    "effects": {
       "Inland": -1
     },
-    "Households face higher electricity bills.",
-    "",
-    106
-  ],
-  "Rebate": [
-    "Household credit",
-    "Daran",
-    "Food prices are squeezing families on fixed wages.",
-    "Two quarters of relief lift disposable income and local demand.",
-    85,
-    0,
-    2,
-    4,
-    {
+    "news": "Households face higher electricity bills.",
+    "requires": "",
+    "votes": 106
+  },
+  "Rebate": {
+    "title": "Household credit",
+    "district": "Daran",
+    "problem": "Food prices are squeezing families on fixed wages.",
+    "advice": "Two quarters of relief lift disposable income and local demand.",
+    "cost": 85,
+    "authority": 0,
+    "quarters": 2,
+    "deadline": 4,
+    "effects": {
       "Inland": 1
     },
-    "Households receive a cost of living credit.",
-    "",
-    106
-  ],
-  "Notes": [
-    "Issue domestic notes",
-    "Lyr",
-    "The reserve cannot cover another year of deficits.",
-    "Borrow 1,200M this quarter. Interest begins next quarter at the current policy rate plus spread. Principal matures beyond the scenario.",
-    0,
-    0,
-    1,
-    4,
-    {
+    "news": "Households receive a cost of living credit.",
+    "requires": "",
+    "votes": 106
+  },
+  "Notes": {
+    "title": "Issue domestic notes",
+    "district": "Lyr",
+    "problem": "The reserve cannot cover another year of deficits.",
+    "advice": "Borrow 1,200M this quarter. Interest begins next quarter at the current policy rate plus spread. Principal matures beyond the scenario.",
+    "cost": 0,
+    "authority": 0,
+    "quarters": 1,
+    "deadline": 4,
+    "effects": {
       "Chamber": -1
     },
-    "Deputies authorize a 1,200M domestic issue.",
-    "",
-    106
-  ],
-  "Ice": [
-    "Reopen the ice works",
-    "Cavo",
-    "Fishers are tipping spoiled catches back into the sea. The Crown owns an idle cold store beside the ferry terminal.",
-    "Two quarters of refrigeration protect fishery output and slow food price growth. Port engineers leave the palace works.",
-    35,
-    1,
-    2,
-    3,
-    {
+    "news": "Deputies authorize a 1,200M domestic issue.",
+    "requires": "",
+    "votes": 106
+  },
+  "Ice": {
+    "title": "Reopen the ice works",
+    "district": "Cavo",
+    "problem": "Fishers are tipping spoiled catches back into the sea. The Crown owns an idle cold store beside the ferry terminal.",
+    "advice": "Two quarters of refrigeration protect fishery output and slow food price growth. Port engineers leave the palace works.",
+    "cost": 35,
+    "authority": 1,
+    "quarters": 2,
+    "deadline": 3,
+    "effects": {
       "Coast": 1
     },
-    "The first overnight catch goes into cold storage."
-  ],
-  "Tools": [
-    "Order machine tools",
-    "Venn",
-    "The repair shops are sharing a single lathe. Tal wants a joint purchase for the industrial district.",
-    "A parliamentary appropriation funds a one-quarter installation. Machinery output rises from the following quarter.",
-    95,
-    0,
-    1,
-    3,
-    {
+    "news": "The first overnight catch goes into cold storage."
+  },
+  "Tools": {
+    "title": "Order machine tools",
+    "district": "Venn",
+    "problem": "The repair shops are sharing a single lathe. Tal wants a joint purchase for the industrial district.",
+    "advice": "A parliamentary appropriation funds a one-quarter installation. Machinery output rises from the following quarter.",
+    "cost": 95,
+    "authority": 0,
+    "quarters": 1,
+    "deadline": 3,
+    "effects": {
       "Chamber": 1
     },
-    "Venn shops take delivery of new machine tools.",
-    "",
-    106
-  ],
-  "Clinics": [
-    "Staff the night clinics",
-    "Venn",
-    "Leda’s senior nurses are covering two wards at once. The hospital has empty posts but no payroll authority.",
-    "Two quarters of funded shifts expand health services. The permanent payroll remains unchanged.",
-    55,
-    0,
-    2,
-    3,
-    {
+    "news": "Venn shops take delivery of new machine tools.",
+    "requires": "",
+    "votes": 106
+  },
+  "Clinics": {
+    "title": "Staff the night clinics",
+    "district": "Venn",
+    "problem": "Leda’s senior nurses are covering two wards at once. The hospital has empty posts but no payroll authority.",
+    "advice": "Two quarters of funded shifts expand health services. The permanent payroll remains unchanged.",
+    "cost": 55,
+    "authority": 0,
+    "quarters": 2,
+    "deadline": 3,
+    "effects": {
       "Inland": 1
     },
-    "A second night team reports for duty.",
-    "",
-    106
-  ],
-  "Rooms": [
-    "Open the royal guesthouses",
-    "Lyr",
-    "Empty palace rooms stand near a teaching hospital where rural families sleep in the lobby.",
-    "A two-quarter charter reduces rent pressure and supports tourism work. Tomas must cancel court bookings.",
-    20,
-    1,
-    2,
-    3,
-    {
+    "news": "A second night team reports for duty.",
+    "requires": "",
+    "votes": 106
+  },
+  "Rooms": {
+    "title": "Open the royal guesthouses",
+    "district": "Lyr",
+    "problem": "Empty palace rooms stand near a teaching hospital where rural families sleep in the lobby.",
+    "advice": "A two-quarter charter reduces rent pressure and supports tourism work. Tomas must cancel court bookings.",
+    "cost": 20,
+    "authority": 1,
+    "quarters": 2,
+    "deadline": 3,
+    "effects": {
       "Tomas": -1,
       "Inland": 1
     },
-    "Families collect keys to the royal guesthouses."
-  ],
-  "Training": [
-    "Fund apprenticeships",
-    "Daran",
-    "Students are leaving technical school to help pay rent. The college wants a paid placement scheme.",
-    "Two quarters of funded education and technology work. The Assembly must approve the stipends.",
-    48,
-    0,
-    2,
-    3,
-    {
+    "news": "Families collect keys to the royal guesthouses."
+  },
+  "Training": {
+    "title": "Fund apprenticeships",
+    "district": "Daran",
+    "problem": "Students are leaving technical school to help pay rent. The college wants a paid placement scheme.",
+    "advice": "Two quarters of funded education and technology work. The Assembly must approve the stipends.",
+    "cost": 48,
+    "authority": 0,
+    "quarters": 2,
+    "deadline": 3,
+    "effects": {
       "Chamber": 1
     },
-    "Daran opens paid technical placements.",
-    "",
-    106
-  ],
-  "Freight": [
-    "Prioritise freight sailings",
-    "Cavo",
-    "Summer ferry queues threaten deliveries of factory inputs. The harbour master offers to reserve passenger decks for cargo.",
-    "Protects summer imports and transport output for one quarter. Coastal travellers lose seats.",
-    15,
-    1,
-    1,
-    3,
-    {
+    "news": "Daran opens paid technical placements.",
+    "requires": "",
+    "votes": 106
+  },
+  "Freight": {
+    "title": "Prioritise freight sailings",
+    "district": "Cavo",
+    "problem": "Summer ferry queues threaten deliveries of factory inputs. The harbour master offers to reserve passenger decks for cargo.",
+    "advice": "Protects summer imports and transport output for one quarter. Coastal travellers lose seats.",
+    "cost": 15,
+    "authority": 1,
+    "quarters": 1,
+    "deadline": 3,
+    "effects": {
       "Coast": -1
     },
-    "Freight crews take the early sailing."
-  ]
+    "news": "Freight crews take the early sailing."
+  }
 }

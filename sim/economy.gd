@@ -1,4 +1,6 @@
 extends RefCounted
+var fixed_math:=false
+const CPI_FACTORS=[1126000000, 1114919534, 1103948106, 1093084643, 1082328083, 1071677373, 1061131472, 1050689348, 1040349981, 1030112359, 1019975481, 1009938355]
 ## Currency in thousands. Indices in basis points, jobs in persons.
 const WEIGHTS=[28,24,12,12,24]
 var sectors:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/sectors.json"))
@@ -71,8 +73,11 @@ func month(e:Dictionary,plan:Dictionary,m:int,shortage:int,draw:int)->void:
  var prices:Array=[roundi(old[0]*(1.005+pressure+gap*0.04-0.004*int(active(plan,"Water",q,2))-0.003*int(active(plan,"Ice",q,2)))),roundi(old[1]*(1.004-0.003*int(active(plan,"Rooms",q,2)))),roundi(0.5*(old[2]+target)),roundi(old[3]*(1.003+pressure+0.1*(1-route)+gap*0.02)),roundi(old[4]*1.003)]
  e.prices=prices
  e.cpi=basket(prices)
- var base:=10000.0/pow(1.126,(13-m)/12.0)
- e.inflation=roundi(10000*(e.cpi/base-1))
+ if fixed_math:
+  e.inflation=roundi((int(e.cpi)*int(CPI_FACTORS[m-1])-10000000000000)/1000000000.0)
+ else:
+  var base:=10000.0/pow(1.126,(13-m)/12.0)
+  e.inflation=roundi(10000*(e.cpi/base-1))
  e.real_pay=roundi(e.pay*10000.0/e.cpi)
  var disposable:float=e.pay*(1.0-0.08-0.003*(e.rate-800)*0.01+relief*0.022)/0.92
  e.food=roundi(5500*disposable/prices[0])
@@ -122,7 +127,12 @@ func settle(e:Dictionary,plan:Dictionary,q:int,due:int,fees:int)->Dictionary:
   output[k]=y
   real+=y
   var target:float=r[1]*1000*y/(r[0]*0.25)*10000/e.productivity
-  e.jobs[k]=roundi(lerpf(e.jobs[k],target,0.35))
+  if fixed_math:
+   var scale:=int(r[0])*int(e.productivity)
+   var wanted:=int(r[1])*40000000*y
+   e.jobs[k]=roundi((65.0*int(e.jobs[k])*scale+35.0*wanted)/(100.0*scale))
+  else:
+   e.jobs[k]=roundi(lerpf(e.jobs[k],target,0.35))
   jobs+=e.jobs[k]
   var weights:Dictionary={}
   for child in industries[k]:

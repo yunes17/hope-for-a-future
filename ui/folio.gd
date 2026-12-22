@@ -1,0 +1,69 @@
+extends Control
+## Measure at actual column width before grouping complete rows into pages.
+var rows:=VBoxContainer.new()
+var sheets:Array[Array]=[]
+var index:=0
+var previous:Button
+var forward:Button
+var counter:Label
+var settled:=false
+
+func _ready()->void:
+ clip_contents=true
+ rows.add_theme_constant_override("separation",10)
+ add_child(rows)
+ rows.set_anchors_preset(Control.PRESET_TOP_WIDE)
+ paginate()
+
+func paginate()->void:
+ for frame in 3:
+  await get_tree().process_frame
+  if not is_inside_tree(): return
+ if rows.size.y<=size.y:
+  settled=true
+  return
+ var limit:=size.y-62
+ # Unwrap a long dossier into independent paragraphs.
+ for child in rows.get_children():
+  if child is PanelContainer and child.size.y>limit:
+   var offset:int=child.get_index()
+   for part in child.get_child(0).get_children():
+    part.reparent(rows,false)
+    rows.move_child(part,offset)
+    offset+=1
+   rows.remove_child(child)
+   child.queue_free()
+ var used:=0.0
+ sheets.append([])
+ for item in rows.get_children():
+  var height:float=ceilf(item.size.y)
+  if used>0 and used+height>limit:
+   sheets.append([])
+   used=0
+  sheets.back().append(item)
+  used+=height+10
+ previous=Button.new()
+ forward=Button.new()
+ counter=Label.new()
+ var nav:=HBoxContainer.new()
+ add_child(nav)
+ nav.position=Vector2(0,size.y-50)
+ nav.size=Vector2(size.x,50)
+ for widget in [previous,counter,forward]:
+  nav.add_child(widget)
+  widget.size_flags_horizontal=SIZE_EXPAND_FILL
+ counter.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+ previous.text="Back"
+ forward.text="Next"
+ previous.pressed.connect(func(): show_sheet(index-1))
+ forward.pressed.connect(func(): show_sheet(index+1))
+ show_sheet(0)
+ settled=true
+
+func show_sheet(number:int)->void:
+ index=clampi(number,0,sheets.size()-1)
+ for child in rows.get_children(): child.visible=child in sheets[index]
+ counter.text="%d of %d"%[index+1,sheets.size()]
+ rows.size.y=0
+ previous.disabled=index==0
+ forward.disabled=index==sheets.size()-1

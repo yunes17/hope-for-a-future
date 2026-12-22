@@ -2,14 +2,17 @@
 
 Read [AGENTS.md](../../AGENTS.md) and [current state](CURRENT_STATE.md) first. Open the [manual](../../GAME_RULES_AND_ENGINE.md) for rules. Use this page to find the one path you need. All code paths below start at the directory containing project.godot.
 
+The 032 policy adapter is [sim/policy.gd](../../sim/policy.gd). Change named council or extensions fields at the source. Inspect the 030 overrides before changing story text. Never edit released financial values in place. The UI, projections, blockers and enactment consume typed policy views. Check the historical replay in tests/clarity.gd after changing this boundary.
+
 ## Find the owner
 
 | Change | Start here | Trace and regression |
 |---|---|---|
-| Startup, map, menus, reports | [court.gd](../../court.gd) — menu, start, shell, board, district, briefing. [province.gd](../../province.gd) draws the schematic map. [main.gd](../../main.gd) supplies inherited helpers | Preserve the 1360 × 820 logical layout. Check panel_bounds, briefing, ink_check and desktop scrolling. |
+| Startup, map, menus, reports | [court.gd](../../court.gd) — menu, start, shell, board, district, briefing. [province.gd](../../province.gd) draws the schematic map. [Royal view](../../ui/royal_view.gd) owns the theme, sound and art. [Folio](../../ui/folio.gd) measures rows after layout | Preserve the 1360 × 820 logical layout. Check panel_bounds, briefing, ink_check and every page in clarity.gd. |
 | Opening, text, character creation | [content/reign.ink](../../content/reign.ink), [lexicon](../../content/lexicon.json), court.begin, read_page, choose, finish_chapter | Recompile the matching JSON. Run origins and ink_check. Changing text only in JSON will be lost. |
 | Minister and family reactions | [cabinet data](../../content/cabinet.json), [Crown](../../sim/crown.gd) VISITS, get_var, recollections, rapport, sponsor, personal_post | Test private and skipped routes, the real deadline and an older save. Cabinet and loyalty suites. |
 | Law, vote, decree, visibility | [council](../../content/council.json), [extensions](../../content/extensions.json), [briefs](../../content/briefs.json), [unlocks](../../content/unlocks.json). Crown.revealed → docket → division → blocked → trigger_decree | Check both institutions, district, dossier and direct command. Verify enactment once, lapse, consequences, actual cash and replay. Update the manual tables. |
+| Forecast and negotiation | Crown.projection, can_offer, negotiate, grant, regional_response, read_save and court.compare | Both forecasts settle a deep copy. Reconcile the travel fund in forecast and replay. Run the old031 fixture and both seeded cost branches in [clarity](../../tests/clarity.gd). |
 | National laws and assets | [Law data](../../content/laws031.json), [charter model](../../sim/charter.gd), Crown.statute, authority_cap, forecast, read_save, court.statutes | Test sale, repurchase, same-quarter refusal, later replacement, historical replay and three-month cash posting in charter.gd. |
 | Monthly notes and district reports | [Annals](../../sim/annals.gd), court.season_letters, district and compact, [regalia](../../regalia.gd) | Check all four tabs at each pin and both scene navigation and save interruptions. |
 | Public mood, East Sound and family time | [New files](../../content/state030.json), [policy overrides](../../content/updates030.json), [route model](../../sim/living.gd), Crown.invitation, satisfaction, recovery, reputation, delivered, readiness and the last three Ink audiences | Run living.gd. The overrides use council row indices. Preserve 029 and earlier replay. |
@@ -19,7 +22,7 @@ Read [AGENTS.md](../../AGENTS.md) and [current state](CURRENT_STATE.md) first. O
 | Foreign response and victory | [cables](../../content/cables.json), Crown.dispatch_id, hearing_ids, readiness, crisis_note, foreign_result and court.briefing | Test the transition immediately after a choice and after reload. Distinguish a motion from a mandate. Run dispatches and state_council. |
 | Endings and paper trail | Crown.national_result, foreign_result, constitutional_result, personal_post, [gazette data](../../content/gazette.json), court.board and gazette | Verify overlapping outcomes, chronological headlines, Elin contact and old completed saves. |
 | Save import | [Persistence notes](../architecture/SAVE_SYSTEM.md), court.menu, resume, close2050, Crown.save_game and read_save | Preserve fixtures. Reject impossible data without replacing the running campaign. |
-| Legacy compatibility only | legacy.tscn, main.gd, sim/reign.gd, sim/order_planner.gd, sim/quarter_ledger.gd, sim/quarter_resolver.gd, sim/biography.gd, sim/prologue.gd, content/kingdom.json and io/ | foundation, prologue and run cover 2027. Their high counts do not certify the 2050 scenario. |
+| Legacy compatibility only | archive/2027/legacy.tscn and archive/2027/main.gd, sim/reign.gd, sim/order_planner.gd, sim/quarter_ledger.gd, sim/quarter_resolver.gd, sim/biography.gd, sim/prologue.gd, content/kingdom.json and io/ | foundation, prologue and run cover 2027. Their high counts do not certify the 2050 scenario. |
 
 ## One trace to reproduce before changing a rule
 

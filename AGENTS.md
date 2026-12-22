@@ -1,6 +1,6 @@
 # Hope for a Future · start here
 
-You are resuming an existing, playable Godot project. The king of Varenna has just lost his mother. What he does with the powers of a semi-constitutional Crown should matter both to the people around him and to the country. The current campaign covers 2050. The eventual aim is an open-ended reign.
+You are resuming an existing, playable Godot project. The new monarch of Varenna has just lost his mother. What the player does with the powers of a semi-constitutional Crown should matter both to the people around him and to the country. The current campaign covers 2050. The eventual aim is an open-ended reign.
 
 ## Restore context in five minutes
 
@@ -19,9 +19,9 @@ You are resuming an existing, playable Godot project. The king of Varenna has ju
 - Family is loyal at every relationship level. Disagreement and boundaries are welcome. An emergency justifies rescheduling. Do not penalise a king for saving people instead of keeping breakfast. Political betrayal can come from institutions outside the family.
 - Explain the problem, evidence, lawful authority, beneficiaries, trade-offs and cost of waiting before a binding choice. Hide nonexistent proposals. Show real temporary blockers and remedies. Distinguish funding from completion. No surprise loss without warning and a plausible preventive choice.
 - Keep a medium-depth economy. Prefer a complete causal chain to a new metric. Preserve peaceful alternatives, victory, defeat, prosperity, crash, civil war, coup and constitutional outcomes. Preserve parallel consequences. December is the current boundary. Do not promise playable future years.
-- Maintain the navy and brass style, consistent typography, scrollable reading areas and reachable controls. The map opens reports. Preserve the earlier visual and writing feedback when changing layouts.
+- Maintain the navy and brass style, consistent typography, paged reading areas and reachable controls. The map opens reports. Preserve the earlier visual and writing feedback when changing layouts.
 
-New 031 games start with eight authority and refill to their earned cap. Do not carry an older version’s partial recovery into a new reign. Distinguish a signed law from a currently active law. Read manual section 4 before changing sponsorship, one-time transfers or replacing a statute. Keep the Queen’s personal reminders authentic. The paper fish is the April family scene.
+New 032 games start with eight authority and refill to their earned cap. Do not carry an older version’s partial recovery into a new reign. Distinguish a signed law from a currently active law. Read manual section 4 before changing sponsorship, one-time transfers or replacing a statute. Keep the Queen’s personal reminders authentic. The paper fish is the April family scene.
 
 ## Small-change rule
 
@@ -29,7 +29,7 @@ Before adding a variable, screen or mechanic, name the decision it improves, whe
 
 ## Engineering and delivery
 
-- Use Godot 4.8 standard, typed GDScript and prewritten Ink. New game enters [main.tscn](main.tscn) → [court.gd](court.gd) → [sim/crown.gd](sim/crown.gd). The inherited [main.gd](main.gd) supplies UI helpers and the separate legacy game. Keep domain logic usable without scenes. Keep display reads pure. Do not post cash or apply effects in UI callbacks.
+- Use Godot 4.8 standard, typed GDScript and prewritten Ink. New game enters [main.tscn](main.tscn) → [court.gd](court.gd) → [sim/crown.gd](sim/crown.gd). Use [royal view](ui/royal_view.gd) for the shared theme and [folios](ui/folio.gd) for pagination. The old game starts separately in archive/2027. Keep the 031 replay model on its historical math. Never apply an order on the live state to preview it. Keep domain logic usable without scenes. Keep display reads pure. Do not post cash or apply effects in UI callbacks.
 - Use integer thousands of crowns. A single action posts once. A refused action does nothing. Keep IDs stable, old calibration code and data immutable, and valid saves loadable. Never rewrite an old receipt to pass replay. Keep schema 1 and the v0.1.0 fixtures untouched. Do not weaken warnings or bypass failing tests.
 - Work on a focused branch off the actual active baseline, typically `develop`. Keep `main` releasable. Avoid unrelated churn. No remote, publishing, private saves, imported caches or generated user data in deliverables.
 - Run `bash tools/test.sh` or `powershell -ExecutionPolicy Bypass -File tools/test.ps1` from the root. Include allowed, blocked, repeated and resumed paths when relevant. Verify a clean extraction before distributing. Separate headless results from visual playtests. See [test plan](docs/development/TEST_PLAN.md) for fast checks and the manual table refresh.

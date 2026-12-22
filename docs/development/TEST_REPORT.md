@@ -1,13 +1,23 @@
-# Release verification · 0.3.1
+# Release verification · 0.3.2
 
 The test environment is Linux with Godot 4.8 standard, headless. This is a point-in-time report. Rerun [the test plan](TEST_PLAN.md) for a changed checkout.
 
 - The baseline game was exercised before the handoff revision. The updated suites cover the current campaign, the frozen 2027 prototype and saved fixtures. Counts measure assertions, not unique player paths.
 - The current dispatch suite covers 23 checks across 15 authored messages, an empty legacy or review response, and read-only lookup. It supplies selected flags directly for branch isolation. Independent campaign tests play Ink scenes.
 - The handoff check compares generated values with the working rules. It cannot detect every stale sentence or judge the story.
-- Windows rendering, desktop export, a real player’s save and unaided player comprehension remain unverified. The editor’s small embedded viewport may scale down a logically valid canvas.
+- Windows rendering, native launch, a real player’s save and unaided player comprehension remain unverified. The editor’s small embedded viewport may scale down a logically valid canvas.
 
 See the changelog for release-specific evidence. Do not carry an earlier run forward as proof of later behaviour.
+
+## 0.3.2 evidence
+
+The 0.3.1 baseline passed. A full Bash pass with the new systems covered 27 origins, the December outcomes, reserve recovery, historical imports, the new voting agreement, both payment amounts and 40 seeded campaigns. The new clarity suite checked 337 page instances across representative screens. The separate bounds suite found 522 visible buttons in its routes. Counts include empty layout columns, repeated controls and repeated screen visits. They do not certify the visual design.
+
+The August fixture was generated from tag v0.3.1 with a sale, a repurchase, domestic notes and a transformer installation. The new loader resumes it with 2,569.945M, closes the year and resaves. The engine uses an isolated historical math path for 031.
+
+The first layout pass caught a long Civil protection title. The first exit test found unused paging controls and headless audio playback. Both were corrected. Tests also caught the conversion of saved JSON numbers into integer fields and a test expectation that omitted the machine tools bill’s own Chamber change.
+
+The Windows Desktop preset uses the official 4.8 stable x86_64 release template. The paired PCK loads under Godot on Linux and was exercised with the two Ink campaign routes. This checks exported dependencies and story content. It does not exercise the Windows executable, screen rendering or real audio. No Git remote is configured.
 
 ## Historical 0.2.8 checks
 

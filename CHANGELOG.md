@@ -1,3 +1,9 @@
+# Hope for a Future • 0.3.2
+
+Introduces separate law lists, paged reports, a larger district map, development goals and project stages. Terms compare two completed quarters on copies. Travel grants offer a second route to a close vote. Regional production affects support. New games use calibration 032, user://hope032.json and automatic audience checkpoints. Older slots remain importable.
+
+Adds portraits, harbour sound, two locations, forms of address, Tal’s quarterly meetings and the Senn freight resolution. Isolates the 2027 launcher, archives the V4 specification and adds a Windows export preset. See the rules manual and tests/clarity.gd.
+
 # Hope for a Future • 0.3.1
 
 New campaigns use hope031.json and calibration 031. Added ten national bills, a current law register and dated replacements. Royal sponsorship draws on eight base authority, fully replenished quarterly with earned increases. Ownership transfers affect cash separately from borrowing and ordinary receipts. Calendar reports, the paper fish, ownership debate, campus visit, Mera summit and winter review connect choices to people. District reports separate residents, industry and policy. The palace interface uses serif controls, brass inlay and compact district figures with precise tooltips.

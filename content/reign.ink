@@ -132,7 +132,7 @@ The palace clerk comes looking for you. “We leave for the Assembly at eleven. 
 + [Sign the proclamation before following Tomas] -> END
 
 === study ===
-“King KINGNAME,” Elin tries out in the corridor. “I’ll need a little practice.”
+“ROYALTITLE KINGNAME,” Elin tries out in the corridor. “I’ll need a little practice.”
 {GetVar("key") > 0:“You’ve got until we reach the door.” She hooks a finger through the chain round her neck and grins.}
 {GetVar("estranged") > 0:You slow down a little so she can catch up. You used to take these stairs two at a time together.}
 {GetVar("carers") > 0:“Dad wants the first signed copy,” she says. “Apparently he’s going to frame it next to your swimming certificate.”}
@@ -173,7 +173,7 @@ You nod. It takes two calls to get through. “We can take him,” Leda says. �
 Tal moves his sandwich off the order. “Forty million for delivery. It’s your depot, so your seal is enough. That leaves the coast without its emergency allocation. We can hear from the harbour first if you like. Just give the driver his orders before January closes.”
 + [“Open the emergency stores today.”  •  40M and 1 authority]
     ~ TriggerDecree("Fuel")
-    Tal calls the duty officer. “Get a driver to the depot. I have the king’s order.”
+    Tal calls the duty officer. “Get a driver to the depot. I have the royal order.”
     -> END
 + [“Bring the other claims on those stores to my desk first.”]
     “I’ll leave the order in the health file with your other decrees. I’ll tell Leda we’re checking the ferry timetable.”
@@ -214,7 +214,7 @@ In June, the clerks stop bringing you the reservoir figures each Friday. By the 
 {GetVar("Water") > 0:The repaired wells in Daran have bought the farms a little time.|The mayor of Daran reports that three wells are running dry.}
 {GetVar("accounts") > 0:The cooperative has sent its summer accounts. You recognise the treasurer’s habit of drawing a little sun beside every bill paid on time. This month the margin is blank.}
 {GetVar("depot") > 0:Your old shift supervisor sends the loading rota. Your name has finally come off the emergency contact list. In its place someone has written “Try the palace.”}
-{GetVar("engineer") > 0:Your old grid crew sends you a photograph of a scorched relay. Elin replies to the group before you can. “He’s free for lunch, if that’s what you meant.”}
+{GetVar("engineer") > 0:Your old grid crew sends you a photograph of a scorched relay. Elin replies to the group before you can. “Lunch is still on. Can we have one day without a service call?”}
 A heat wave brings the coastal pumps and inland clinics close to their limit. At the palace, the two faith councils bring rival plans for using their halls as cooling centres.
 {GetVar("River") < GetVar("Lantern"):The River delegates have brought a petition about the two separate breakfasts in January.|The Lantern delegation asks for guarantees that coastal families will still have places.}
 + [Give the first delivery to the inland congregations.]
@@ -241,7 +241,16 @@ On the first Sunday of October, Elin brings the household books to lunch. The co
 
 The annual council meets in the dining room. This time you sit in your mother’s chair.
 {GetVar("copy") > 0:Elin places the original delivery slip on the table.|Elin lays a print of her photograph beside the sealed register.}
-Tomas asks to keep control of the household accounts. “Someone has to tell these contractors no.”
+~ SetFlag("trustee_named",true)
+Tomas turns the last invoice over. On the back, in blue ink, someone has written “Credit agreed, 29 September.”
+“Mira Senn,” he says. “She’s the trustee who owns the carrier. Her company billed the port for unloading and billed the hospital again. The third invoice is for storage. That one we owe.”
+“You knew her name in January. Why did I have to wait until October to hear it?”
+“I told the foundation’s lawyer. He asked me to keep it between us until we had the bank records.”
+“And the hospital?”
+Tomas takes a moment. “I should have called them myself. I let them spend nine months trying to prove they’d paid a bill.”
+{GetVar("witness") > 0:Elin finds the date in her testimony. “The nurses kept asking if giving evidence had helped. Can I send them this?”}
+{GetVar("register") > 0:The committee clerk has already matched the three numbers in the register. She wants permission to publish the correction with them.}
+“Give the ward my number,” Tomas says to Elin. He turns back to you. “I’d like to stay on. I know which other contracts to check.”
 + [Place the accounts under an independent auditor.]
     ~ Shift("Chamber", 2)
     ~ Shift("Elin", 1)
@@ -302,7 +311,7 @@ Elin comes back with the harbour master on her phone. He can send a mobile gener
     ~ Shift("Energy",-2)
     ~ Shift("Inland",1)
     Leda holds the phone against a radiator. There’s a knock, a gurgle, then somebody asking her why on earth she’s doing that.
-    “His Majesty wanted to hear it,” she says. You can hear her laughing.
+    “I was told ROYALTHEY wanted to hear it,” she says. You can hear her laughing.
     -> later
 + [Send the mobile generator. Ask the port to rebook the morning passengers.]
     ~ SetFlag("generator",true)
@@ -420,7 +429,7 @@ Elin puts the Speaker on the other line. “She’s offered parliamentary escort
     }
     “I’ll go in with the first group,” Tomas says. “Some of those people have known me since I had hair.”
     -> END
-+ {GetVar("law_Civil") == 0} [Give Varo sole command. Gain two votes and risk a coup if Tal loses.]
++ {GetVar("law_Civil") == 0} [Give Varo sole command. Two deputies will back Tal, but Varo could seize power if the vote fails.]
     ~ SetFlag("security_set",true)
     ~ SetFlag("guard_mandate",true)
     ~ Shift("Chamber",2)
@@ -433,12 +442,12 @@ Prime Minister Iven Tal has taken the place nearest the radiator. He’s laid th
 Elena Marović, the finance minister, peels off the first sheet. “The budget committee will back borrowing if we publish every repayment. I can bring two deputies. They’ll want to see those accounts before we ask for another ship.”
 Rima Sol, the labour minister, has a different offer. “Three coast members will come with me if the yards get a hearing on apprenticeships. One of them spent twenty years teaching kids to weld. He’d quite like to see the classroom again.”
 “We have one committee afternoon,” Tal says. “Which file do I take upstairs?”
-+ [Open the debt books. Gain two votes and Elena’s backing.]
++ [“Elena, bring the repayment schedule. I’ll take questions with you.”]
     ~ SetFlag("books_pact",true)
     ~ Shift("Chamber",2)
     Tal puts the sheet back on the radiator. “Five more minutes. The last zero’s still running.”
     -> END
-+ [Hear the apprentices. Gain three votes, but lose their backing in July without funded training.]
++ [“Give the apprentices the floor. We’ll put training in the June budget.”]
     ~ SetFlag("yard_pact",true)
     ~ Shift("Chamber",3)
     “I’ll have the foreman keep the classroom open,” Rima says. “If we can’t pay the tutors by June, I want to be the one to tell them.”
@@ -528,7 +537,7 @@ The Treasury has fallen below its protected reserve. Tal cannot count on a major
 Elin spreads out a map on the kitchen table. “Leda drove this road yesterday. They made her open every box. Even the one with her lunch in it.”
 {GetVar("faith_pact") > 0:The clinic driver from the winter hearing has already persuaded both congregations to send witnesses.}
 Rima Sol, the labour minister, wants the River Fellowship and Lantern Church to escort the trucks together. The governor wants the guard to clear the road by force. Tal warns that if the Treasury fails and local units split, armed clearance could start a civil war.
-+ [Send joint relief teams. Recover two votes and give both districts the same manifest.]
++ [Send both districts the same delivery list. Ask them to share the trucks.]
     ~ SetFlag("relief_talks",true)
     ~ Shift("Chamber",2)
     The first lorry crosses with a priest in the passenger seat. At the next checkpoint he gets out to let the clinic driver take his place.
@@ -543,7 +552,7 @@ Rima Sol, the labour minister, wants the River Fellowship and Lantern Church to 
 Prime Minister Tal has pencilled a circle around the names of four deputies. “They keep asking who gets the second delivery. I can get them back in the room if we can show them the route.”
 {GetVar("yard_pact") > 0:{GetVar("funded_june") > 0:Rima brings in the tutors. The yard kept its end of the agreement.|Rima closes her folder. “I told them in June. I won’t ask them to come back on another promise.”}}
 {GetVar("books_pact") > 0:Elena has brought the repayment register. “The committee checked the figures. They’ll listen to me.”}
-+ {GetVar("books_pact") > 0} [Let Elena lead a public budget hearing. Recover two votes.]
++ {GetVar("books_pact") > 0} [“Elena, will you take the budget questions in public?”]
     ~ Shift("Chamber",2)
     ~ SetFlag("hearing_done",true)
     Elena refuses the chair at the head of the table. “I’ll sit by the screen. Last time nobody could see what I was pointing at.”
@@ -660,7 +669,7 @@ He sets a plate down again. “There’s a question about the yard. Finance and 
 
 === minutes ===
 {GetVar("joint_ready") > 0:Both ministers have agreed to sit down with you. Tal thinks a common statement could bring two undecided deputies back.|Tal has room for two statements on the order paper. The ministers haven’t agreed on a joint appearance.}
-+ {GetVar("joint_ready") > 0} [Set two more places. Ask them to present together. Gain two confidence votes.]
++ {GetVar("joint_ready") > 0} [Set two more places. Ask them to present together.]
     ~ SetFlag("shared_desk",true)
     ~ Shift("Chamber",2)
     Elena arrives first. Rima brings the green stool.
@@ -721,20 +730,20 @@ A housing officer from Venn is still on the video wall. “It’s thirty-four de
 === heat_terms ===
 The council has a single overnight crew to spare. Dispatching it to one region means a longer wait in the other.
 {GetVar("volunteers") > 0:Both congregations offer a second crew. Enough residents have signed up to keep both routes open. Two undecided deputies will back Tal if the routes run together.|The volunteer rota still has gaps. A joint route needs positive support from both faiths and enough public support. The briefing gives the exact threshold.}
-+ {GetVar("volunteers") > 0} [Run both routes. Gain two votes and one point in each region.]
++ {GetVar("volunteers") > 0} [Ask the volunteer drivers to cover both routes.]
     ~ SetFlag("joint_route",true)
     ~ Shift("Chamber",2)
     ~ Shift("Coast",1)
     ~ Shift("Inland",1)
     At dawn the officer sends a photo of her father asleep at home, his phone charging on the floor beside him.
     -> END
-+ [Cover inland estates. Inland +2, Coast −1.]
++ [Send the bus inland. The coast will have to wait.]
     ~ SetFlag("estate_bus",true)
     ~ Shift("Inland",2)
     ~ Shift("Coast",-1)
     The first driver turns off the recorded announcements. Half the passengers are asleep by the second stop.
     -> END
-+ [Cover coastal flats. Coast +2, Inland −1.]
++ [Send the bus to the coast. The inland estates will have to wait.]
     ~ SetFlag("quay_bus",true)
     ~ Shift("Coast",2)
     ~ Shift("Inland",-1)
@@ -758,7 +767,7 @@ The council has a single overnight crew to spare. Dispatching it to one region m
     -> sunday_reply
 
 === sunday_reply ===
-“Can we do one together? I keep starting with ‘On behalf of my brother’ and then I sound like the tax office.”
+“Can we do one together? I keep starting with ‘On behalf of the Crown’ and then I sound like the tax office.”
 + [“Put it on speaker. You go first.”]
     ~ SetFlag("shared_call",true)
     ~ Shift("Elin",1)
@@ -839,3 +848,49 @@ The clerk brings the first letters about the laws you sponsored. Several came th
     ~ Shift("Inland",1)
     The clerk crosses the royal motorcade off the booking and reserves twelve seats on the morning train.
     -> END
+
+=== tal_check ===
+{GetVar("Quarter") == 1:
+    ~ SetFlag("tal_q1",true)
+    Prime Minister Iven Tal has brought his own lunch to the palace. He unwraps half a sandwich and offers you the other half. “Someone cancelled the kitchen order when your mother died. We’ve had six meetings here since. Nobody wants to be the one to put it back.”
+    He opens the hospital’s freight file. “The ward can authorise a repair. Only the port can release the part. I’d like to know who speaks for both when a truck gets stuck.”
+}
+{GetVar("Quarter") == 2:
+    ~ SetFlag("tal_q2",true)
+    Tal is standing in the public gallery. Below, a porter is gathering the cups left by the budget committee.
+    {GetVar("register") > 0:“That register got us the dates,” he says. “I’m still missing a signature.”|“There’s a gap between the port log and the hospital copy,” he says. “I’m trying to work out whether anyone saw the goods change hands.”}
+}
+{GetVar("Quarter") == 3:
+    ~ SetFlag("tal_q3",true)
+    Tal hands you his phone. Leda, the nurse from Venn, has recorded a message on her way home from work.
+    {GetVar("food") < 5400:“Dad’s started shopping at closing time. Anything with tomorrow’s date on it goes for half price. He’s very pleased with himself. I wish he didn’t have to.”|“Dad’s doing the shopping again. I wrote down the cost of everything for your committee. He wants to know if he can have his notebook back.”}
+    “She’s agreed to come in on Friday,” Tal says. “I don’t want her spending the whole session answering questions about that shipment.”
+}
+{GetVar("Quarter") == 4:
+    ~ SetFlag("tal_q4",true)
+    Tal pulls up the minutes of the household meeting. “Mira Senn has agreed to return the second payment. I’ve got a dozen district managers asking what to do the next time a carrier disputes a bill.”
+    {GetVar("auditor") > 0:“Your auditor can check the paperwork afterwards. Who makes the call on the day?”|“Tomas gave me his private number. He can’t take every call.”}
+}
+{GetVar("Votes") < 106:“One other thing. I can still bring your bills to a vote. I can’t promise to defend the palace in December. I’m short of a majority myself.”}
++ {GetVar("engineer") > 0 && GetVar("trace") == 0} [“I used to sign the test sheet. Use the serial number on it for every stage of delivery.”]
+    Tal sketches a box on the dispatch form. “Here, beside the engineer’s signature. That saves the ward typing it all out again.”
+    -> traced
++ {GetVar("depot") > 0 && GetVar("trace") == 0} [“At the depot we scanned the last seal before unloading. Give the ward that same record.”]
+    “Even when the shift changes?” He tries the sample code on his phone. “Yes. There’s the night crew.”
+    -> traced
++ {GetVar("accounts") > 0 && GetVar("trace") == 0} [“We used one purchase number across every department. I can show your clerk.”]
+    You find the number in the corner of the freight slip. Tal draws a line through the space for a second one.
+    -> traced
++ [“Put a ward manager on the call with the port. I want to hear where they disagree.”]
+    ~ SetFlag("ward_manager",true)
+    “I’ll ask Leda who’s on duty. We can work around the handover.”
+    -> END
++ [“Send the district managers the file first. They have to live with the procedure.”]
+    ~ SetFlag("district_review",true)
+    “Give me a week. They’ll want to compare it with their own deliveries.”
+    -> END
+
+=== traced ===
+~ SetFlag("trace",true)
+“Let me try it on the next load before we change every form in the country.”
+-> END

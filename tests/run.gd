@@ -17,7 +17,7 @@ func _initialize():
  run.call_deferred()
 
 func run():
- var ui=load("res://legacy.tscn").instantiate()
+ var ui=load("res://archive/2027/legacy.tscn").instantiate()
  root.add_child(ui)
  ui.slot="user://narrows_smoke_test_"+str(OS.get_process_id())+".json"
  ui.start()
