@@ -4,6 +4,8 @@ Read [AGENTS.md](../../AGENTS.md) and [current state](CURRENT_STATE.md) first. O
 
 The 032 policy adapter is [sim/policy.gd](../../sim/policy.gd). Change named council or extensions fields at the source. Inspect the 030 overrides before changing story text. Never edit released financial values in place. The UI, projections, blockers and enactment consume typed policy views. Check the historical replay in tests/clarity.gd after changing this boundary.
 
+The current card pass lives in court.briefing, court.treasury_view, court.signing and court.dialogue. See [royal view](../../ui/royal_view.gd) for framing and portraits. [Folio](../../ui/folio.gd) measures long content after layout. Invisible containers cannot supply reliable text widths. The letters control therefore stays laid out while inactive. The two Venn visits use Crown.occasions, Ink knots last_bus and last_bus_return, and Crown.outcome. Verify an unused invitation, both routes, and a checkpoint resume with [cards](../../tests/cards.gd).
+
 ## Find the owner
 
 | Change | Start here | Trace and regression |

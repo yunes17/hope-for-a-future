@@ -19,13 +19,13 @@ func paginate()->void:
  for frame in 3:
   await get_tree().process_frame
   if not is_inside_tree(): return
- if rows.size.y<=size.y:
+ if rows.get_combined_minimum_size().y<=size.y:
   settled=true
   return
  var limit:=size.y-62
  # Unwrap a long dossier into independent paragraphs.
  for child in rows.get_children():
-  if child is PanelContainer and child.size.y>limit:
+  if child is PanelContainer and child.size.y>limit and child.get_child(0) is VBoxContainer:
    var offset:int=child.get_index()
    for part in child.get_child(0).get_children():
     part.reparent(rows,false)
@@ -53,17 +53,24 @@ func paginate()->void:
   nav.add_child(widget)
   widget.size_flags_horizontal=SIZE_EXPAND_FILL
  counter.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
- previous.text="Back"
- forward.text="Next"
+ previous.text="←"
+ previous.tooltip_text="Previous card"
+ forward.text="→"
+ forward.tooltip_text="Next card"
  previous.pressed.connect(func(): show_sheet(index-1))
  forward.pressed.connect(func(): show_sheet(index+1))
  show_sheet(0)
  settled=true
 
 func show_sheet(number:int)->void:
+ var last:=index
  index=clampi(number,0,sheets.size()-1)
  for child in rows.get_children(): child.visible=child in sheets[index]
- counter.text="%d of %d"%[index+1,sheets.size()]
+ counter.text="   ".join(PackedStringArray(range(sheets.size()).map(func(n):return "◆" if n==index else "◇"))) if sheets.size()<=8 else "More"
+ counter.add_theme_color_override("font_color",Color("e8c587"))
  rows.size.y=0
+ if settled and is_visible_in_tree():
+  var motion:=create_tween()
+  motion.tween_property(rows,"position:x",0.0,0.16).from(-22.0 if number<last else 22.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
  previous.disabled=index==0
  forward.disabled=index==sheets.size()-1

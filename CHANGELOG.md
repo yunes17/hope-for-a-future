@@ -1,3 +1,7 @@
+# Hope for a Future • 0.3.3
+
+Starts fullscreen with a centred stage and expanded background. Removes proposal lists from the map. Adds district focus controls, topic cards, a cash flow statement, a royal signature review and compact labelled conversations. Adds the April and October Venn visits with December callbacks. Keeps calibration 032 and imports 0.3.2 into a separate hope033.json slot. See tests/cards.gd.
+
 # Hope for a Future • 0.3.2
 
 Introduces separate law lists, paged reports, a larger district map, development goals and project stages. Terms compare two completed quarters on copies. Travel grants offer a second route to a close vote. Regional production affects support. New games use calibration 032, user://hope032.json and automatic audience checkpoints. Older slots remain importable.

@@ -1,6 +1,6 @@
-# Current state · Hope for a Future 0.3.2
+# Current state · Hope for a Future 0.3.3
 
-**Resume here.** Release tag `v0.3.2` on `develop`. Parent release `v0.3.1` at `bb11673`. Check the working tree for newer changes. This file is a replaceable snapshot. Older progress lives in [the changelog](../../CHANGELOG.md).
+**Resume here.** Release tag `v0.3.3` on `develop`. Parent release `v0.3.2` at `4d04e1c`. Check the working tree for newer changes. This file is a replaceable snapshot. Older progress lives in [the changelog](../../CHANGELOG.md).
 
 **Product boundary.** Offline Godot 4.8 standard project, authored Ink, one fictional country, four quarterly planning sessions and twelve monthly postings in 2050. January starts after Queen Mara’s funeral. December ends at the review. No second year, multiplayer, generated answers, autonomous world economy or general tactical combat. A Windows x64 export accompanies the source. Native desktop verification remains open.
 
@@ -13,10 +13,12 @@
 | Country | Four clickable operating districts group twelve provinces. Census and electoral seats are static. Shared political counters, jobs and production change | [District reconciliation](../../tests/briefing.gd) |
 | Economy | Nine sectors, nineteen industries, quarterly accounts, forecasts, credit, debt, prices and shortages | [Economy](../../tests/economy.gd), [recovery](../../tests/recovery.gd) |
 | Foreign affairs | East Sound dispute, Mera mediation, survey choices, war funding, supply checks and ceasefire. Dispatches follow those same facts | [Council](../../tests/state_council.gd), [dispatches](../../tests/dispatches.gd) |
-| Persistence | Manual `user://hope032.json` plus `.auto`. Earlier 2050 slots import separately. Schema 2050, politics 2, current economic calibration 032, archived 031, 030, 029, 023 and 022 | [Persistence](../architecture/SAVE_SYSTEM.md) |
+| Persistence | Manual `user://hope033.json` plus `.auto`. Earlier 2050 slots import separately. Schema 2050, politics 2, current economic calibration 032, archived 031, 030, 029, 023 and 022 | [Persistence](../architecture/SAVE_SYSTEM.md) |
 | Endings | Economic, diplomatic and constitutional outcomes can coexist. Personal letters close the year | [Rules](../../GAME_RULES_AND_ENGINE.md) |
 
-**Latest increment.** See [clarity checks](../../tests/clarity.gd). The shared 2050 control has its own theme and measured pages. The larger map accepts clicks inside district shapes. The law book separates proposals, current laws and history. Development is organised by goal and construction status. Term sheets compare two settled copies and show vote components and multiple reasons for refusal. New games add regional feedback and a travel agreement for borderline votes. Pre-audience snapshots restart the intended Ink knot. Tal’s four conversations, the hospital records and the trustee hearing have December callbacks. Art uses a six-region atlas. The sound loop is optional.
+**Latest increment.** The standalone project starts fullscreen and centres the 1360 × 820 design within the expanded viewport. The map has a district summary. Six briefing cards separate topics. Treasury has a cash flow statement, decrees have a signature review, and conversations show marked speakers. A Venn visit in April leads to an October follow-up with two outcomes. Read [card tests](../../tests/cards.gd) and sections 2 and 4 of the manual. The game imports 0.3.2 saves without changing their economic calibration.
+
+**0.3.2 foundations.** See [clarity checks](../../tests/clarity.gd). The shared 2050 control has its own theme and measured pages. The larger map accepts clicks inside district shapes. The law book separates proposals, current laws and history. Development is organised by goal and construction status. Term sheets compare two settled copies and show vote components and multiple reasons for refusal. New games add regional feedback and a travel agreement for borderline votes. Pre-audience snapshots restart the intended Ink knot. Tal’s four conversations, the hospital records and the trustee hearing have December callbacks. Art uses a six-region atlas. The sound loop is optional.
 
 **0.3.1 foundations.** National legislation, an eight-point base and full recovery, ownership transfers, cabinet and summit audiences, an inauguration, an autumn review, the paper fish scene, monthly letters, district tabs and royal styling. See [charter tests](../../tests/charter.gd) and manual section 4. Scope remains one year.
 

@@ -60,7 +60,8 @@ func clear():
   n.queue_free()
  var bg=ColorRect.new()
  bg.color=Color(BG)
- place(bg,0,0,1360,820)
+ place(bg,-4096,-4096,9552,9012)
+ bg.mouse_filter=Control.MOUSE_FILTER_IGNORE
 
 func column(x,y,w,h):
  var folio=preload("res://ui/folio.gd").new()
@@ -123,15 +124,63 @@ func confirm_leave():
  d.confirmed.connect(menu)
  d.popup_centered()
 
-func illustration(id:int)->void:
+func portrait(id:int)->AtlasTexture:
  var sheet:Texture2D=preload("res://assets/court.png")
  var area:=AtlasTexture.new()
  area.atlas=sheet
  var w:=sheet.get_width()/3.0
  var h:=sheet.get_height()/2.0
  area.region=Rect2((id%3)*w+2,floori(id/3.0)*h+2,w-4,h-4)
- last_art.texture=area
+ return area
+
+func illustration(id:int)->void:
+ last_art.texture=portrait(id)
 
 func toggle_sound()->void:
  ambience.stream_paused=not ambience.stream_paused
  menu()
+
+func centered(parent:Control,value:String,large:=false,tint:=WHITE)->Label:
+ var label:Label=line(parent,value,28 if large else 18,tint,large)
+ label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+ return label
+
+func frame_at(x:int,y:int,w:int,h:int,tint:=PANEL,edge:=GOLD)->void:
+ var panel:=Panel.new()
+ var ink_style:StyleBoxFlat=style(tint,8)
+ ink_style.border_color=Color(edge).darkened(0.45)
+ ink_style.set_corner_radius_all(10)
+ ink_style.border_width_top=3
+ panel.add_theme_stylebox_override("panel",ink_style)
+ panel.mouse_filter=Control.MOUSE_FILTER_IGNORE
+ place(panel,x,y,w,h)
+
+func stat_tile(x:int,y:int,w:int,label:String,value:String,tint:=GREEN)->void:
+ frame_at(x,y,w,106,"122438",tint)
+ var stack=column(x+8,y+15,w-16,82)
+ centered(stack,label,false,MUTED)
+ centered(stack,value,true,tint)
+
+func speaker_card(parent:Control,who:String,pic:int)->VBoxContainer:
+ var panel:=PanelContainer.new()
+ var skin:StyleBoxFlat=style("203c40" if who=="You" else "162940",12)
+ skin.border_width_left=3
+ skin.border_color=Color(GREEN if who=="You" else "95774d")
+ panel.add_theme_stylebox_override("panel",skin)
+ parent.add_child(panel)
+ var row:=HBoxContainer.new()
+ row.add_theme_constant_override("separation",18)
+ panel.add_child(row)
+ if pic>=0:
+  var head:=TextureRect.new()
+  head.texture=portrait(pic)
+  head.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+  head.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
+  head.custom_minimum_size=Vector2(70,89)
+  head.size_flags_vertical=SIZE_SHRINK_BEGIN
+  row.add_child(head)
+ var words:=VBoxContainer.new()
+ words.size_flags_horizontal=SIZE_EXPAND_FILL
+ row.add_child(words)
+ line(words,who,18,GREEN if who=="You" else GOLD)
+ return words

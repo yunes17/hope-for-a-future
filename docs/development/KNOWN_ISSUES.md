@@ -2,7 +2,7 @@
 
 | Status | What a developer should know | Safe verification |
 |---|---|---|
-| Unverified | Physical legibility, fullscreen, focus, page navigation, DPI and native Windows launch. Headless checks operate on the logical canvas. | Run standalone at laptop size and on a scaled display. If exporting, include nested JSON files and confirm the Ink autoload. |
+| Unverified | Physical legibility, fullscreen on physical displays, focus, arrow navigation, DPI and native Windows launch. Headless checks operate on the logical canvas. On unusually wide displays the centered stage retains navy space on either side. The Godot editor can embed the game in its own panel. | Run standalone at laptop size and on a scaled display. If exporting, include nested JSON files and confirm the Ink autoload. |
 | Scope | Mera and Karsin respond to specific decisions. Only one maritime theatre and one seasonal trade contract are modelled. | Use the two peaceful routes to check the offer and compare the no-agreement case. |
 | National law scope | Each text passes at most once. Migration affects sector access and standing. The census is fixed. | Check that a replaced rule stops modifying output and the old receipt remains. |
 | Forecast | Winter estimates assume no further orders or emergency draws. An intervention can change prices, production and taxes. | Compare the review with a run that makes no additional decisions. |

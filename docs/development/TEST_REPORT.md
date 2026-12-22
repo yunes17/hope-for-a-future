@@ -1,4 +1,4 @@
-# Release verification · 0.3.2
+# Release verification · 0.3.3
 
 The test environment is Linux with Godot 4.8 standard, headless. This is a point-in-time report. Rerun [the test plan](TEST_PLAN.md) for a changed checkout.
 
@@ -8,6 +8,12 @@ The test environment is Linux with Godot 4.8 standard, headless. This is a point
 - Windows rendering, native launch, a real player’s save and unaided player comprehension remain unverified. The editor’s small embedded viewport may scale down a logically valid canvas.
 
 See the changelog for release-specific evidence. Do not carry an earlier run forward as proof of later behaviour.
+
+## 0.3.3 evidence
+
+The isolated 0.3.2 baseline passed. The new test at 1920 × 1080 covers startup settings, district focus, the six topic cards, portrait size, signature cancellation and enactment, switching to quarter letters, both Venn visits, checkpoint recovery and December cash reports. The clarity suite exercised 40 seeded campaigns and 360 column views. Counts include repeated screens. The previous test uncovered the missing ceasefire message on entering Briefing. Foreign affairs now opens automatically for a war or truce.
+
+The Windows Desktop build pairs a fresh release pack with the same Godot 4.8 x64 runtime as 0.3.2. Both Ink campaign routes passed against the exported pack in Linux headless Godot. A separate run activated only visible response buttons and arrows from the opening scene through the proclamation and the first fuel order. It reached the map in 21 activations, including nine arrows. This tests whether the controls are reachable and does not measure artistic quality, Windows rendering, DPI, native fullscreen or audio playback.
 
 ## 0.3.2 evidence
 

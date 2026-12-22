@@ -4,11 +4,15 @@ Use [the common manual](../../GAME_RULES_AND_ENGINE.md) for the complete rules a
 
 ## Reading before acting
 
-The map opens a district report. Its first screen covers residents, affiliations, elected seats and economic output. Related files are reached through the appropriate institution and portfolio. Selecting a pin never opens a vote. Reports remain available in December.
+The map shows a district summary. Clicking a pin opens a district report. Its first screen covers residents, affiliations, elected seats and economic output. Related files are reached through the appropriate institution and portfolio. Selecting a pin never opens a vote. Reports remain available in December.
 
 Briefing combines official cables with a defence assessment, expected shortages, household indicators, fiscal risk, opposition activity and the whip’s estimate. Statements reflect known events in the current session. The reserve projection assumes no additional discretionary draws. It uses the same monthly supply and demand functions as settlement. A closed quarter reports actual accounts. The four-quarter game still has no autonomous foreign-policy simulation or population migration.
 
 Council starts with hearings. A player seeking legislation must open Royal decrees or Assembly, then choose a portfolio. No general list combines military, fiscal and civilian files. An available subject may disappear after its last file expires. Enacted files remain in their original subject. The Gazette records successful votes. A dossier first describes the problem, the people affected, advice and the cost of waiting. Read cost and terms opens a separate preview. Only the final seal or vote enacts the policy. A public hearing makes its own limited commitment without enacting a bill. Ink audiences can make decisions directly, including January fuel after Leda’s explanation.
+
+### Card navigation
+
+A briefing shows one subject at a time. Use the subject tabs for direct access or the arrows to cycle. During the war or ceasefire, the first card is the foreign dispatch. A projected reserve breach otherwise puts Treasury first. Crown.dispatch_id chooses the message and respects the ceasefire. Long text has arrow controls and no numbered footer. Court business belongs in Council.
 
 ## Parliament
 

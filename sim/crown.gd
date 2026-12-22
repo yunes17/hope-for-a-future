@@ -1,7 +1,7 @@
 extends RefCounted
 const Policy=preload("res://sim/policy.gd")
 const Annals=preload("res://sim/annals.gd")
-const SLOT="user://hope032.json"
+const SLOT="user://hope033.json"
 const Economy=preload("res://sim/economy.gd")
 const Legacy=preload("res://sim/economy022.gd")
 const Development=preload("res://sim/development.gd")
@@ -146,6 +146,9 @@ func volunteer_threshold()->int:
 func occasions()->Array[String]:
  var items:Array[String]=[]
  if not charter() or s.turn>4 or s.pending!="": return items
+ if s.calibration=="032":
+  if s.turn==2 and not (get_var("bus_local") or get_var("bus_swap")): items.append("last_bus")
+  if s.turn==4 and (get_var("bus_local") or get_var("bus_swap")) and not (get_var("bus_trial") or get_var("bus_evidence")): items.append("last_bus_return")
  if s.turn==1 and statute("Ownership")=="" and not (get_var("sale_hearing") or get_var("buy_hearing")): items.append("cabinet_law")
  if get_var("Knowledge") and not (get_var("campus_walk") or get_var("campus_floor")): items.append("inauguration")
  if s.turn==3 and (get_var("accord") or get_var("safe_return")) and not (get_var("Corridor") or get_var("summit_public") or get_var("summit_crew")): items.append("summit")
@@ -671,6 +674,8 @@ func outcome()->String:
   if get_var("ward_manager"): finding+=" Leda and the port manager agree on a weekend call list."
   if get_var("district_review"): finding+=" The districts publish a shared list of emergency contacts."
   result.append(finding)
+ if get_var("bus_evidence"): result.append("The transport committee publishes the missed connections. Marek’s daughter recognises the bus stop in the photograph.")
+ if get_var("bus_trial"): result.append("Venn keeps a late appointment slot for patients from Keld. Leda sends you the new timetable with the last bus circled.")
  return "\n\n".join(result)
 
 func constitutional_result()->String:
@@ -762,8 +767,10 @@ func read_save(path:String)->Dictionary:
    if stamp in changed: return {}
    changed[stamp]=true
   if v.flags.get("mandate_earned",false) and (not v.flags.get("command",false) or v.turn<3 or not v.signed.has("Port")): return {}
-  for pair in [["sale_hearing","buy_hearing"],["summit_public","summit_crew"],["campus_walk","campus_floor"],["review_public","review_local"]]:
+  for pair in [["bus_swap","bus_local"],["bus_evidence","bus_trial"],["sale_hearing","buy_hearing"],["summit_public","summit_crew"],["campus_walk","campus_floor"],["review_public","review_local"]]:
    if v.flags.get(pair[0],false) and v.flags.get(pair[1],false): return {}
+ if v.flags.get("bus_evidence",false) or v.flags.get("bus_trial",false):
+  if v.turn<4 or not (v.flags.get("bus_swap",false) or v.flags.get("bus_local",false)): return {}
  if v.calibration in ["030","031","032"]:
   for group in [["school_visit","quiet_day"],["shared_call","shared_note"],["joint_route","estate_bus","quay_bus"]]:
    var taken:=0

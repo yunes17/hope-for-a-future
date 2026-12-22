@@ -43,6 +43,8 @@ func menu():
  if FileAccess.file_exists(save_path+".auto"): btn(v,"Resume autosave",resume.bind(save_path+".auto"))
  btn(v,"Turn sound on" if ambience.stream_paused else "Mute sound",toggle_sound)
  for suffix in ["",".auto"]:
+  var prior_cards="user://hope032.json"+suffix
+  if FileAccess.file_exists(prior_cards): btn(v,"Continue 0.3.2 "+("checkpoint" if suffix else "reign"),resume.bind(prior_cards))
   var previous_game="user://hope031.json"+suffix
   if FileAccess.file_exists(previous_game): btn(v,"Continue 0.3.1 "+("checkpoint" if suffix else "reign"),resume.bind(previous_game))
   var old_build="user://hope030.json"+suffix
@@ -70,7 +72,7 @@ func menu():
  if FileAccess.file_exists(prior.path_join("reign01.json")): slot=prior.path_join("reign01.json")
  if FileAccess.file_exists(slot): btn(v,"Open original 2027 save",legacy)
  btn(v,"Exit",get_tree().quit)
- line(v,notice if notice else "0.3.2    /    F11 toggles full screen in a separate window",17,MUTED)
+ line(v,notice if notice else "0.3.3    /    F11 toggles full screen in a separate window",17,MUTED)
 
 func legacy():
  clear()
@@ -85,7 +87,7 @@ func start():
  notice=""
  begin("winter")
 
-const EVENTS={"cabinet_law":"Cabinet   /   Who owns the grid?","summit":"Mera   /   The freight summit","inauguration":"Daran   /   Opening day","law_review":"Cabinet   /   Letters from the districts"}
+const EVENTS={"last_bus":"Leda   ·   The last bus home","last_bus_return":"Leda   ·   Six months later","cabinet_law":"Cabinet   /   Who owns the grid?","summit":"Mera   /   The freight summit","inauguration":"Daran   /   Opening day","law_review":"Cabinet   /   Letters from the districts"}
 const INVITES={"kitchen_table":"Elin   /   The paper fish","heat_network":"Housing office   /   The night bus","sunday_home":"Elin   /   Sunday messages"}
 
 func begin(k:String):
@@ -153,34 +155,91 @@ func season_letters(parent_control):
   line(book,pair[1],18)
   book.add_child(HSeparator.new())
 
+const FACES={"Elin":0,"Leda":1,"Tomas":2,"Iven Tal":3}
+const CONTEXT={
+ "winter":"Lyr Palace   ·   The morning after your mother’s funeral",
+ "study":"Your first day as monarch   ·   A hospital shipment is on hold",
+ "spring":"The Assembly is checking the cost of the hospital delay.",
+ "summer":"The heat wave has forced the government to ration power.",
+ "autumn":"The family foundation has finished checking the freight bills.",
+ "last_bus":"Venn Hospital   ·   A problem with the regional bus timetable",
+ "last_bus_return":"Venn Hospital   ·   A follow-up to your April visit",
+ "caucus":"Only one group can speak before the budget committee today.",
+ "shoal":"East Sound   ·   A dispute over fishing and mineral rights",
+ "crossing":"The survey ship needs instructions before it enters disputed waters.",
+ "fleet":"The Navy needs supplies to stay in East Sound through winter.",
+ "whip":"The second relief delivery may decide whether Tal keeps his majority.",
+ "safeguards":"Deputies have received threats ahead of the December vote.",
+ "heat_network":"Venn   ·   People need transport to cooling centres overnight.",
+ "cabinet_law":"The Assembly can change who owns the national charging network.",
+ "tal_check":"The prime minister wants to prevent another delay like the one at Venn.",
+ "bedside":"Venn Hospital   ·   The nurses are keeping the ward open on backup power.",
+ "quay":"Cavo   ·   The port is holding a transformer needed by Venn Hospital.",
+ "return_visit":"Cavo   ·   The apprentices have sent news about their early shifts.",
+ "inauguration":"Daran   ·   The new university has opened its doors.",
+ "bread":"The main relief road is blocked. Food trucks cannot reach the towns beyond it.",
+ "kitchen_table":"Lyr Palace   ·   Sunday with your sister",
+ "sunday_home":"Lyr Palace   ·   Reading the letters people send to the Crown",
+ "february":"Venn Hospital   ·   The heating has failed during the night.",
+ "august":"Cavo   ·   A power cut has stopped the harbour ramps.",
+ "ministers":"A timetable change has put the shipyard apprentices at risk of losing work.",
+ "summit":"Mera is hosting talks about a shared shipping route.",
+ "law_review":"The committee is checking how new laws affect daily life."
+}
+
+func dialogue(v:Control,text:String)->void:
+ var previous_speaker:=""
+ var stack:Control=v
+ for raw in text.split("\n",false):
+  var pair:=raw.strip_edges().split("::",true,1)
+  var who:String=pair[0] if pair.size()==2 else ""
+  var words:String=pair[-1].strip_edges()
+  if words.is_empty(): continue
+  if who=="":
+   stack=v
+  elif who!=previous_speaker or stack.get_child_count()>=3:
+   stack=speaker_card(v,who,FACES.get(who,-1))
+  prose(stack,words)
+  previous_speaker=who
+
 func read_page():
  clear()
- art(890,470)
- var pictures:Dictionary={"winter":4,"study":2,"kitchen_table":0,"sunday_home":0,"february":1,"bedside":1,"quay":4,"august":4,"crossing":4,"summit":4,"tal_check":3,"caucus":5,"cabinet_law":5,"law_review":5,"whip":3,"safeguards":5,"ministers":4}
- if chapter in pictures:
-  var pic:int=pictures[chapter]
-  illustration(pic)
-  if pic<4:
-   last_art.position=Vector2(921,37)
-   last_art.size=Vector2(408,614)
-   var caption=column(908,675,433,124)
-   line(caption,["Elin","Leda","Tomas","Iven Tal"][pic],28,GOLD,true).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-   line(caption,["Your sister","Nurse at Venn Hospital","Your uncle and head of the household","Prime Minister of Varenna"][pic],18,MUTED).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
- if realm.charter() and chapter in ["spring","summer","autumn"]: season_letters(column(919,169,412,605))
- var v=column(54,42,790,678)
- line(v,({"quay":"CAVO","bedside":"VENN","inauguration":"DARAN","summit":"MERA"}.get(chapter,"LYR"))+"    /    "+date().to_upper(),17,GOLD)
+ regalia(false)
+ var seasonal:bool=realm.charter() and chapter in ["spring","summer","autumn"] and realm.s.news.any(func(entry):return entry.contains("   ·   2050     "))
+ frame_at(179,106,1002,608,"101c2f","94764a")
+ var v=column(211,125,938,576)
  var person:=private_name(chapter)
  var titles:Dictionary={"tal_check":"Ten minutes with Tal","safeguards":"Who holds the keys?","ministers":"The early crossing","return_visit":"Sixteen signatures","february":"The ward phone","august":"The last ferry","quay":"The freight office","bedside":"The night shift","winter":"Wednesday morning","study":"The royal seal","spring":"The hearing","summer":"The heat wave","autumn":"The family accounts"}
  var heading:String=titles.get(chapter,EVENTS.get(chapter,INVITES.get(chapter,HEARINGS.get(chapter,""))))
  if person!="": heading=realm.cabinet[person].title
- line(v,heading,44,WHITE,true)
- prose(v,story_text.replace("ROYALTITLE",royal_title()).replace("ROYALTHEY",["he","she","they"][int(realm.s.get("identity",0))]).replace("KINGNAME",realm.s.king).replace("\n","\n\n"))
+ centered(column(115,14,1130,64),heading+"   ·   "+date(),true,GOLD)
+ var context:String=CONTEXT.get(chapter,"")
+ if person!="": context=realm.cabinet[person].name+"   ·   "+realm.cabinet[person].office
+ if context!="":
+  centered(v,context,false,MUTED)
+  v.add_child(HSeparator.new())
+ dialogue(v,story_text.replace("ROYALTITLE",royal_title()).replace("ROYALTHEY",["he","she","they"][int(realm.s.get("identity",0))]).replace("KINGNAME",realm.s.king))
+ if seasonal:
+  var record=column(211,125,938,576)
+  season_letters(record)
+  var letters:Control=record.get_parent()
+  move_child(letters,v.get_parent().get_index())
+  letters.modulate.a=0
+  letters.process_mode=Node.PROCESS_MODE_DISABLED
+  var switcher=fixed(1046,746,258,54,"Quarter letters",func():
+   v.get_parent().visible=not v.get_parent().visible
+   letters.modulate.a=0 if v.get_parent().visible else 1
+   get_node("CalendarToggle").text="Quarter letters" if v.get_parent().visible else "Back to conversation"
+   letters.process_mode=Node.PROCESS_MODE_DISABLED if v.get_parent().visible else Node.PROCESS_MODE_INHERIT)
+  switcher.name="CalendarToggle"
  if ink.current_choices.is_empty():
   var caption={"february":"Close February and March  →  April hearing","august":"Close August and September  →  October council","spring":"Open the April session","summer":"Open the July session","autumn":"Open the October session"}.get(chapter,"Continue    →")
   btn(v,caption,finish_chapter,true)
  else:
+  var replies=card(v)
+  if ink.current_choices.size()>1: centered(replies,"Your response",false,GOLD)
   for i in ink.current_choices.size():
-   btn(v,ink.current_choices[i].text,choose.bind(i),ink.current_choices.size()==1)
+   btn(replies,ink.current_choices[i].text,choose.bind(i),ink.current_choices.size()==1)
  footer()
 
 func footer():
@@ -196,6 +255,9 @@ func finish_chapter():
  if person!="":
   cabinet_view(person)
   return
+ if chapter in ["last_bus","last_bus_return"]:
+  council()
+  return
  if chapter in HEARINGS:
   if chapter=="crossing" and realm.get_var("war_motion"): dossier("Passage")
   else: council()
@@ -206,8 +268,8 @@ func finish_chapter():
   return
  if chapter=="winter":
   clear()
-  art(890,470)
-  var v=column(54,95,775,600)
+  frame_at(221,80,918,603,"101e31")
+  var v=column(285,132,790,515)
   line(v,"ACCESSION    /    JANUARY 2050",17,GOLD)
   line(v,"The proclamation",44,WHITE,true)
   prose(v,"The clerk has left one line blank. “Your mother kept her own name when she took the throne. Write yours here as you want it read before the Assembly.”")
@@ -272,7 +334,7 @@ func board():
  m.focused=region
  m.chosen.connect(district)
  var names=["Daran","Venn","Cavo","Lyr"]
- var loc=[[122,146],[446,152],[144,335],[440,327]]
+ var loc=[[144,151],[469,132],[145,337],[447,318]]
  for i in 4:
   var town=names[i]
   var done=false
@@ -284,7 +346,7 @@ func board():
 
  line(foot,notice if notice else royal_title()+" "+realm.s.king+"    /    "+("Year in review" if realm.s.turn==5 else "Quarter "+str(realm.s.turn)+"   ·   Choose a district   ·   ✓ Measure passed"),18,GOLD)
  notice=""
- var v=column(895,104,425,611)
+ var v=column(895,113,425,600)
  if realm.s.turn==5:
   line(v,"December   /   After the final division",18,MUTED)
   line(v,"The year in review",32,GOLD,true)
@@ -307,105 +369,113 @@ func board():
   if realm.charter(): season_letters(v)
   btn(v,"Read the year’s headlines",gazette)
   return
- line(v,["The hospital hold","The supply hearing","Summer rationing","The confidence vote"][realm.s.turn-1],33,GOLD,true)
- btn(v,"Read the national briefing",briefing)
- for k in realm.occasions(): btn(v,EVENTS[k],begin.bind(k))
- if realm.invitation()!="": btn(v,INVITES[realm.invitation()],begin.bind(realm.invitation()))
- if realm.crisis_note()!="": line(v,realm.crisis_note(),18,GOLD)
- var port="The hold is lifted." if realm.get_var("Port") else "Release the transformer at Cavo by June."
- var repair="The installation is funded." if realm.get_var("Grid") else "The substation still needs 106 votes by September."
- if not realm.get_var("Port"): repair="The engineers need the transformer before they can cost the work." if realm.s.turn<=2 else "The summer delivery window closed without a release."
- var fuel="The ward has fuel for winter." if realm.get_var("Fuel") else "The ward needs emergency fuel."
- var debt="The note has been refinanced." if realm.get_var("Bond") else "A 600M payment falls due in September."
- line(v,[fuel+" "+port,port+" "+repair,debt+" "+repair,"Tal faces a confidence vote in December. Deep divisions between districts or faith councils cost him support."][realm.s.turn-1],20)
- if realm.s.calibration=="022": line(v,"Continuing with the original 0.2.2 balance and proposals.",17,GOLD)
- if realm.s.turn==1: line(v,"Energy reserve    /    Winter draws one unit each month in January and February. Emergency fuel adds one monthly through March.",18,GREEN)
- if realm.get_var("depot") and realm.s.turn==1: line(v,"Your depot experience helps you trace the hold to Cavo’s royal freight yard.",18,GREEN)
- if realm.get_var("venn_home"): line(v,"Venn’s ward staff remember you from the old kitchen.",18,GREEN)
- btn(v,"Explore "+region,district.bind(region))
- if not realm.hearing_ids().is_empty():
-  var current_key=realm.hearing_ids()[0]
-  line(v,hearing_context[current_key],19)
-  btn(v,"Council   /   "+HEARINGS[current_key],council)
- if realm.s.news.size(): line(v,realm.s.news[0],18,GREEN)
+ var local:=realm.profile(region)
+ var selector:=HBoxContainer.new()
+ v.add_child(selector)
+ var previous=btn(selector,"←",focus_district.bind(-1))
+ previous.custom_minimum_size.x=66
+ var heading:=centered(selector,region,true,GOLD)
+ heading.size_flags_horizontal=SIZE_EXPAND_FILL
+ heading.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+ var forward=btn(selector,"→",focus_district.bind(1))
+ forward.custom_minimum_size.x=66
+ var summary=card(v)
+ centered(summary,compact(int(local.population)*1000)+" residents",true,GREEN)
+ centered(summary,"   ·   ".join(local.areas.keys()),false,MUTED)
+ summary.add_child(HSeparator.new())
+ centered(summary,compact(local.jobs)+" jobs    ·    "+compact(local.output*1000)+" output")
+ centered(summary,"Economic activity in crowns",false,MUTED)
+ var voice=card(v)
+ centered(voice,"Local report",true,GOLD)
+ line(voice,local.after if realm.get_var(local.issue) else local.voice)
+ btn(v,"District profile",district.bind(region))
+ if realm.s.calibration=="022": centered(v,"Original 0.2.2 rules",false,MUTED)
+
+func focus_district(delta:int)->void:
+ var places:Array=realm.districts.keys()
+ region=places[posmod(places.find(region)+delta,places.size())]
+ board()
 
 const desks={"Ownership":"Who owns the charging network","Migration":"Work permits and returning residents","Security":"Civilian protection and emergency command","Liberties":"Warrants and public information","Diplomacy":"Shipping agreements and port inspections","Education":"Technical college and applied research","Finance":"Debt, revenue and living costs","Industry":"Production and apprenticeships","Energy":"Power and water infrastructure","Transport":"Harbour and ferry operations","Health":"Hospitals and emergency care","Relief":"Shelter and household support","Government":"Household records and oversight","Defence":"Military mandates and supplies"}
 const hearing_context={"caucus":"Tal has one committee afternoon. The finance minister, labour minister and faith councils each need it.","shoal":"Karsin has boarded a fishing boat. The foreign minister wants to discuss mediation and the repair berth.","crossing":"Buoys now block the survey lane. Fishing crews need to know whether to return. Discussing the options does not authorise war.","whip":"Delegates are asking about the second relief delivery. Tal has opened talks.","fleet":"The fleet’s winter supplies are uncertain. Read the defence assessment before allocating reserves.","bread":"Armed volunteers are stopping food deliveries. Local governors and faith groups disagree about how to reopen the road."}
 
-func briefing():
+const SUBJECTS=["Parliament","Households","Power","Foreign affairs","Defence","Treasury"]
+
+func briefing(index:int=-99)->void:
  shell("National briefing")
- var domestic=column(40,105,618,612)
- var external=column(685,105,632,612)
+ if index==-99:
+  index=0
+  if realm.get_var("truce") or realm.get_var("Passage"): index=3
+  elif realm.s.turn<=4 and realm.forecast().close<1500000: index=5
+ index=posmod(index,SUBJECTS.size())
+ for i in SUBJECTS.size():
+  fixed(65+206*i,116,195,52,SUBJECTS[i],briefing.bind(i),index==i)
  var ended:bool=realm.s.turn==5
- var tally:=realm.votes()
- var gap:=realm.friction("Coast","Inland")
- var faith:=realm.friction("River","Lantern")
- if realm.modern():
-  line(domestic,"Public satisfaction    %d / 100"%realm.satisfaction(),24,GOLD,true)
-  line(domestic,"Inland %+d   •   Coast %+d   •   River %+d   •   Lantern %+d"%[realm.get_var("Inland"),realm.get_var("Coast"),realm.get_var("River"),realm.get_var("Lantern")],18)
-  line(domestic,"Household confidence plus regional and religious support, less division penalties. Positive standing with both faiths helps recruit volunteers.",17,MUTED)
-  if realm.s.turn<=3:
-   line(domestic,"July cooling routes need %d satisfaction and both faiths above zero for a volunteer crew. "%realm.volunteer_threshold()+("You have that support today." if realm.get_var("volunteers") else "Shared halls can help recruit both faiths."),18,GREEN)
- line(domestic,"Parliament   /   Expected votes",25,GOLD,true)
- line(domestic,"%d confidence votes   •   106 required"%tally,22,GREEN)
- line(domestic,"Opening 109    /    Chamber %+d    /    Regional −%d    /    Faith −%d"%[realm.get_var("Chamber"),gap,faith],18)
- line(domestic,"The opposition can bring down Tal on the current count." if tally<106 else "Tal has a margin of %d. Individual bills can attract other deputies."%(tally-106),19)
- if realm.s.calibration!="022" and not realm.s.get("old_final",false):
-  line(domestic,"Two points of difference are tolerated. Each further pair or part of a pair costs one vote, up to three per dispute.",17,MUTED)
- if not ended:
-  if realm.s.calibration!="022":
-   var pending:=PackedStringArray()
-   for key in realm.visible_orders():
-    if key in realm.s.signed or realm.house(key)!="Assembly": continue
-    var vote:=realm.division(key)
-    if vote.total<106: pending.append(realm.policy(key).title+" (−%d)"%(106-vote.total))
-   line(domestic,"Opposition watch   /   Bills short of a majority",21,GOLD,true)
-   line(domestic,"All open bills have a projected majority." if pending.is_empty() else "   •   ".join(pending),18)
-   if realm.get_var("yard_pact") and realm.s.turn<=2 and not realm.get_var("Training"): line(domestic,"Three yard votes depend on apprenticeship funding by June.",18,GOLD)
-  if realm.get_var("guard_mandate"): line(domestic,"Varo controls the chamber. Losing confidence risks a military coup.",19,GOLD)
-  if (realm.s.calibration!="022" and not realm.get_var("hearing_q%d"%realm.s.turn)): line(domestic,"One public hearing available for a bill with 103–105 votes.",18,GREEN)
-  if realm.s.calibration=="032" and realm.s.turn<=3 and not realm.s.turn in realm.s.deals.values(): line(domestic,"Bills with 102–105 votes can gain four votes in return for a district travel fund. See the bill’s terms.",18,GREEN)
-  if "whip" in realm.hearing_ids(): line(domestic,"The whip can reopen negotiations over summer deliveries.",18,GREEN)
-  if "bread" in realm.hearing_ids(): line(domestic,"District roadblocks reported. Joint relief teams can reopen negotiations.",18,GOLD)
- line(domestic,"Public mood   /   Household accounts",24,GOLD,true)
- line(domestic,"Household confidence %d/100   •   Unemployment %.1f%%"%[realm.get_var("confidence"),realm.get_var("unemployment")*0.01],19)
- for key in ["Inland","Coast","River","Lantern"]:
-  line(domestic,"%s   /   %s (%+d)"%[key,mood(realm.get_var(key)),realm.get_var(key)],18)
- line(external,"Foreign ministry   /   East Sound",25,GOLD,true)
- if realm.s.calibration=="022":
-  line(external,"Earlier campaign. No East Sound intelligence is available.",19)
- elif ended:
-  line(external,realm.outcome(),19)
- else:
-  var dispatch:=realm.dispatch_id()
-  if dispatch!="":
-   var cable:Array=cables[dispatch]
-   line(external,cable[0],18,GREEN)
-   line(external,"“"+cable[1]+"”",19)
-  else: line(external,"No new dispatch this session.",19,MUTED)
-  if realm.modern():
-   line(external,"Diplomatic standing   /   Mera %+d"%realm.reputation(),22,GOLD)
-   line(external,realm.karsin_response(),18)
-   line(external,"Direct crew talks, mediation, a survey accord, fishing guarantees and inspections each add one. Naval procurement costs one and war costs two.",17,MUTED)
-   line(external,"Replacement drives   •   "+("In service" if realm.delivered("Drives") else ("On order" if realm.get_var("Drives") else "No contract")),18)
-   line(external,"Mobile battery   •   "+("Dispatched" if realm.get_var("battery_used") else ("Available in August" if realm.s.turn<=3 and realm.get_var("Battery") else "No scheduled deployment")),18)
-   line(external,"Fleet readiness   %d of 3   •   Two needed for victory. Refit and drives cover the same boats."%realm.readiness(),18,GREEN)
-  line(external,"Defence staff   /   Assessment",24,GOLD,true)
-  line(external,"Patrol refit   •   "+(("In the yard until July" if realm.modern() and realm.s.turn==2 else "Complete") if realm.get_var("refit") else "No refit recorded"),19)
-  var outlook:=realm.reserve_outlook()
-  line(external,"Expected quarter close   •   %d/8 units before emergency use."%outlook.stock,18,GREEN)
-  if not outlook.cuts.is_empty(): line(external,"Supply gaps expected in "+", ".join(outlook.cuts)+". Rolling cuts reduce output and cost one vote per month.",18,GOLD)
-  if realm.revealed("Stores") and not realm.get_var("Stores"): line(external,"The Crown depot can supply two units. See Royal decrees under Defence before meeting the fleet.",18,GOLD)
-  line(external,"Emergency reserve   •   %d of 8 units. A harbour restart or a fleet lift each uses two."%realm.get_var("Energy"),18)
-  if realm.s.turn==4 and realm.get_var("Passage"):
-   line(external,"August convoy   •   "+("Delivered" if realm.get_var("lit_port") else "Missed"),18)
-  if realm.crisis_note()!="": line(external,realm.crisis_note(),18,GOLD)
-  var close:int=realm.forecast().close
-  line(external,"Treasury   /   Current orders",24,GOLD,true)
-  line(external,"Projected close "+money(close)+"   •   Reserve "+money(1500000),19)
-  if close<1500000: line(external,"A breach puts three votes at risk."+(" Bills improving the shortfall can attract four recovery votes." if realm.s.calibration!="022" else ""),18,GOLD)
- if not ended: btn(external,"Open council chambers",council)
- btn(external,"Explore the districts",board)
+ var result:Dictionary=realm.s.econ
+ var summary:=""
+ var explanation:=""
+ var note:=""
+ var stats:Array=[]
+ match index:
+  0:
+   var tally:=realm.votes()
+   var gap:=realm.friction("Coast","Inland")
+   var faith:=realm.friction("River","Lantern")
+   summary="Tal has a majority" if tally>=106 else "Tal needs %d more votes"%(106-tally)
+   stats=[["Starting support","109"],["Assembly change","%+d"%realm.get_var("Chamber")],["Regional divide","−%d"%gap],["Faith divide","−%d"%faith]]
+   explanation="Prime Minister Tal has %d votes. He needs 106 in December to stay in office. Individual bills can attract extra support."%tally
+   note="The two regions and the two faith communities each have a say. A large gap in support costs Tal votes."
+   if realm.get_var("guard_mandate"): note="General Varo controls access to the Assembly. If Tal loses, Varo could seize power."
+   elif realm.s.calibration=="032" and realm.s.turn<=3: note="On a close bill, a hearing can bring three votes. A travel agreement can bring four at a cost next quarter. Neither changes Tal’s own majority."
+   if ended: note=realm.constitutional_result()
+  1:
+   summary="What households can afford"
+   stats=[["Public satisfaction",str(realm.satisfaction())],["Confidence",str(result.confidence)],["Inflation","%.1f%%"%(result.inflation*0.01)],["Unemployment","%.1f%%"%(result.unemployment*0.01)]]
+   explanation="Confidence tracks living costs and employment. Satisfaction also includes regional and religious support."
+   note="Inland  %+d      Coast  %+d      River Fellowship  %+d      Lantern Church  %+d"%[realm.get_var("Inland"),realm.get_var("Coast"),realm.get_var("River"),realm.get_var("Lantern")]
+   if realm.modern() and realm.s.turn<=3: note+="\nVolunteer crews need both faiths above zero and satisfaction of %d."%realm.volunteer_threshold()
+  2:
+   var level:=realm.get_var("Energy")
+   var plan:Dictionary={"stock":level,"cuts":[]} if ended else realm.reserve_outlook()
+   stats=[["In storage",str(level)],["Capacity","8"],["At quarter end",str(plan.stock)],["Shortage months",str(plan.cuts.size())]]
+   summary="Power supply" if plan.cuts.is_empty() else "Expected power cuts"
+   explanation="Stored energy covers gaps between generation and demand. Every month with a shortage costs one vote and reduces production."
+   note="Supply covers expected demand." if plan.cuts.is_empty() else "Shortages expected in "+", ".join(plan.cuts)+"."
+   if not ended: note+=" Emergency calls can draw on the same reserve."
+   else: note="December storage is final."
+  3:
+   var dispatch:="" if ended else realm.dispatch_id()
+   summary="East Sound"
+   stats=[["Mera standing","%+d"%realm.reputation()],["Survey", "Joint" if realm.get_var("accord") else ("Paused" if realm.get_var("standstill") else "Disputed")],["Fleet mandate","Approved" if realm.get_var("Passage") else "None"]]
+   explanation="Varenna and Karsin both claim survey rights in East Sound. Mera can bring the crews and governments together."
+   note=realm.foreign_result() if ended else realm.karsin_response()
+   if realm.s.calibration=="022": note="No foreign reports in this earlier campaign."
+   if dispatch!="":
+    summary=cables[dispatch][0]
+    note="“"+cables[dispatch][1]+"”"
+  4:
+   summary="Fleet readiness"
+   stats=[["Readiness","%d of 3"%realm.readiness()],["Drives","Installed" if realm.delivered("Drives") else ("Ordered" if realm.get_var("Drives") else "No order")],["Battery","Used" if realm.get_var("battery_used") else ("Ready" if realm.delivered("Battery") else "Unavailable")]]
+   explanation="If the fleet is sent into East Sound, it needs two of three things to win. Working boats, an August delivery and a final supply run each count once."
+   note="A refit and new drives repair the same boats. They cannot count twice."
+   if realm.s.turn>=4 and realm.get_var("Passage"): note="August supplies arrived." if realm.get_var("lit_port") else "The fleet missed its August delivery."
+  5:
+   var cash:=realm.get_var("Cash")
+   var finish:int=cash if ended else realm.forecast().close
+   stats=[["Cash",money(cash)],["Quarter end",money(finish)],["Reserve","1,500M"]]
+   summary="Cash above reserve" if finish>=1500000 else "Reserve at risk"
+   explanation="Closing below the reserve costs Tal three votes. Measures that improve cash remain possible even when the reserve is low."
+   note="The September loan was refinanced." if realm.get_var("Bond") else ("The September loan was repaid." if realm.s.turn>3 else "A 600M loan comes due in September.")
+ frame_at(149,200,1062,469,"101e31")
+ centered(column(185,224,990,52),summary,true,GOLD)
+ var width:=floori(974.0/stats.size())
+ for i in stats.size(): stat_tile(199+i*width,294,width-12,stats[i][0],stats[i][1])
+ var info=column(214,427,932,205)
+ centered(info,explanation)
+ info.add_child(HSeparator.new())
+ centered(info,note,false,MUTED)
+ fixed(53,394,70,66,"←",briefing.bind(index-1))
+ fixed(1236,394,70,66,"→",briefing.bind(index+1))
 
 func compact(n:int)->String:
  var unit:=1.0
@@ -598,7 +668,7 @@ func council(body:String="Council",topic:String="",town:String=""):
   if realm.s.calibration in ["029","030","031","032"]: btn(nav,"National development",works_view)
   btn(nav,"Decision record",gazette)
   line(agenda,"The cabinet table",30,GOLD,true)
-  line(agenda,"Hear ministers here. Royal decrees use the Crown’s authority. Assembly bills need 106 votes. Opening a file makes no commitment.",20)
+  centered(agenda,"Royal decrees use your authority. Assembly bills require 106 votes.",false,MUTED)
   if realm.s.turn>4:
    line(agenda,realm.outcome(),20)
    return
@@ -653,8 +723,12 @@ func dossier(k:String,terms:bool=false,town:String=""):
  var brief=realm.briefs[k]
  var body:=realm.house(k)
  shell(r.title)
- var v=column(42,110,710,600)
- line(v,body+"   /   "+brief[0]+"   /   "+r.district,19,GOLD)
+ var royal:=body!="Assembly"
+ frame_at(42,108,721,606,"1d2633" if royal else "102338",GOLD if royal else GREEN)
+ var v=column(70,128,665,563)
+ centered(v,("ROYAL DECREE" if royal else "ASSEMBLY BILL")+"    ·    "+k.to_upper(),false,GOLD if royal else GREEN)
+ centered(v,brief[0]+"   ·   "+r.district,false,MUTED)
+ v.add_child(HSeparator.new())
  if terms and k not in realm.s.signed:
   btn(v,"Compare jobs, prices, cash and votes",compare.bind(k,town))
   line(v,"What changes",28,WHITE,true)
@@ -734,8 +808,29 @@ func dossier(k:String,terms:bool=false,town:String=""):
   line(v,"Includes later payments. Assumes no more orders or emergency draws.",17,MUTED)
   if plan.cash<1500000: line(v,"Below reserve. Review financing in the Assembly.",18,GOLD)
  if why: line(panel,why,19,GOLD)
- else: btn(panel,"Put to a vote" if body=="Assembly" else "Affix the royal seal",enact.bind(k),true)
+ elif royal: btn(panel,"Review for signature",signing.bind(k,town),true)
+ else: btn(panel,"Put to a vote",enact.bind(k),true)
  btn(panel,"←   Council advice",dossier.bind(k,false,town))
+
+func signing(k:String,town:String="")->void:
+ if not realm.revealed(k) or realm.house(k)=="Assembly" or realm.blocked(k)!="":
+  dossier(k,true,town)
+  return
+ var order:=realm.policy(k)
+ shell("The royal seal")
+ frame_at(207,115,946,593,"242637",GOLD)
+ var page_body=column(270,144,820,535)
+ centered(page_body,"CROWN OF VARENNA     ·     "+date().to_upper(),false,GOLD)
+ centered(page_body,order.title,true)
+ page_body.add_child(HSeparator.new())
+ centered(page_body,order.advice)
+ var balance:int=realm.forecast(k).close
+ centered(page_body,"Authority required    %d     ·     Closing cash    %s"%[order.authority,money(balance)],false,GREEN)
+ if realm.reaction(k)!="": centered(page_body,realm.reaction(k))
+ page_body.add_child(HSeparator.new())
+ centered(page_body,royal_title()+" "+realm.s.king,true,GOLD)
+ btn(page_body,"Affix the royal seal",enact.bind(k),true)
+ btn(page_body,"Return without signing",dossier.bind(k,true,town))
 
 func vote_detail()->String:
  return "Starting votes 109   ·   Assembly %+d   ·   Regional divide −%d   ·   Faith divide −%d"%[realm.get_var("Chamber"),realm.friction("Coast","Inland"),realm.friction("River","Lantern")]
@@ -799,46 +894,48 @@ func bar(v,label:String,value:int,total:int,color:String,index_only:bool=false):
  p.add_theme_stylebox_override("fill",style(color,0))
  v.add_child(p)
 
-func treasury_view():
+func treasury_view(history:bool=false):
  shell("Treasury")
- var f=realm.forecast()
- var done=realm.s.turn==5
- var cash=realm.get_var("Cash")
- var close=cash if done else f.close
- var v=column(42,110,592,595)
- btn(v,"National economy    →",economy_view,true)
- if realm.s.calibration in ["029","030","031","032"]: btn(v,"National development",works_view)
- btn(v,"Revenue, spending and debt    →",accounts_view)
- if realm.s.calibration!="022":
-  line(v,"Peacetime target   /   December",21,GOLD)
-  line(v,"Keep 106 votes and 1,500M in reserve without going to war. "+("Meet any two targets" if realm.growth_goal()==2 else "Meet all three targets")+" — 20,850M real output, 5,080M exports and 7,750,000 jobs.",18)
-  if not realm.s.econ.reports.is_empty():
-   var report:Dictionary=realm.s.econ.reports.back()
-   line(v,"Latest quarter   •   "+money(report.real)+" output   /   "+money(report.exports)+" exports   /   "+digits(report.jobs)+" jobs",18,GREEN)
- line(v,"Year-end cash" if done else "Projected closing cash",22,GOLD)
- line(v,money(close),44,WHITE,true)
- line(v,("Below the protected reserve by " if close<1500000 else "Available above the reserve    ")+money(abs(close-1500000)),20,GREEN if close>=1500000 else GOLD)
- bar(v,"Cash on hand",cash,3200000,GREEN)
- bar(v,"Protected reserve",1500000,3200000,GOLD)
- bar(v,"Closing cash",close,3200000,"82aee3")
- if not done:
-  if f.assets: line(v,"Ownership transfer   "+money(f.assets),18,GOLD)
-  line(v,"Fiscal balance   "+money(f.net-f.fees)+"     •     Borrowing   "+money(f.issue),19)
-  line(v,"September’s 600M note "+("was refinanced." if realm.get_var("Bond") else ("has been paid." if realm.s.turn>3 else "still falls due.")),19,GOLD)
- var w=column(701,110,608,600)
- if not done:
-  line(w,"Where the money goes",30,GOLD,true)
-  for row in [["Operations",f.operations],["Interest",f.interest],["Enacted measures",f.fees],["Debt redemption",f.due]]:
-   bar(w,row[0],row[1],5000000,"7ca9b4")
- line(w,"Monthly statements",27,WHITE,true)
- line(w,"Cash after payments   •   Energy supply, demand and closing reserve",17,MUTED)
- for row in realm.s.months:
-  line(w,"%s   %s    •    +%d  −%d   →   %d / 8"%[realm.MONTHS[row[0]-1],money(row[2]),row[4],row[5],row[6]],18)
- line(w,"Quarterly record",27,WHITE,true)
- if realm.s.ledger.is_empty(): line(w,"The first statement will arrive at the end of March.",18,MUTED)
- for i in realm.s.ledger.size():
-  var row=realm.s.ledger[i]
-  line(w,"Q%d    %s → %s    •    Measures %s"%[i+1,money(row[0]),money(row[3]),money(row[1])],18)
+ var done:bool=realm.s.turn==5
+ var f:Dictionary=realm.s.econ.reports.back() if done and not realm.s.econ.reports.is_empty() else realm.forecast()
+ var cash:=realm.get_var("Cash")
+ var finish:int=cash if done else f.close
+ var opening:int=realm.s.ledger.back()[0] if done else cash
+ stat_tile(49,109,402,"Opening cash" if done else "Cash today",money(opening))
+ stat_tile(478,109,402,"December close" if done else "Expected closing cash",money(finish),GOLD)
+ stat_tile(907,109,402,"Above reserve" if finish>=1500000 else "Reserve shortfall",money(absi(finish-1500000)),GREEN if finish>=1500000 else "ffc09d")
+ frame_at(49,240,795,461,"102336",GREEN)
+ frame_at(868,240,441,461,"112135","86a9c3")
+ var ledger=column(81,263,729,411)
+ centered(ledger,"Monthly balances" if history else ("December accounts" if done else "Quarterly cash flow"),true,GREEN)
+ if history:
+  if realm.s.months.is_empty(): centered(ledger,"The first statement arrives in March.",false,MUTED)
+  for row in realm.s.months:
+   if row[0]%3==1: ledger.add_child(HSeparator.new())
+   statement(ledger,realm.MONTHS[row[0]-1],money(row[2]),"Energy    %d of 8"%row[6])
+ else:
+  var fees:int=realm.s.ledger.back()[1] if done else f.fees
+  var due:int=realm.s.ledger.back()[2] if done else f.due
+  for pair in [["Tax and other income",f.revenue],["Public services and operations",-f.operations],["Interest",-f.interest],["Approved measures",-fees],["New borrowing",f.issue],["Loan repayments",-due],["Ownership transfer",f.get("assets",0)]]:
+   if pair[1]!=0: statement(ledger,pair[0],("+" if pair[1]>0 else "")+money(pair[1]),"")
+  ledger.add_child(HSeparator.new())
+  statement(ledger,"Change in cash",money(finish-opening),"")
+ var nav=column(893,264,391,414)
+ centered(nav,"Financial reports",true,GOLD)
+ btn(nav,"Quarterly cash flow" if history else "Monthly balances",treasury_view.bind(not history))
+ btn(nav,"National economy",economy_view)
+ btn(nav,"Spending and debt",accounts_view)
+ if realm.s.calibration in ["029","030","031","032"]: btn(nav,"National development",works_view)
+ centered(nav,"M means million crowns. The protected reserve is 1,500M.",false,MUTED)
+
+func statement(parent:Control,label:String,value:String,extra:String)->void:
+ var row:=HBoxContainer.new()
+ parent.add_child(row)
+ for entry in [label,value,extra]:
+  if entry=="": continue
+  var item=line(row,entry,18,WHITE if entry==label else GREEN)
+  item.size_flags_horizontal=SIZE_EXPAND_FILL
+  if entry!=label: item.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
 
 func gazette():
  shell("The Lyr Gazette")
