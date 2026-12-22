@@ -34,6 +34,8 @@ func menu():
  if FileAccess.file_exists(save_path): btn(v,"Continue  •  2050",resume)
  if FileAccess.file_exists(save_path+".auto"): btn(v,"Resume monthly checkpoint",resume.bind(save_path+".auto"))
  for suffix in ["",".auto"]:
+  var last_reign="user://hope028.json"+suffix
+  if FileAccess.file_exists(last_reign): btn(v,"Continue 0.2.8 "+("checkpoint" if suffix else "reign"),resume.bind(last_reign))
   var previous_slot="user://hope027.json"+suffix
   if FileAccess.file_exists(previous_slot): btn(v,"Continue 0.2.7 "+("checkpoint" if suffix else "reign"),resume.bind(previous_slot))
   var preceding="user://hope026.json"+suffix
@@ -53,7 +55,7 @@ func menu():
  if FileAccess.file_exists(prior.path_join("reign01.json")): slot=prior.path_join("reign01.json")
  if FileAccess.file_exists(slot): btn(v,"Open original 2027 save",legacy)
  btn(v,"Exit",get_tree().quit)
- line(v,notice if notice else "0.2.8    /    F11 toggles full screen in a separate window",17,MUTED)
+ line(v,notice if notice else "0.2.9    /    F11 toggles full screen in a separate window",17,MUTED)
 
 func legacy():
  clear()
@@ -263,7 +265,7 @@ func board():
   btn(v,"Council   /   "+HEARINGS[current_key],council)
  if realm.s.news.size(): line(v,realm.s.news[0],18,GREEN)
 
-const desks={"Finance":"Debt, revenue and living costs","Industry":"Production and apprenticeships","Energy":"Power and water infrastructure","Transport":"Harbour and ferry operations","Health":"Hospitals and emergency care","Relief":"Shelter and household support","Government":"Household records and oversight","Defence":"Military mandates and supplies"}
+const desks={"Education":"Technical college and applied research","Finance":"Debt, revenue and living costs","Industry":"Production and apprenticeships","Energy":"Power and water infrastructure","Transport":"Harbour and ferry operations","Health":"Hospitals and emergency care","Relief":"Shelter and household support","Government":"Household records and oversight","Defence":"Military mandates and supplies"}
 const hearing_context={"caucus":"Tal has one committee afternoon. The finance minister, labour minister and faith councils each need it.","shoal":"Karsin has boarded a fishing boat. The foreign minister wants to discuss mediation and the repair berth.","crossing":"Buoys now block the survey lane. Fishing crews need to know whether to return. Discussing the options does not authorise war.","whip":"Delegates are asking about the second relief delivery. Tal has opened talks.","fleet":"The fleet’s winter supplies are uncertain. Read the defence assessment before allocating reserves.","bread":"Armed volunteers are stopping food deliveries. Local governors and faith groups disagree about how to reopen the road."}
 
 func briefing():
@@ -278,10 +280,10 @@ func briefing():
  line(domestic,"%d confidence votes   •   106 required"%tally,22,GREEN)
  line(domestic,"Opening 109    /    Chamber %+d    /    Regional −%d    /    Faith −%d"%[realm.get_var("Chamber"),gap,faith],18)
  line(domestic,"The opposition can bring down Tal on the current count." if tally<106 else "Tal has a margin of %d. Individual bills can attract other deputies."%(tally-106),19)
- if realm.s.calibration=="023" and not realm.s.get("old_final",false):
+ if realm.s.calibration!="022" and not realm.s.get("old_final",false):
   line(domestic,"Two points of difference are tolerated. Each further pair or part of a pair costs one vote, up to three per dispute.",17,MUTED)
  if not ended:
-  if realm.s.calibration=="023":
+  if realm.s.calibration!="022":
    var pending:=PackedStringArray()
    for key in realm.visible_orders():
     if key in realm.s.signed or realm.house(key)!="Assembly": continue
@@ -291,7 +293,7 @@ func briefing():
    line(domestic,"All open bills have a projected majority." if pending.is_empty() else "   •   ".join(pending),18)
    if realm.get_var("yard_pact") and realm.s.turn<=2 and not realm.get_var("Training"): line(domestic,"Three yard votes depend on apprenticeship funding by June.",18,GOLD)
   if realm.get_var("guard_mandate"): line(domestic,"Varo controls the chamber. Losing confidence risks a military coup.",19,GOLD)
-  if (realm.s.calibration=="023" and not realm.get_var("hearing_q%d"%realm.s.turn)): line(domestic,"One public hearing available for a bill with 103–105 votes.",18,GREEN)
+  if (realm.s.calibration!="022" and not realm.get_var("hearing_q%d"%realm.s.turn)): line(domestic,"One public hearing available for a bill with 103–105 votes.",18,GREEN)
   if "whip" in realm.hearing_ids(): line(domestic,"The whip can reopen negotiations over summer deliveries.",18,GREEN)
   if "bread" in realm.hearing_ids(): line(domestic,"District roadblocks reported. Joint relief teams can reopen negotiations.",18,GOLD)
  line(domestic,"Public mood   /   Household accounts",24,GOLD,true)
@@ -323,7 +325,7 @@ func briefing():
   var close:int=realm.forecast().close
   line(external,"Treasury   /   Current orders",24,GOLD,true)
   line(external,"Projected close "+money(close)+"   •   Reserve "+money(1500000),19)
-  if close<1500000: line(external,"A breach puts three votes at risk."+(" Bills improving the shortfall can attract four recovery votes." if realm.s.calibration=="023" else ""),18,GOLD)
+  if close<1500000: line(external,"A breach puts three votes at risk."+(" Bills improving the shortfall can attract four recovery votes." if realm.s.calibration!="022" else ""),18,GOLD)
  if not ended: btn(external,"Open council chambers",council)
  btn(external,"Explore the districts",board)
 
@@ -377,7 +379,7 @@ func mood(score:int)->String:
 
 func topics(body:String,town:String)->Array[String]:
  var result:Array[String]=[]
- for category in ["Finance","Industry","Energy","Transport","Health","Relief","Government","Defence"]:
+ for category in ["Finance","Industry","Education","Energy","Transport","Health","Relief","Government","Defence"]:
   if not realm.docket(body,category,town).is_empty(): result.append(category)
  return result
 
@@ -430,10 +432,11 @@ func council(body:String="Council",topic:String="",town:String=""):
  line(nav,"BUSINESS OF STATE",16,GOLD)
  for tab in ["Council","Royal decrees","Assembly"]:
   btn(nav,tab,council.bind(tab,"",town if tab!="Council" else ""),false,body==tab)
- if realm.s.calibration=="023": btn(nav,"Cabinet profiles",cabinet_view)
+ if realm.s.calibration!="022": btn(nav,"Cabinet profiles",cabinet_view)
  if body=="Council":
   line(nav,"Reports",22,GOLD,true)
   btn(nav,"National briefing",briefing)
+  if realm.s.calibration=="029": btn(nav,"National development",works_view)
   btn(nav,"Decision record",gazette)
   line(agenda,"The cabinet table",30,GOLD,true)
   line(agenda,"Hear ministers here. Royal decrees use the King’s authority. Assembly bills need 106 votes. Opening a file makes no commitment.",20)
@@ -459,8 +462,8 @@ func council(body:String="Council",topic:String="",town:String=""):
   btn(nav,name_of_topic+"    ·    "+str(realm.docket(body,name_of_topic,town).size()),council.bind(body,name_of_topic,town),false,name_of_topic==topic)
  line(agenda,body+("    /    "+town if town!="" else ""),30,GOLD,true)
  if body=="Assembly":
-  line(agenda,"Tal has %d confidence votes. "%realm.votes()+("A bill can win independent support even when his government falls short of 106." if realm.s.calibration=="023" else "The original campaign uses this tally for every bill."),19)
-  if realm.s.calibration=="023": line(agenda,"Each quarter, one close bill can receive a public hearing. Three independent deputies will back that bill alone.",18,GREEN)
+  line(agenda,"Tal has %d confidence votes. "%realm.votes()+("A bill can win independent support even when his government falls short of 106." if realm.s.calibration!="022" else "The original campaign uses this tally for every bill."),19)
+  if realm.s.calibration!="022": line(agenda,"Each quarter, one close bill can receive a public hearing. Three independent deputies will back that bill alone.",18,GREEN)
  else:
   line(agenda,"The royal seal needs no parliamentary vote. The Treasury still checks available funds and existing appropriations.",19)
  if topic not in available:
@@ -490,6 +493,11 @@ func dossier(k:String,terms:bool=false,town:String=""):
  line(v,"How this reached your desk",29,WHITE,true)
  line(v,brief[1],21)
  line(v,r[2],19,MUTED)
+ if k in realm.current.projects:
+  line(v,realm.works_note(k),19,GREEN)
+  for group in r[8]: line(v,"On approval   •   %s %+d"%[group,r[8][group]],18)
+  if k in realm.s.signed and realm.opens(k)<=realm.s.turn: line(v,realm.current.projects[k].opening,19)
+
  if k not in realm.s.signed:
   line(v,"If you wait",24,GOLD,true)
   line(v,brief[2],19)
@@ -531,6 +539,11 @@ func dossier(k:String,terms:bool=false,town:String=""):
  else:
   line(panel,"Requires %d royal authority. No Assembly vote."%int(r[5]),19)
  var why:=realm.blocked(k)
+ if why=="" and k in realm.current.projects:
+  var plan:=realm.winter_plan(k)
+  line(v,"December estimate with this project   •   "+money(plan.cash),18,GOLD)
+  line(v,"Includes later payments. Assumes no more orders or emergency draws.",17,MUTED)
+  if plan.cash<1500000: line(v,"Below reserve. Review financing in the Assembly.",18,GOLD)
  if why: line(panel,why,19,GOLD)
  else: btn(panel,"Put to a vote" if body=="Assembly" else "Affix the royal seal",enact.bind(k),true)
  btn(panel,"←   Council advice",dossier.bind(k,false,town))
@@ -564,10 +577,11 @@ func treasury_view():
  var close=cash if done else f.close
  var v=column(42,110,592,595)
  btn(v,"National economy    →",economy_view,true)
+ if realm.s.calibration=="029": btn(v,"National development and winter outlook",works_view)
  btn(v,"Revenue, spending and debt    →",accounts_view)
- if realm.s.calibration=="023":
+ if realm.s.calibration!="022":
   line(v,"Peacetime target   /   December",21,GOLD)
-  line(v,"Keep 106 votes and 1,500M in reserve without going to war. Reach 20,850M real output, 5,080M exports and 7,750,000 jobs.",18)
+  line(v,"Keep 106 votes and 1,500M in reserve without going to war. "+("Meet any two targets" if realm.growth_goal()==2 else "Meet all three targets")+" — 20,850M real output, 5,080M exports and 7,750,000 jobs.",18)
   if not realm.s.econ.reports.is_empty():
    var report:Dictionary=realm.s.econ.reports.back()
    line(v,"Latest quarter   •   "+money(report.real)+" output   /   "+money(report.exports)+" exports   /   "+str(report.jobs)+" jobs",18,GREEN)
@@ -628,6 +642,11 @@ func review2050():
  for k in realm.hearing_ids():
   line(content,hearing_context[k],18,MUTED)
   btn(content,"Still available   /   "+HEARINGS[k],begin.bind(k))
+ if realm.s.calibration=="029":
+  var estimate:=realm.winter_plan()
+  line(content,"December estimate   •   "+money(estimate.cash)+" if you issue no further orders and make no emergency draws.",19,GOLD)
+  if estimate.cuts.size(): line(content,"Power cuts expected in "+", ".join(estimate.cuts)+". Check the energy portfolio.",19)
+  btn(content,"Review development and winter targets",works_view)
  var f=realm.forecast()
  line(content,"This quarter closes at "+money(f.close)+".",26,GOLD,true)
  line(content,"Receipts "+money(f.revenue)+"     •     Operations "+money(f.operations)+"     •     Interest "+money(f.interest)+"     •     Borrowing "+money(f.issue),19)
@@ -681,7 +700,7 @@ func inspect_state():
  line(content,"F8   /   Debug saves are marked. Changes apply immediately.",18,GOLD)
  for r in realm.s.econ.reports:
   line(content,"Q%d    •    Cash reconciliation   %s    •    Sector total %s"%[r.q,money(r.cash_change-r.balance-r.issue+r.principal),money(r.output.values().reduce(Crown.Economy.add,0))],18,GREEN)
- if realm.s.calibration=="023":
+ if realm.s.calibration!="022":
   for person in realm.cabinet:
    line(content,"%s    /    rapport %+d    /    private meeting %s"%[person,realm.rapport(person),str(realm.met(person))],18)
  line(content,JSON.stringify(realm.s.flags),18)
@@ -721,7 +740,7 @@ func economy_view():
  line(v,"Basket    /    Opening prices = 100",19,GOLD)
  for i in 5:
   line(v,["Food","Rent","Energy","Transport","Other"][i]+"     %.2f"%(e.prices[i]*0.01),18)
- if realm.s.calibration=="023": btn(w,"Explore 19 industries",industry_view)
+ if realm.s.calibration!="022": btn(w,"Explore 19 industries",industry_view)
  line(w,"Production and jobs",28,GOLD,true)
  var report:Dictionary={} if e.reports.is_empty() else e.reports.back()
  line(w,"Opening benchmark" if report.is_empty() else "Q%d    /    Real value added and jobs"%report.q,18,MUTED)
@@ -781,3 +800,49 @@ func industry_view():
   var people:Dictionary=report.get("employment",Crown.Economy.split_units(e.jobs[k],mix))
   for child in mix:
    line(panel,"%s      %s      %d jobs"%[child,money(output[child]),people[child]],19)
+
+func works_view():
+ shell("National development")
+ var projects=column(42,105,628,608)
+ var winter=column(698,105,619,608)
+ line(projects,"Lasting gains since January",26,GOLD,true)
+ var levels:=realm.development()
+ for key in levels:
+  var link:Array=realm.Development.CHANNELS[key]
+  line(projects,"%s   +%d     •     %s orders and capacity +%d%%"%[key,levels[key],link[0],levels[key]*link[1]],18,GREEN)
+ line(projects,"The gains begin when sites open. Power cuts and blocked routes can still limit production.",18,MUTED)
+ var ended:bool=realm.s.turn==5
+ for k in realm.current.projects:
+  if not realm.revealed(k): continue
+  var box=card(projects)
+  var row:Array=realm.rules[k]
+  line(box,realm.house(k)+"   /   "+row[1],17,GOLD)
+  line(box,row[0],23,WHITE,true)
+  line(box,realm.works_note(k),18,GREEN)
+  if k in realm.s.signed:
+   if realm.opens(k)<=realm.s.turn: line(box,realm.current.projects[k].opening,19)
+   else: line(box,"Under construction   •   %dM still due including this quarter"%[(realm.opens(k)-realm.s.turn)*row[4]],18)
+  else:
+   line(box,row[2],18)
+   btn(box,"Read background and costs",dossier.bind(k))
+ line(winter,"December results" if ended else "If you make no further orders",26,GOLD,true)
+ var plan:=realm.winter_plan()
+ var report:Dictionary=realm.s.econ.reports.back() if ended else plan.report
+ var cash:int=realm.get_var("Cash") if ended else plan.cash
+ if not ended:
+  line(winter,"The estimate includes debt service and signed commitments. Calls, negotiations and emergency draws can change it.",18,MUTED)
+  if plan.cuts.size(): line(winter,"Expected shortages   •   "+", ".join(plan.cuts),19,GOLD)
+ line(winter,"Powerhouse   /   %d of 3 targets, need 2"%realm.growth_count(report),21,GOLD)
+ for row in [["Real output",report.real,20850000],["Exports",report.exports,5080000],["Jobs",report.jobs,7750000]]:
+  var jobs:bool=row[0]=="Jobs"
+  line(winter,row[0]+"   "+(digits(row[1]) if jobs else money(row[1]))+"   /   "+(digits(row[2]) if jobs else money(row[2])),19,GREEN if row[1]>=row[2] else WHITE)
+ line(winter,"Also required",21,GOLD)
+ line(winter,"Closing cash   "+money(cash)+"   /   1,500M",19,GREEN if cash>=1500000 else GOLD)
+ line(winter,"Current votes   %d   /   106 at year end"%realm.votes(),19)
+ line(winter,"War mandate signed. Prosperity ending closed." if realm.get_var("Passage") else "Keep the peace through December.",18)
+ if not ended:
+  if cash<1500000: line(winter,"Check Assembly → Finance. Notes raise cash and add interest. Refinancing keeps the September debt outstanding.",18,GOLD)
+  if realm.votes()<106: line(winter,"Check Briefing for regional disputes. Bill endorsements cannot save a confidence vote.",18,GOLD)
+  btn(winter,"Return to council",council)
+  btn(winter,"Review quarter",review2050)
+ btn(winter,"Treasury",treasury_view)

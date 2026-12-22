@@ -28,6 +28,10 @@ func go()->void:
  for town in ui.realm.districts:
   ui.district(town)
   await bounds(town)
+ ui.works_view()
+ await bounds("works")
+ ui.dossier("University",true)
+ await bounds("terms")
  ui.begin("carbon")
  await bounds("carbon")
  print(count," buttons, ",failures," bounds failures")

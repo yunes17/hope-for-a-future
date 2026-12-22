@@ -1,6 +1,6 @@
 # Hope for a Future · Game rules and engine
 
-**Playable release 0.2.8 · 2050 campaign · Godot 4.8 standard · economic calibration 023.** This manual contains spoilers. A player can stop after section 2. A writer should also read 3–6 and 10. A simulation developer should read 7–12. For assignments and test commands see [AGENTS.md](AGENTS.md).
+**Playable release 0.2.9 · 2050 campaign · Godot 4.8 standard · economic calibration 029.** This manual contains spoilers. A player can stop after section 2. A writer should also read 3–6 and 10. A simulation developer should read 7–12. For assignments and test commands see [AGENTS.md](AGENTS.md).
 
 1. [The role and the calendar](#1-the-role-and-the-calendar)
 2. [How to read a decision](#2-how-to-read-a-decision)
@@ -127,7 +127,7 @@ Karsin claims the survey waters of East Sound. Mera can mediate for fishing crew
 | Layer | Condition | Result |
 |---|---|---|
 | Domestic | Cash <900M **and** Q4 real output <19,500M | Economic crash. If clearance was ordered and votes <106, the domestic paragraph becomes civil war. |
-| Domestic | Cash ≥1,500M, Q4 real output ≥20,850M, exports ≥5,080M, jobs ≥7,750,000, votes ≥106 and no Passage | Economic powerhouse. A ceasefire after war still has Passage. |
+| Domestic | Cash ≥1,500M, votes ≥106, no Passage and at least two Q4 targets among real output ≥20,850M, exports ≥5,080M and jobs ≥7,750,000 | Economic powerhouse. A ceasefire after war still has Passage. |
 | Domestic | Neither condition | No exceptional domestic paragraph. |
 | External | Signed action and readiness above | Accord, safe passage, standstill, ceasefire, victory or defeat. No retroactive choice on old saves. |
 | Constitution | Votes <106 and Varo’s mandate | Military coup. Otherwise a lost majority removes Tal, not the king. |
@@ -190,6 +190,23 @@ The model is deterministic. Read [sim/economy.gd](sim/economy.gd) for exact roun
 
 **Limits.** This is a linked macro model for a political game. The sector assignments are operating proxies. Venn’s clinics can improve Health reported under Lyr. Static seat shares and demographics are scenario assumptions. The four reports sum to 18.4M residents, 210 seats and 112 coalition deputies. No household survey, transaction-level banking, autonomous migration or separate income-side GDP model is implied.
 
+### Lasting investments in new reigns
+
+Council and Treasury both open National development. The three numbers count gains since accession. Zero means no new gain. Opened works keep delivering through December. There is no 2051 simulation. Signing authorises payments and changes local standing immediately. The Treasury checks this quarter only. No production benefit applies during construction.
+
+| Project | Why build it | Timing and lasting benefit |
+|---|---|---|
+| Daran Technical University | Let local technicians qualify without moving | Assembly, Education. Two quarters at 75M each. Knowledge +2 gives Technology +6% |
+| Engineering lab | Certify designs for local workshops | Assembly, Education. Only a January campus can finish in time to propose this in July. One quarter at 55M. Knowledge +1 and Engineering +1 add 3 percentage points to Technology and 1 to Manufacturing |
+| Venn foundry | Fill casting orders locally | Assembly, Industry. Two quarters at 65M each. Engineering +2 gives Manufacturing +2% |
+| Royal freight siding | Let cargo reach the quay directly at the expense of passenger priority | Royal decrees, Transport. One quarter at 70M, two authority. Logistics +2 gives Transport +4% |
+
+For every monthly sample, sum gains for projects whose signing quarter plus construction duration is at most the sample quarter. Multiply both base capacity and demand for that sector by one plus the summed percentage and round each once. Then run the usual route, power, demand and industry calculations. Restore the base levels before growth. The multiplier never compounds with itself. The engine derives jobs, tax, trade and employment from actual production. There are no extra job awards. Earlier temporary programs retain their original durations.
+
+For example a January university costs 75M in March and June. July classes raise a hypothetical unconstrained 820M technology sector to 869.2M. The lab can be funded in July and opens in October. On that same base, the combined result is 893.8M. Delaying university approval until April still allows a winter opening. The lab then stays hidden because no construction quarter remains before the last production period.
+
+The December estimate runs the remaining months on an isolated copy. A proposal estimate also applies that proposal. It includes future payments, debt, scheduled supply and default events. It omits future orders, discretionary draws and dialogue responses. The vote count displayed is current. Opening news describes completed sites. It does not promise particular hiring or income. Opened projects and estimates are derived from receipts, never a second saved balance.
+
 ## 9. Policy effects, gates and live tables
 
 A fee is charged every active quarter beginning in the signature quarter. Zero fee does not mean zero economic impact. “Through Q4” means each remaining quarter of this scenario. A stated two-quarter duration can run past December. The prototype posts only those quarters that are actually played. Last Q is the final signing opportunity. The counter column shows immediate shifts including the two special energy transfers. The independent column excludes hearings, sponsors and recovery votes. Royal decrees never need Assembly support.
@@ -226,6 +243,7 @@ The following reference is checked against the loaded game tables. Edit the sour
 | `Rooms` Open the royal guesthouses | Relief · Lyr | 20 × 2 | 1 | 3 | Tomas -1, Inland +1 | — |
 | `Freight` Prioritise freight sailings | Transport · Cavo | 15 × 1 | 1 | 3 | Coast -1 | — |
 | `Stores` Release naval depot stocks | Defence · Cavo | 45 × 1 | 1 | 4 | Coast -1, Energy +2 | — |
+| `Siding` Reconnect the royal freight siding | Transport · Cavo | 70 × 1 | 2 | 3 | Inland -1, Coast +1 | — |
 
 ### Assembly
 
@@ -242,6 +260,9 @@ The following reference is checked against the loaded game tables. Edit the sour
 | `Training` Fund apprenticeships | Industry · Daran | 48 × 2 | 0 | 3 | Chamber +1 | +2 |
 | `Extension` Connect the maternity wing | Health · Venn | 60 × 1 | 0 | 4 | Inland +1, Energy +1 | +2 |
 | `Passage` Authorise the armed crossing | Defence · Cavo | 180 × 2 | 0 | 3 | Chamber -1 | +0 |
+| `University` Open Daran Technical University | Education · Daran | 75 × 2 | 0 | 2 | Inland +1 | +2 |
+| `Lab` Fit out the engineering lab | Education · Daran | 55 × 1 | 0 | 3 | — | +2 |
+| `Foundry` Refit the Venn foundry | Industry · Venn | 65 × 2 | 0 | 2 | — | +2 |
 
 ### Cabinet memory weights
 
@@ -286,11 +307,11 @@ The following reference is checked against the loaded game tables. Edit the sour
 
 ## 11. Save compatibility and replay
 
-Current manual file is `user://hope028.json`. Automatic interruptions use `user://hope028.json.auto`. These are Godot user data paths, outside the project. Each slot replaces its own previous entry. Resume a checkpoint from the beginning of its urgent conversation. There is no mid-sentence save.
+Current manual file is `user://hope029.json`. Automatic interruptions use `user://hope029.json.auto`. These are Godot user data paths, outside the project. Each slot replaces its own previous entry. Resume a checkpoint from the beginning of its urgent conversation. There is no mid-sentence save.
 
 - save_game writes a temporary file, closes it, checks read_save and renames on success. A failed read leaves the active campaign unchanged. Use an isolated path for tests.
 - The loader validates structure, integer counts, legal chronology for selected special projects, month counts and arithmetic, bounded resource pools and quarterly receipts. It rebuilds the economy using the original calibration and signed quarters. Compare reports and cash changes exactly. An imported government history is not exhaustively re-simulated from every line of dialogue.
-- Schema 2050 is separate from release version. Current calibration 023 uses sim/economy.gd. Earlier 022 games use sim/economy022.gd and content/v022, twelve proposals and the original vote rule. Older saves containing econ without a calibration are interpreted as 022. Pre-economic history keeps former receipts and starts the newer model at a full-quarter boundary. The original 2027 schema remains isolated.
+- Schema 2050 is separate from release version. Current calibration 029 extends sim/economy.gd in sim/development.gd. Imports from 0.2.8 and earlier using 023 retain sim/economy.gd, 21 files, no new construction options and the requirement to meet all three growth targets. Earlier 022 games use sim/economy022.gd and content/v022, twelve proposals and the original vote rule. Older saves containing econ without a calibration are interpreted as 022. Pre-economic history keeps former receipts and starts the newer model at a full-quarter boundary. The original 2027 schema remains isolated.
 - Current politics version 2 applies to ongoing 023 imports. An earlier completed campaign keeps its historical confidence calculation. No meeting or promise is invented on migration. Earlier releases remain in their own slots. Back up copies before testing.
 
 ## 12. Worked checks and boundaries

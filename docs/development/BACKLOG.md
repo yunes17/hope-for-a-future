@@ -9,6 +9,8 @@ Scope is one complete, readable year. These are recommendations. User direction 
 | B4 | Later | Trial a persistent foreign government response only if the current dispatches feel disconnected. Use a single named aim, a visible condition and a peaceful alternative. | A decision changes a later offer, the reason is visible before commitment and a reload preserves the response. |
 | B5 | Design before implementation | Beyond 2050. Decide what carries into January 2051, the authority of a replacement government and the status of unresolved agreements and repayments. | Written rollover examples for late bills, power, debt, cabinet and hard endings before changing month 12. |
 
+During B1 also ask whether the player can predict when a spring campus opens, why the lab stays hidden and which two growth targets they plan to reach. Record the actual route before tuning thresholds further.
+
 B2 closed with the October ceasefire correction. See [release evidence](TEST_REPORT.md) before reopening it.
 
 **Defer** extra sectors, full banking, a tactical front, a thirty-country simulation, a map replacement and procedural writing until there is a demonstrated need. An old V4 chapter is not an active ticket.

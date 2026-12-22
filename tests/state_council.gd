@@ -23,11 +23,12 @@ func run()->void:
  ui=load("res://main.tscn").instantiate()
  root.add_child(ui)
  ui.save_path=slot
- for ending in ["victory","defeat","truce","power","withdraw"]:
+ for ending in ["victory","defeat","truce","power","rail","campus","withdraw"]:
+  var peace:bool=ending in ["power","rail","campus"]
   ui.start()
   var g=ui.realm
   check(not g.trigger_decree("Passage"),"no premature war")
-  if ending=="power":
+  if peace:
    for choice in [0,0,0,2,0,0,0]: ui.choose(choice)
    for b in ui.find_children("*","Button",true,false):
     if b.text.begins_with("Sign and"): b.pressed.emit()
@@ -35,24 +36,28 @@ func run()->void:
    ui.finish_chapter()
    check(g.get_var("engineer")==1 and g.get_var("family_first")==1,"opening")
   audience("caucus",0)
-  for key in ["Tools","Training","Notes","Bond","Port","Grid"]:
+  var files:=["Tools","Training","Notes","Bond","Port","Grid"]
+  if ending=="rail": files=["Fuel","Notes","Bond","Siding"]
+  if ending=="campus": files=["Fuel","Notes","Bond","University"]
+  for key in files:
    check(g.trigger_decree(key),key+" "+g.blocked(key))
-  if ending=="power":
+  if peace:
    ui.close2050(1)
    ui.choose(0)
    ui.finish_chapter()
    ui.choose(0)
    ui.finish_chapter()
   else: g.close_turn(1)
-  audience("shoal",0 if ending in ["power","defeat"] else 1)
-  if ending=="power":
+  audience("shoal",0 if ending in ["power","rail","campus","defeat"] else 1)
+  if peace:
    ui.close2050(2)
    ui.choose(1)
    ui.finish_chapter()
   else: g.close_turn(2)
+  if ending=="campus": check(g.trigger_decree("Lab"),"campus expansion")
   audience("whip",0)
   check(not g.revealed("Passage"),"motion needed")
-  audience("crossing",0 if ending=="power" else (2 if ending=="defeat" else 1))
+  audience("crossing",0 if peace else (2 if ending=="defeat" else 1))
   var war:bool=ending in ["victory","defeat","truce"]
   var baseline:int=g.forecast().close
   if war:
@@ -77,13 +82,13 @@ func run()->void:
     check(g.forecast().fees==195000 and g.s.news.any(func(item): return item.contains("Ceasefire")),"ceasefire news and costs")
   elif ending=="withdraw":
    check(g.get_var("standstill")==1 and not g.revealed("Passage"),"motion lapses")
-  if ending=="power":
+  if peace:
    ui.choose(0)
    ui.finish_chapter()
   var winter:int=g.forecast().close
   g.close_turn(4)
   check(g.get_var("Cash")==winter and g.s.ledger.back()[1]==15000+int(war)*180000,"winter payment")
-  var expected:String={"victory":"Victory over","defeat":"Defeat by","truce":"Ceasefire","power":"Economic powerhouse","withdraw":"survey season"}[ending]
+  var expected:String={"victory":"Victory over","defeat":"Defeat by","truce":"Ceasefire","power":"Economic powerhouse","rail":"Economic powerhouse","campus":"Economic powerhouse","withdraw":"survey season"}[ending]
   check(g.outcome().contains(expected),ending+" "+g.outcome())
   print(ending," ",g.votes()," ",g.get_var("Cash")," ",g.foreign_result().left(25))
   check(g.save_game(slot),"save "+ending)

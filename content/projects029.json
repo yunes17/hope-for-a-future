@@ -1,0 +1,113 @@
+{
+  "University": {
+    "rule": [
+      "Open Daran Technical University",
+      "Daran",
+      "Daran’s college has tutors and empty upper floors. Converting them for degree courses would let technicians study locally and take contracts now sent abroad.",
+      "Work takes 2 quarters and commits 150M in total. The new orders start in the quarter after construction.",
+      75,
+      0,
+      2,
+      2,
+      {
+        "Inland": 1
+      },
+      "Open Daran Technical University   /   Funding committed. Work can begin.",
+      "",
+      106
+    ],
+    "brief": [
+      "Education",
+      "Rima Sol, the labour minister, unfolds a bus timetable. “My first lecture was at eight. The first bus got me there at nine. I spent a year copying a friend’s notes.”",
+      "A January start leaves time for a lab this year. A spring start allows classes only. After June the builders cannot finish this year.",
+      2,
+      "District members"
+    ],
+    "points": {
+      "Knowledge": 2
+    },
+    "opening": "Daran’s first evening class is full. Rima sends a photo of the timetable. Someone has pencilled the last bus home beside every lecture."
+  },
+  "Lab": {
+    "rule": [
+      "Fit out the engineering lab",
+      "Daran",
+      "The students can draw the part. They need a test bench to certify a replacement for the factory.",
+      "Work takes 1 quarter and commits 55M in total. The new orders start in the quarter after construction.",
+      55,
+      0,
+      1,
+      3,
+      {},
+      "Fit out the engineering lab   /   Funding committed. Work can begin.",
+      "University",
+      106
+    ],
+    "brief": [
+      "Education",
+      "The new university’s first client is a Venn workshop. Its forewoman brings a cracked pump housing to class. “You can keep it if I can have a drawing by Friday.”",
+      "Without the bench the workshop must keep ordering certified parts abroad.",
+      2,
+      "District members"
+    ],
+    "points": {
+      "Knowledge": 1,
+      "Engineering": 1
+    },
+    "opening": "The replacement housing passes its pressure test. The forewoman turns it over and finds the students have stamped their initials inside."
+  },
+  "Foundry": {
+    "rule": [
+      "Refit the Venn foundry",
+      "Venn",
+      "The shell is sound. A new furnace and tooling would let the workshops fill larger orders for cast parts.",
+      "Work takes 2 quarters and commits 130M in total. The new orders start in the quarter after construction.",
+      65,
+      0,
+      2,
+      2,
+      {},
+      "Refit the Venn foundry   /   Funding committed. Work can begin.",
+      "",
+      106
+    ],
+    "brief": [
+      "Industry",
+      "“This one’s mine.” The foreman points to a chalk outline on the floor. “I was nineteen when they took the furnace out. I’m due to retire in June.”",
+      "A later start means fewer production runs. June is the last chance to book the installation crew.",
+      2,
+      "District members"
+    ],
+    "points": {
+      "Engineering": 2
+    },
+    "opening": "Venn pours its first batch of pump housings. The retired foreman comes in to watch. By noon he has borrowed a pair of gloves."
+  },
+  "Siding": {
+    "rule": [
+      "Reconnect the royal freight siding",
+      "Cavo",
+      "Reopen the Crown’s idle track for commercial traffic. The docks gain a daily freight slot, but inland passengers lose priority on the shared approach.",
+      "Work takes 1 quarter and commits 70M in total. The new orders start in the quarter after construction.",
+      70,
+      2,
+      1,
+      3,
+      {
+        "Inland": -1,
+        "Coast": 1
+      },
+      "Reconnect the royal freight siding   /   Funding committed. Work can begin.",
+      ""
+    ],
+    "brief": [
+      "Transport",
+      "A dock porter shows you a picture of her twins. “They think I drive a train. Mostly I sit in a lorry waiting for a train to move.”",
+      "Leaving the siding shut keeps the passenger timetable intact. Freight must still cross town by road."
+    ],
+    "points": {
+      "Logistics": 2
+    },
+    "opening": "At Cavo the first freight train pulls straight up to the quay. The porter sends her twins a picture from the cab. The inland local now leaves twelve minutes later."
+  }
+}

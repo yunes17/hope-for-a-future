@@ -4,6 +4,8 @@ Use [the common manual](../../GAME_RULES_AND_ENGINE.md) for the complete rules a
 
 The accounting unit is one thousand crowns. The UI divides by 1,000 for millions. Rates and index changes use basis points. Employment is stored in persons. The new engine is a deterministic 2050 scenario calibration with a twelve-month horizon. All parameters describe fictional Varenna.
 
+For 029, sim/development.gd extends the frozen 023 engine. Read manual section 8 for the monthly scaling, restore step and project effects. GetVar also exposes Knowledge, Engineering and Logistics.
+
 ## How to read a quarter
 
 The Crown session owns the campaign dictionary. Its economy field is econ. Economy is a scene-independent RefCounted class. The forecast constructs an isolated plan, applies tax and energy policy, schedules all active commitments and considers the September maturity. Enactment rechecks the plan. The Ink bridge exposes integer inflation, unemployment, food, housing, real_pay, confidence and rate values via GetVar. Ink cannot write the financial ledger.

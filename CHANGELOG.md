@@ -1,3 +1,9 @@
+# Hope for a Future • 0.2.9
+
+New reigns use economic calibration 029 and hope029.json. Earlier slots import separately and retain their own rules. Added four buildable projects and derived Knowledge, Engineering and Logistics. Council and Treasury show timing, commitments, opening stories and a conditional winter projection. Peaceful prosperity requires two of three economic targets alongside cash, peace and a majority. The old thresholds remain for 023. No later year is simulated.
+
+See docs/development/TEST_REPORT.md for the campaign comparisons and GAME_RULES_AND_ENGINE.md section 8 for the calculations.
+
 # Hope for a Future • 0.2.8
 
 The handoff now starts at AGENTS.md, a single current snapshot and GAME_RULES_AND_ENGINE.md. Replaced old live instructions and archived historical material under docs/archive. Added source and test ownership, known limits, a prioritised queue, resume checklist and executable table checks. Both runners check for missing tests, rule drift, selected broken references and economic examples.
