@@ -1,0 +1,97 @@
+extends SceneTree
+const Crown=preload("res://sim/crown.gd")
+var failures:=0
+var count:=0
+var ui
+func check(ok:bool,msg:String):
+ count+=1
+ if not ok:
+  failures+=1
+  print("FAIL ",msg)
+
+func _initialize():
+ call_deferred("run")
+
+func run():
+ var g=Crown.new()
+ var slot:="user://charter_%d.json"%OS.get_process_id()
+ for k in g.current.laws:
+  var c=Crown.new()
+  var before:=JSON.stringify(c.s)
+  var f:=c.forecast(k)
+  check(before==JSON.stringify(c.s) and c.trigger_decree(k),"preview and enact "+k)
+  check(c.get_var("Authority")==8-c.rules[k][5] and c.get_var("law_"+k)==1,"sponsor "+k)
+  check(not c.trigger_decree(k),"repeat "+k)
+  check(c.close_turn(1) and c.get_var("Authority")==8 and c.get_var("Cash")==f.close,"close "+k)
+  check(c.save_game(slot) and c.read_save(slot)==c.s,"replay "+k)
+ check(g.forecast("Sell").close==2499800 and g.forecast("Buy").close==2259800,"half-stake pricing")
+ check(g.trigger_decree("Notes") and g.trigger_decree("Sell"),"sale")
+ check(g.blocked("Buy").contains("quarter"),"no simultaneous laws")
+ check(g.run_months(1) and g.save_game(slot),"interrupt")
+ g.s=g.read_save(slot)
+ check(g.run_months(1,"february") and g.s.econ.reports[0].assets==120000,"transfer once")
+ check(g.forecast().assets==0 and g.forecast("Buy").assets==-240000,"whole stake")
+ check(g.trigger_decree("Buy") and g.get_var("law_Sell")==0 and g.get_var("law_Buy")==1,"replace")
+ check(g.close_turn(2) and g.save_game(slot) and g.read_save(slot)==g.s,"reversal replay")
+ var e=g.current.initial()
+ g.current.month(e,g.s.signed,4,0,1)
+ check(e.history[0].output.Transport==2050000 and e.history[0].output.Energy==1689200,"no overlap")
+ check(g.close_turn(3) and g.close_turn(4) and g.save_game(slot),"December")
+ g=Crown.new()
+ for k in ["Privacy","Guard","Dual","Visas"]: check(g.trigger_decree(k),"bundle "+k)
+ check(g.get_var("Authority")==0 and not g.trigger_decree("Fuel") and g.volunteer_threshold()==43,"spent")
+ check(g.close_turn(1) and g.get_var("Authority")==8,"full restoration")
+ check(g.trigger_decree("Open") and g.revealed("Audit") and g.volunteer_threshold()==46,"replace privacy")
+ ui=load("res://main.tscn").instantiate()
+ root.add_child(ui)
+ ui.save_path=slot
+ ui.start()
+ g=ui.realm
+ check(ui.compact(2050000000)=="2.05B" and ui.compact(245000)=="245K","display units")
+ check("cabinet_law" in g.occasions(),"cabinet")
+ ui.begin("cabinet_law")
+ ui.choose(0)
+ ui.finish_chapter()
+ check(g.division("Buy").bloc==3 and g.division("Sell").bloc==2,"cabinet support")
+ for k in ["Notes","Bond","Civil","University","Tuition","Fuel"]:
+  check(g.trigger_decree(k),"route "+k)
+ g.close_turn(1)
+ g.set_flag("mera",true)
+ g.close_turn(2)
+ g.set_flag("accord",true)
+ for k in ["inauguration","summit"]:
+  check(k in g.occasions(),"eligible "+k)
+  ui.begin(k)
+  ui.choose(0)
+  ui.finish_chapter()
+  check(k not in g.occasions(),"one visit "+k)
+ check(g.reputation()==3,"summit promise")
+ g.close_turn(3)
+ ui.begin("law_review")
+ ui.choose(1)
+ ui.finish_chapter()
+ check(g.get_var("review_local")==1 and not "law_review" in g.occasions(),"review")
+ var strength:int=g.get_var("Chamber")
+ ui.begin("safeguards")
+ check(ui.ink.current_choices.size()==1,"civilian chain")
+ ui.choose(0)
+ ui.finish_chapter()
+ check(g.get_var("Chamber")==strength+2 and not g.get_var("guard_mandate"),"civilian escort")
+ check(g.close_turn(4) and g.save_game(slot) and g.read_save(slot)==g.s,"story replay")
+ check(g.s.news.filter(func(item): return item.contains("   ·   2050     ")).size()==12,"one dated note per month")
+ ui.board()
+ ui.start()
+ g=ui.realm
+ g.set_flag("depot",true)
+ g.shift("Authority",1)
+ g.set_flag("command",true)
+ g.shift("Authority",1)
+ check(g.authority_cap()==10 and g.trigger_decree("Port"),"earned authority")
+ g.close_turn(1)
+ ui.begin("spring")
+ check(ui.find_children("*","Label",true,false).any(func(n):return n.text=="MARCH"),"calendar appears before April")
+ check(g.close_turn(2) and g.get_var("Authority")==11,"June mandate retained")
+ check(g.save_game(slot) and g.read_save(slot)==g.s,"higher cap saves")
+ DirAccess.remove_absolute(ProjectSettings.globalize_path(slot))
+ print("Charter checks ",count," failures ",failures)
+ quit(failures)

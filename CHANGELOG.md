@@ -1,3 +1,9 @@
+# Hope for a Future • 0.3.1
+
+New campaigns use hope031.json and calibration 031. Added ten national bills, a current law register and dated replacements. Royal sponsorship draws on eight base authority, fully replenished quarterly with earned increases. Ownership transfers affect cash separately from borrowing and ordinary receipts. Calendar reports, the paper fish, ownership debate, campus visit, Mera summit and winter review connect choices to people. District reports separate residents, industry and policy. The palace interface uses serif controls, brass inlay and compact district figures with precise tooltips.
+
+The common manual details rules in sections 4 and 9. Older campaigns keep their original economic rules. The shared April family scene replaces the earlier story in all campaigns where that scene remains available.
+
 # Hope for a Future • 0.3.0
 
 New 2050 games use calibration 030 and hope030.json. Approval, delivery and activation are distinct. Immediate political reactions are previewed and recorded. Royal authority recovers by three, or four with both faiths supportive. State business now includes modular patrol equipment, a mobile harbour battery, cargo inspections and a Mera shipping agreement. Public satisfaction and faith support determine July volunteer availability. Three optional Ink conversations revisit family recordings, extreme heat and completed investments.

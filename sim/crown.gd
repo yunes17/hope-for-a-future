@@ -1,10 +1,14 @@
 extends RefCounted
-const SLOT="user://hope030.json"
+const Annals=preload("res://sim/annals.gd")
+const SLOT="user://hope031.json"
 const Economy=preload("res://sim/economy.gd")
 const Legacy=preload("res://sim/economy022.gd")
 const Development=preload("res://sim/development.gd")
 const Living=preload("res://sim/living.gd")
-var current:=Living.new()
+const Charter=preload("res://sim/charter.gd")
+var current:=Charter.new()
+var prior30:=Living.new()
+var rules30:Dictionary
 var original:=Development.new()
 var original_rules:Dictionary
 var previous:=Economy.new()
@@ -16,6 +20,7 @@ var model:RefCounted:
   if s.calibration=="022": return prior
   if s.calibration=="023": return previous
   if s.calibration=="029": return original
+  if s.calibration=="030": return prior30
   return current
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"]
 const SEASONS=["January","April","July","October","December"]
@@ -26,10 +31,11 @@ var rules:Dictionary:
   if s.calibration=="022": return old_rules
   if s.calibration=="023": return previous_rules
   if s.calibration=="029": return original_rules
+  if s.calibration=="030": return rules30
   return current_rules
 var current_rules:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/council.json"))
 var unlocks:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/unlocks.json"))
-var s: Dictionary={"politics":2,"calibration":"030","months":[],"offset":0,"pending":"","schema":2050,"king":"Sam","turn":1,"flags":{},"opinions":{"River":0,"Lantern":0,"Tomas":0,"Elin":0,"Coast":0,"Inland":0,"Chamber":0},"pools":{"Energy":4,"Authority":4,"Cash":2800000},"signed":{},"news":[],"ledger":[],"debug":false}
+var s: Dictionary={"politics":2,"calibration":"031","months":[],"offset":0,"pending":"","schema":2050,"king":"Sam","turn":1,"flags":{},"opinions":{"River":0,"Lantern":0,"Tomas":0,"Elin":0,"Coast":0,"Inland":0,"Chamber":0},"pools":{"Energy":4,"Authority":8,"Cash":2800000},"signed":{},"news":[],"ledger":[],"debug":false}
 
 var cabinet:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/cabinet.json"))
 const VISITS=[["Elena","blind_review","recused"],["Rima","apprentice_chair","joint_minutes"],["Tarin","crew_line","official_line"],["Tal","shared_desk","tal_floor","separate_record"]]
@@ -103,12 +109,43 @@ func _init()->void:
  var edits:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/updates030.json"))
  for k in edits:
   for field in edits[k]: current_rules[k][int(field)]=edits[k][field]
+ rules30=current_rules.duplicate(true)
+ for k in current.laws:
+  current_rules[k]=current.laws[k].rule
+  briefs[k]=current.laws[k].brief
  s.econ=model.initial()
 
+func charter()->bool:
+ return s.calibration=="031"
+
+func authority_cap(state:Dictionary=s)->int:
+ if state.calibration!="031": return 6
+ return 8+int(state.flags.get("depot",false))+int(state.flags.get("command",false))+int(state.flags.get("mandate_earned",false))
+
+func statute(topic:String)->String:
+ return current.statute(s.signed,topic,s.turn) if charter() else ""
+
+func volunteer_threshold()->int:
+ return 50-4*int(statute("Security")=="Guard")-3*int(statute("Liberties")=="Privacy")
+
+func occasions()->Array[String]:
+ var items:Array[String]=[]
+ if not charter() or s.turn>4 or s.pending!="": return items
+ if s.turn==1 and statute("Ownership")=="" and not (get_var("sale_hearing") or get_var("buy_hearing")): items.append("cabinet_law")
+ if get_var("Knowledge") and not (get_var("campus_walk") or get_var("campus_floor")): items.append("inauguration")
+ if s.turn==3 and (get_var("accord") or get_var("safe_return")) and not (get_var("Corridor") or get_var("summit_public") or get_var("summit_crew")): items.append("summit")
+ if s.turn==4 and not (get_var("review_public") or get_var("review_local")):
+  for k in current.laws:
+   if s.signed.get(k,4)<4:
+    items.append("law_review")
+    break
+ return items
+
 func modern()->bool:
- return s.calibration=="030"
+ return s.calibration in ["030","031"]
 
 func recovery()->int:
+ if charter(): return authority_cap()-get_var("Authority")
  if not modern(): return 2
  return 3+int(get_var("River")>0 and get_var("Lantern")>0)
 
@@ -118,7 +155,7 @@ func satisfaction()->int:
  return clampi(s.econ.confidence+regions+faith-friction("Coast","Inland")-friction("River","Lantern"),0,100)
 
 func reputation()->int:
- return get_var("crew_line")+get_var("mera")+get_var("accord")+get_var("safe_return")+get_var("Observers")-get_var("Drives")-2*get_var("Passage")
+ return get_var("summit_crew")+get_var("crew_line")+get_var("mera")+get_var("accord")+get_var("safe_return")+get_var("Observers")-get_var("Drives")-2*get_var("Passage")
 
 func delivered(k:String)->bool:
  return modern() and k in s.signed and s.turn>s.signed[k]
@@ -145,7 +182,7 @@ func karsin_response()->String:
  return "Mera requires a joint survey or protected fishing passage and diplomatic standing of 2 for summer freight cover."
 
 func development()->Dictionary:
- if s.calibration not in ["029","030"]: return {}
+ if s.calibration not in ["029","030","031"]: return {}
  return current.levels(s.signed,mini(4,s.turn))
 
 func opens(k:String)->int:
@@ -166,12 +203,15 @@ func growth_count(report:Dictionary)->int:
  return int(report.real>=20850000)+int(report.exports>=5080000)+int(report.jobs>=7750000)
 
 func growth_goal()->int:
- return 2 if s.calibration in ["029","030"] else 3
+ return 2 if s.calibration in ["029","030","031"] else 3
 
 func get_var(key:String)->int:
+ if key.begins_with("law_"):
+  var id:=key.trim_prefix("law_")
+  return int(id in current.laws and statute(briefs[id][0])==id)
  if key=="equipment_ready": return int(delivered("Drives"))
  if key=="battery_ready": return int(delivered("Battery") and not get_var("battery_used"))
- if key=="volunteers": return int(modern() and satisfaction()>=50 and get_var("River")>0 and get_var("Lantern")>0)
+ if key=="volunteers": return int(modern() and satisfaction()>=volunteer_threshold() and get_var("River")>0 and get_var("Lantern")>0)
  if key in Development.CHANNELS: return development().get(key,0)
  if cabinet.has(key): return rapport(key)
  if key=="joint_ready": return int(met("Elena") and met("Rima") and rapport("Elena")>=2 and rapport("Rima")>=2)
@@ -192,7 +232,7 @@ func set_flag(key:String,value:bool)->bool:
  return value
 
 func shift(key:String,amount:int)->int:
- if key in ["Energy","Authority"]: s.pools[key]=clampi(get_var(key)+amount,0,8 if key=="Energy" else 6)
+ if key in ["Energy","Authority"]: s.pools[key]=clampi(get_var(key)+amount,0,8 if key=="Energy" else authority_cap())
  if key in s.opinions: s.opinions[key]=clampi(get_var(key)+amount,-10,10)
  return get_var(key)
 
@@ -225,6 +265,7 @@ func division(k:String)->Dictionary:
  var hearing:=0
  if s.calibration!="022":
   extra=int(briefs[k][3])
+  if (k=="Buy" and get_var("buy_hearing")) or (k=="Sell" and get_var("sale_hearing")): extra+=1
   if k in ["Notes","Bond","Tariff","Levy"] and forecast().close<1500000 and forecast(k).close>forecast().close: rescue=4
   if get_var("committee_"+k): hearing=3
  var advocate:=sponsor(k)
@@ -276,9 +317,10 @@ func forecast(extra:String="")->Dictionary:
   if r[6]==0 or s.turn-int(plan[k])<r[6]: fees+=int(r[4])*1000
  var due:=600000 if s.turn==3 and not plan.has("Bond") else 0
  if s.turn<s.econ.first: result.net=-150000
+ result.assets=current.transfer(plan,s.turn) if charter() else 0
  result.fees=fees
  result.due=due
- result.close=get_var("Cash")+result.net+result.issue-fees-due
+ result.close=get_var("Cash")+result.net+result.issue+result.assets-fees-due
  if s.pending!="": result.close+=s.months.back()[1]
  return result
 
@@ -296,6 +338,7 @@ func revealed(k:String)->bool:
  if s.turn<gate.get("start",1): return false
  if gate.has("completed"):
   if not s.signed.has(gate.completed) or s.ledger.size()<s.signed[gate.completed]+gate.quarters-1: return false
+ if k=="Audit" and statute("Liberties")=="Open": return true
  if gate.has("any"):
   for flag in gate["any"]:
    if get_var(flag): return true
@@ -318,11 +361,16 @@ func blocked(k:String)->String:
  if s.turn>r[7]: return "The deadline has passed."
  if r.size()>10 and r[10]!="" and not s.signed.has(r[10]): return "First enact "+rules[r[10]][0]+"."
  if not revealed(k): return "This proposal is not yet available."
+ if k in current.laws:
+  var topic:String=briefs[k][0]
+  var active_law:=statute(topic)
+  if active_law!="" and s.signed[active_law]==s.turn: return "A law on this subject passed this quarter. Reconsider it next quarter."
+  if topic=="Security" and get_var("security_set"): return "The Speaker has already assigned protection for the vote."
  if k=="Corridor" and reputation()<2: return "Mera requires standing 2. Invite independent inspectors under Royal decrees → Diplomacy."
  if r.size()>11:
   var count:int=division(k).total
   if count<r[11]: return "%d votes secured. Find %d more for this bill."%[count,106-count]
- if get_var("Authority")<r[5]: return "Insufficient authority. Next quarter restores %d, capped at six."%recovery()
+ if get_var("Authority")<r[5]: return "Insufficient authority. Next quarter restores %d, capped at %d."%[recovery(),authority_cap()]
  var after:int=forecast(k).close
  if after<1500000 and after<forecast().close: return "This would deepen a reserve shortfall. Raise cash or defer."
  return ""
@@ -371,7 +419,7 @@ func run_months(expected:int,answer:String="")->bool:
  var start:int=2800000 if s.ledger.is_empty() else s.ledger.back()[3]
  while s.months.size()+s.offset<s.turn*3:
   var m:int=s.months.size()+s.offset+1
-  var cost:int=-(Legacy.installment(f.net,m) if s.calibration=="022" else Economy.installment(f.net,m))-(f.issue if m%3==0 else 0)+(f.fees+f.due if m%3==0 else 0)
+  var cost:int=-(Legacy.installment(f.net,m) if s.calibration=="022" else Economy.installment(f.net,m))-(f.issue+f.assets if m%3==0 else 0)+(f.fees+f.due if m%3==0 else 0)
   if m==7 and s.calibration!="022" and not (get_var("Passage") or get_var("accord") or get_var("standstill")):
    set_flag("standstill",true)
    shift("Coast",-2)
@@ -387,6 +435,7 @@ func run_months(expected:int,answer:String="")->bool:
    s.news.push_front(MONTHS[m-1]+"   /   Rolling cuts cost Tal one vote.")
   s.pools.Cash-=cost
   s.months.append([m,cost,s.pools.Cash,before,supply,demand,get_var("Energy")])
+  if charter(): s.news.push_front(MONTHS[m-1]+"   ·   2050     "+Annals.entry(self,m,shortage>0))
   if m in [1,7]:
    s.pending="february" if m==1 else "august"
    return true
@@ -407,6 +456,7 @@ func run_months(expected:int,answer:String="")->bool:
    s.news.push_front("June   /   The tutors go home. Rima releases three deputies from their pledge.")
   else: s.news.push_front("June   /   Training funded. Rima retains all three yard votes.")
  if s.turn==2 and get_var("command") and get_var("Port"):
+  if charter(): set_flag("mandate_earned",true)
   shift("Authority",1)
   s.news.push_front("June   /   Port release strengthens the royal mandate.")
  if f.close<1500000:
@@ -418,7 +468,7 @@ func run_months(expected:int,answer:String="")->bool:
   s.news.push_front(headlines.ward)
  if get_var("Grid") and s.turn==s.signed.Grid+1: s.news.push_front(headlines.repair)
  if s.turn==3: s.news.push_front(headlines.divide if abs(get_var("River")-get_var("Lantern"))>1 else headlines.united)
- if s.calibration in ["029","030"]:
+ if s.calibration in ["029","030","031"]:
   for k in current.projects:
    if k in s.signed and opens(k)==s.turn+1:
     s.news.push_front(SEASONS[s.turn]+"   /   "+current.projects[k].opening)
@@ -426,7 +476,7 @@ func run_months(expected:int,answer:String="")->bool:
   if s.signed.get("Drives")==s.turn: s.news.push_front(SEASONS[s.turn]+"   /   Cavo returns two patrol boats to service. The engineer who used to swap the motor between them finally gets a weekend off.")
   if s.signed.get("Battery")==s.turn: s.news.push_front(SEASONS[s.turn]+"   /   The mobile battery passes its ramp test. The dispatcher keeps a socket free for the medicine lockers.")
  s.turn+=1
- s.pools.Authority=mini(6,s.pools.Authority+recovery())
+ s.pools.Authority=mini(authority_cap(),s.pools.Authority+recovery())
  return true
 
 func close_turn(expected:int)->bool:
@@ -565,11 +615,14 @@ func read_save(path:String)->Dictionary:
   if not v.get(k) is Array: return {}
  if not v.get("turn") is float or v.turn!=floor(v.turn) or v.turn<1 or v.turn>5 or v.ledger.size()!=v.turn-1: return {}
  v.calibration=v.get("calibration","022" if v.has("econ") else "023")
- if not v.calibration in ["022","023","029","030"]: return {}
+ if not v.calibration in ["022","023","029","030","031"]: return {}
  var archived:bool=v.calibration=="022"
  var tables:Dictionary=old_rules if archived else current_rules
  var engine:RefCounted=current
  if archived: engine=prior
+ if v.calibration=="030":
+  engine=prior30
+  tables=rules30
  if v.calibration=="029":
   engine=original
   tables=original_rules
@@ -606,7 +659,17 @@ func read_save(path:String)->Dictionary:
  for k in v.signed:
   if not tables.has(k) or not v.signed[k] is float or v.signed[k]<1 or v.signed[k]>mini(v.turn,tables[k][7]) or v.signed[k]!=floor(v.signed[k]): return {}
   v.signed[k]=int(v.signed[k])
- if v.calibration=="030":
+ if v.calibration=="031":
+  var changed:Dictionary={}
+  for k in v.signed:
+   if k not in current.laws: continue
+   var stamp:String=briefs[k][0]+str(v.signed[k])
+   if stamp in changed: return {}
+   changed[stamp]=true
+  if v.flags.get("mandate_earned",false) and (not v.flags.get("command",false) or v.turn<3 or not v.signed.has("Port")): return {}
+  for pair in [["sale_hearing","buy_hearing"],["summit_public","summit_crew"],["campus_walk","campus_floor"],["review_public","review_local"]]:
+   if v.flags.get(pair[0],false) and v.flags.get(pair[1],false): return {}
+ if v.calibration in ["030","031"]:
   for group in [["school_visit","quiet_day"],["shared_call","shared_note"],["joint_route","estate_bus","quay_bus"]]:
    var taken:=0
    for key in group: taken+=int(v.flags.get(key,false))
@@ -616,7 +679,7 @@ func read_save(path:String)->Dictionary:
   if v.signed.has("Corridor"):
    var safe:bool=v.flags.get("safe_return",false)
    var joint:bool=v.flags.get("accord",false)
-   var rep:=int(v.flags.get("crew_line",false))+int(v.flags.get("mera",false))+int(joint)+int(safe)+int(v.signed.has("Observers"))-int(v.signed.has("Drives"))
+   var rep:=int(v.flags.get("summit_crew",false))+int(v.flags.get("crew_line",false))+int(v.flags.get("mera",false))+int(joint)+int(safe)+int(v.signed.has("Observers"))-int(v.signed.has("Drives"))
    if v.signed.Corridor!=3 or not (safe or joint) or rep<2 or v.signed.has("Passage"): return {}
  if v.signed.has("Lab") and (not v.signed.has("University") or v.signed.Lab<v.signed.University+tables.University[6]): return {}
  if v.signed.has("Stores") and (not v.signed.has("Passage") or v.signed.Stores!=4): return {}
@@ -632,7 +695,7 @@ func read_save(path:String)->Dictionary:
   if row[0]!=cash: return {}
   for i in 4: row[i]=int(row[i])
   cash=int(row[3])
- if v.pools.Energy<0 or v.pools.Energy>8 or v.pools.Authority<0 or v.pools.Authority>6: return {}
+ if v.pools.Energy<0 or v.pools.Energy>8 or v.pools.Authority<0 or v.pools.Authority>authority_cap(v): return {}
  var running:int=2800000 if v.offset==0 else v.ledger[floori(float(v.offset)/3.0)-1][3]
  for i in v.months.size():
   var row=v.months[i]
@@ -675,6 +738,7 @@ func read_save(path:String)->Dictionary:
    var due:=600000 if q==3 and not Economy.active(v.signed,"Bond",q) else 0
    if fees!=entry[1] or due!=entry[2]: return {}
    expected+=fees+due-budget.issue
+   if v.calibration=="031": expected-=current.transfer(v.signed,q)
    var report:Dictionary=engine.settle(econ,v.signed,q,due,fees)
    if entry[3]-entry[0]!=report.cash_change: return {}
   if row[1]!=expected: return {}
@@ -684,7 +748,7 @@ func read_save(path:String)->Dictionary:
 
 ## Conditional projection. Never invent future audiences or emergency draws.
 func winter_plan(extra:String="")->Dictionary:
- if s.calibration not in ["029","030"] or s.pending!="" or s.turn>4: return {}
+ if s.calibration not in ["029","030","031"] or s.pending!="" or s.turn>4: return {}
  var copy=get_script().new()
  copy.s=s.duplicate(true)
  if extra!="" and not copy.trigger_decree(extra): return {}

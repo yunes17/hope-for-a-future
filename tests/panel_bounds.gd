@@ -28,6 +28,13 @@ func go()->void:
  for town in ui.realm.districts:
   ui.district(town)
   await bounds(town)
+  for tab in ["Residents","Industry","Laws & orders"]:
+   ui.district(town,tab)
+   await bounds(town+tab)
+ ui.statutes()
+ await bounds("law register")
+ ui.dossier("Buy",true)
+ await bounds("ownership")
  ui.works_view()
  await bounds("works")
  ui.dossier("University",true)

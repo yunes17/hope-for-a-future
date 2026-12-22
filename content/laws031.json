@@ -1,0 +1,285 @@
+{
+  "Sell": {
+    "rule": [
+      "Privatise the national charging network",
+      "Cavo",
+      "The state and the operator each own half the network. Selling the public stake raises cash but ends public control of tariffs.",
+      "Receive 120M per half sold, less a 10M legal fee. Transport orders and capacity rise 2%. Rural users lose public pricing protection.",
+      10,
+      3,
+      1,
+      4,
+      {
+        "Coast": 2,
+        "Inland": -1
+      },
+      "The operator opens commercial bookings. Inland mayors challenge the new rates.",
+      "",
+      106
+    ],
+    "brief": [
+      "Ownership",
+      "The ferry operator has a waiting list for chargers. The private partner will pay for an expansion if it can set commercial rates.",
+      "The current arrangement continues. Only one change per subject is allowed each quarter. A later replacement requires a new vote.",
+      2,
+      "Committee delegates"
+    ],
+    "boost": {
+      "Transport": 2
+    }
+  },
+  "Buy": {
+    "rule": [
+      "Nationalise the charging network",
+      "Cavo",
+      "Purchasing the private stake would put the network on one public tariff. The state takes on the operating risk.",
+      "Pay 120M per half acquired plus a 10M legal fee. Energy orders and capacity rise 3%. Commercial operators lose priority.",
+      10,
+      3,
+      1,
+      4,
+      {
+        "Inland": 2,
+        "Coast": -1
+      },
+      "An ambulance in Daran plugs in with its ordinary fleet card for the first time.",
+      "",
+      106
+    ],
+    "brief": [
+      "Ownership",
+      "A Daran ambulance crew drives past three private chargers. Their district contract works at none of them.",
+      "The current arrangement continues. Only one change per subject is allowed each quarter. A later replacement requires a new vote.",
+      2,
+      "Committee delegates"
+    ],
+    "boost": {
+      "Energy": 3
+    }
+  },
+  "Tuition": {
+    "rule": [
+      "Guarantee tuition-free technical college",
+      "Daran",
+      "Existing colleges can waive tuition for all residents if the state replaces the fees.",
+      "Public services orders and capacity rise 1%. A broader intake costs more than employer-led training.",
+      65,
+      2,
+      1,
+      4,
+      {
+        "Inland": 2,
+        "Chamber": -1
+      },
+      "Daran cancels its deposit deadline. The admissions desk stays open until midnight.",
+      "",
+      106
+    ],
+    "brief": [
+      "Education",
+      "Rima puts a withdrawal form beside a student’s exam results. “Top of the year. She needs the deposit back by Friday.”",
+      "The current arrangement continues. Only one change per subject is allowed each quarter. A later replacement requires a new vote.",
+      2,
+      "Committee delegates"
+    ],
+    "boost": {
+      "Public services": 1
+    }
+  },
+  "Dual": {
+    "rule": [
+      "Adopt paid industry placements",
+      "Venn",
+      "Employers would set part of the national qualification. The existing apprenticeship stipend remains separate.",
+      "Manufacturing orders and capacity rise 1%. Rural students have fewer placements nearby.",
+      35,
+      2,
+      1,
+      4,
+      {
+        "Chamber": 1,
+        "Inland": -1
+      },
+      "Workshop supervisors join the national examination board.",
+      "",
+      106
+    ],
+    "brief": [
+      "Education",
+      "A workshop can train a class on its night shift. Students with children would have to find care after six.",
+      "The current arrangement continues. Only one change per subject is allowed each quarter. A later replacement requires a new vote.",
+      2,
+      "Committee delegates"
+    ],
+    "boost": {
+      "Manufacturing": 1
+    }
+  },
+  "Visas": {
+    "rule": [
+      "Recognise foreign professional licences",
+      "Venn",
+      "A national equivalence test would let overseas specialists work in regulated jobs.",
+      "Technology orders and capacity rise 4%. New arrivals compete for housing near the port. Census population remains fixed.",
+      35,
+      2,
+      1,
+      4,
+      {
+        "Coast": 1,
+        "Inland": -1
+      },
+      "The first overseas engineers receive appointments with the licensing board.",
+      "",
+      106
+    ],
+    "brief": [
+      "Migration",
+      "A woman who designed two tidal plants is delivering groceries. Her engineering licence has been awaiting recognition for eleven months.",
+      "The current arrangement continues. Only one change per subject is allowed each quarter. A later replacement requires a new vote.",
+      2,
+      "Committee delegates"
+    ],
+    "boost": {
+      "Technology": 4
+    }
+  },
+  "Return": {
+    "rule": [
+      "Fund voluntary return and resettlement",
+      "Daran",
+      "A rural settlement grant and a single enrolment service could reopen farms. Coastal employers want the same assistance.",
+      "Agricultural orders and capacity rise 2%. Grants go inland. Census population remains fixed.",
+      45,
+      2,
+      1,
+      4,
+      {
+        "Inland": 2,
+        "Coast": -1
+      },
+      "The first returning families register children at the village school.",
+      "",
+      106
+    ],
+    "brief": [
+      "Migration",
+      "A family in Mera will return to its orchard if the children can transfer their school credits.",
+      "The current arrangement continues. Only one change per subject is allowed each quarter. A later replacement requires a new vote.",
+      2,
+      "Committee delegates"
+    ],
+    "boost": {
+      "Agriculture": 2
+    }
+  },
+  "Civil": {
+    "rule": [
+      "Place Assembly protection under civilian command",
+      "Lyr",
+      "A permanent civilian detail would give deputies a safe way in without giving a general the chamber keys.",
+      "A civilian escort earns two more votes at the October security hearing. Exclusive military control is barred while this law stands. Decide before the hearing.",
+      45,
+      2,
+      1,
+      4,
+      {
+        "Chamber": 1,
+        "Tomas": 1
+      },
+      "The Speaker appoints a civilian protection director.",
+      "",
+      106
+    ],
+    "brief": [
+      "Security",
+      "The Speaker keeps receiving pictures of deputies’ front doors. She wants an escort service that answers to her office.",
+      "The current arrangement continues. Only one change per subject is allowed each quarter. A later replacement requires a new vote.",
+      2,
+      "Committee delegates"
+    ],
+    "boost": {}
+  },
+  "Guard": {
+    "rule": [
+      "Establish a joint emergency command",
+      "Lyr",
+      "Shared dispatch frees local teams, but civil groups fear the guard will keep access to their files.",
+      "Shared dispatch lowers the volunteer threshold by 4. The October hearing still decides who controls the Assembly. Sole military access risks a coup.",
+      25,
+      2,
+      1,
+      4,
+      {
+        "Chamber": 2,
+        "River": -1
+      },
+      "The guard links its dispatch desk to the city emergency service.",
+      "",
+      106
+    ],
+    "brief": [
+      "Security",
+      "A flood closed three streets last week. Police and guard vehicles waited on opposite sides for separate instructions.",
+      "The current arrangement continues. Only one change per subject is allowed each quarter. A later replacement requires a new vote.",
+      2,
+      "Committee delegates"
+    ],
+    "boost": {}
+  },
+  "Privacy": {
+    "rule": [
+      "Require warrants for location records",
+      "Lyr",
+      "The justice minister proposes independent approval before officials can obtain a resident’s location history.",
+      "The volunteer threshold falls by 3. The courts need extra staff and police lose immediate access.",
+      22,
+      2,
+      1,
+      4,
+      {
+        "River": 1,
+        "Lantern": 1,
+        "Chamber": -1
+      },
+      "The courts open an emergency warrant desk. Both faith councils resume recruiting drivers.",
+      "",
+      106
+    ],
+    "brief": [
+      "Liberties",
+      "Two families stopped using a cooling centre after their travel records appeared in a landlord’s screening report.",
+      "The current arrangement continues. Only one change per subject is allowed each quarter. A later replacement requires a new vote.",
+      2,
+      "Committee delegates"
+    ],
+    "boost": {}
+  },
+  "Open": {
+    "rule": [
+      "Guarantee access to public contracts",
+      "Lyr",
+      "Publish government contracts by default with personal details removed. The palace loses its exemption.",
+      "The public register supplies evidence for the manifest audit. It cannot undo a previous audit or change the freight hearing.",
+      18,
+      2,
+      1,
+      4,
+      {
+        "Chamber": 2,
+        "Tomas": -1
+      },
+      "The household procurement portal opens to the public.",
+      "",
+      106
+    ],
+    "brief": [
+      "Liberties",
+      "A reporter has waited six months for a list of companies supplying the palace. A court appeal would take another year.",
+      "The current arrangement continues. Only one change per subject is allowed each quarter. A later replacement requires a new vote.",
+      2,
+      "Committee delegates"
+    ],
+    "boost": {}
+  }
+}

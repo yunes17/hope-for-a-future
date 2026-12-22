@@ -21,6 +21,8 @@ You are resuming an existing, playable Godot project. The king of Varenna has ju
 - Keep a medium-depth economy. Prefer a complete causal chain to a new metric. Preserve peaceful alternatives, victory, defeat, prosperity, crash, civil war, coup and constitutional outcomes. Preserve parallel consequences. December is the current boundary. Do not promise playable future years.
 - Maintain the navy and brass style, consistent typography, scrollable reading areas and reachable controls. The map opens reports. Preserve the earlier visual and writing feedback when changing layouts.
 
+New 031 games start with eight authority and refill to their earned cap. Do not carry an older version’s partial recovery into a new reign. Distinguish a signed law from a currently active law. Read manual section 4 before changing sponsorship, one-time transfers or replacing a statute. Keep the Queen’s personal reminders authentic. The paper fish is the April family scene.
+
 ## Small-change rule
 
 Before adding a variable, screen or mechanic, name the decision it improves, where players learn about it, what changes, when it resolves and how it is tested. If existing facts suffice, derive the result. For an unclear choice try changing sequence, writing or presentation first. No new dependencies, schema or simulation layers without a demonstrated need.

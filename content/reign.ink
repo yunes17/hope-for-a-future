@@ -409,14 +409,18 @@ Rima has come back with an envelope addressed to you in sixteen different hands.
 
 === safeguards ===
 As the autumn session opens, the Speaker phones from the Assembly. Several deputies have been threatened on their way to work. Two are considering staying home.
-General Varo, the commander of the national guard, wants sole control of access to the chamber until the result is announced. The two deputies say they’ll attend if he gets it.
-“I served with Varo,” your uncle Tomas says. “He’ll keep the door safe. I’m less sure he’ll give the keys back if Tal loses.”
-Elin puts the Speaker on the other line. “She’s offered parliamentary escorts. The two deputies still aren’t happy about it, but the chamber would keep its own keys.”
+{GetVar("law_Civil") > 0:Under the new civilian protection law, the Speaker alone controls entry. The two deputies will attend with a trained escort.|General Varo, the commander of the national guard, wants sole control of access to the chamber until the result is announced. The two deputies say they’ll attend if he gets it.}
+{GetVar("law_Civil") == 0:“I served with Varo,” your uncle Tomas says. “He’ll keep the door safe. I’m less sure he’ll give the keys back if Tal loses.”}
+Elin puts the Speaker on the other line. “She’s offered parliamentary escorts. The chamber would keep its own keys.”
 + [Keep the Speaker in charge. Offer parliamentary escorts.]
     ~ SetFlag("security_set",true)
+    { GetVar("law_Civil") > 0:
+        ~ Shift("Chamber",2)
+        Two deputies confirm their attendance.
+    }
     “I’ll go in with the first group,” Tomas says. “Some of those people have known me since I had hair.”
     -> END
-+ [Give Varo sole command. Gain two votes and risk a coup if Tal loses.]
++ {GetVar("law_Civil") == 0} [Give Varo sole command. Gain two votes and risk a coup if Tal loses.]
     ~ SetFlag("security_set",true)
     ~ SetFlag("guard_mandate",true)
     ~ Shift("Chamber",2)
@@ -674,32 +678,30 @@ He sets a plate down again. “There’s a question about the yard. Finance and 
     -> END
 
 === kitchen_table ===
-Elin has commandeered the kitchen table. A watermark floats over a video of your mother in the garden. She’s laughing so hard she can barely finish the sentence.
-“Someone’s selling a subscription,” Elin says. “You put in a birthday and she calls your child by name. Listen.”
-The woman on the screen pronounces your name perfectly. She even does the little whistle on the s.
-“First time I saw it I watched the whole thing. Then I paid for another one. I wanted to see if she’d say my name too.”
-+ [“Did she?”]
-    “Yes. I wish I’d saved it. Isn’t that awful?”
-    “Show me where you found it.”
-    She slides the screen across the table. The search box still says Mum.
-    -> recording_rights
-+ [“I still dial her when I’m driving home.”]
-    “Do you wait for the message?”
-    “Sometimes.”
-    “I recorded that for her. She kept saying goodbye before the tone.”
-    -> recording_rights
+Someone has put your mother’s gardening shoes on the kitchen table. There’s a tiny paper fish sticking out of the left one.
+Elin is bent over a cardboard box with her hair tied up in a tea towel. “Before you ask, I’ve been looking for her spare greenhouse key since six.”
+“She kept it in the freezer.”
+Elin opens the freezer. The key is sitting in an ice tray beside the peas.
++ [“She said it was the one place neither of us ever looked.”]
+    “That was after you tried to grow tomatoes in December.”
+    “They grew.”
+    “You served six people one tomato.”
+    -> paper_fish
++ [“I came down here to tell her the roses were out.”]
+    Elin closes the freezer very gently. “I still save her a seat on the tram. I put my bag there until we’ve passed her stop.”
+    For a little while you sit together on the edge of the kitchen table.
+    -> paper_fish
 
-=== recording_rights ===
-“The platform took it down this morning,” Elin says. “They’ve asked if we’ll give the public archive a real recording. Something people can check.”
-{GetVar("kept_voice") > 0:“The bins?” you ask. “Absolutely not. That one’s ours.”}
-She finds a clip from a school visit. Your mother is halfway through explaining how a tidal turbine works when a boy asks her if fish ever get dizzy.
-“This one would do. We can leave it with the archivist, or I can introduce it at the school in October. I’d like you there if you can make it.”
-+ [“Let’s go together. You tell them about the fish.”]
+=== paper_fish ===
+You ease the fish out of the shoe. A child has written a question along its belly. Do the fish get dizzy when the tide turns the turbines?
+“Mum promised she’d go back to the island school with an answer,” Elin says. “They wrote to me yesterday. I drafted a very official reply, and then I thought, I could just go.”
+She sets the fish between your cups. “Will you come with me in October? We could ask the marine station to join the class.”
++ [“Let’s do it. You get the scientists. I’ll bring the fish.”]
     ~ SetFlag("school_visit",true)
     ~ Shift("Elin",1)
-    “I’m going to have to look up the answer first.”
+    “Put it somewhere safe.” She opens the freezer for you.
     -> END
-+ [“Let the archivist release it. Can we keep October for ourselves?”]
++ [“Let the scientists take the class. I’d like a day with just you.”]
     ~ SetFlag("quiet_day",true)
     ~ Shift("Elin",1)
     “I know a place with no reception. It’s the laundry downstairs.”
@@ -718,7 +720,7 @@ A housing officer from Venn is still on the video wall. “It’s thirty-four de
 
 === heat_terms ===
 The council has a single overnight crew to spare. Dispatching it to one region means a longer wait in the other.
-{GetVar("volunteers") > 0:Both congregations offer a second crew. Enough residents have signed up to keep both routes open. Two undecided deputies will back Tal if the routes run together.|The volunteer rota still has gaps. A joint route needs positive support from both faiths and public satisfaction of at least 50.}
+{GetVar("volunteers") > 0:Both congregations offer a second crew. Enough residents have signed up to keep both routes open. Two undecided deputies will back Tal if the routes run together.|The volunteer rota still has gaps. A joint route needs positive support from both faiths and enough public support. The briefing gives the exact threshold.}
 + {GetVar("volunteers") > 0} [Run both routes. Gain two votes and one point in each region.]
     ~ SetFlag("joint_route",true)
     ~ Shift("Chamber",2)
@@ -767,4 +769,73 @@ The council has a single overnight crew to spare. Dispatching it to one region m
     ~ Shift("Elin",1)
     “Dear…” you begin.
     “There,” Elin says.
+    -> END
+
+=== cabinet_law ===
+Iven Tal, your prime minister, has brought the transport minister and a map of every public charging point in Varenna. Half the lights on it are grey.
+“Broken?” you ask.
+“Private,” he says. “We own half the network. A district ambulance has to carry three different accounts to cross the country.”
+The minister touches one of the grey dots. “My father runs that station. He mortgaged the house to put in two fast bays. He’d quite like to know if he’s about to lose his customers.”
++ [“What would it take to buy the other half?”]
+    ~ SetFlag("buy_hearing",true)
+    “A hundred and twenty million, plus ten for the transfer. We could make one public card work everywhere.”
+    Tal closes the map. “I’ll bring the inland delegation into the room. One of them will back the purchase. You still have to put the bill to the Assembly.”
+    -> END
++ [“What would the operator pay for our shares?”]
+    ~ SetFlag("sale_hearing",true)
+    “A hundred and twenty million. Ten goes to the transfer. The company takes on expansion, but we give up the right to set its prices.”
+    “I’ll ask the port delegation to attend,” Tal says. “That’s one extra voice for the sale if you propose it.”
+    -> END
+
+=== inauguration ===
+At Daran Technical University the student who’s meant to cut the ribbon has a sleeping baby strapped to her chest. The dean is whispering instructions into a microphone that is very much on.
+“Can you hold this?” she asks you.
+For one alarming second you think she means the baby. She hands you a pair of scissors.
+{GetVar("law_Tuition") > 0:“Last year my deposit was more than two months’ rent,” she says. “This year I bought a laptop.”}
+{GetVar("law_Dual") > 0:“My placement starts at six. The nursery opens at seven. Could you mention that when you talk to the dean?”}
++ [“Would you like to show us the campus before the speeches?”]
+    ~ SetFlag("campus_walk",true)
+    ~ Shift("Inland",1)
+    She takes you straight to the broken lift. The dean spends the rest of the tour on the phone to the contractor.
+    -> END
++ [“Take my place at the lectern. I’ll keep an eye on the time.”]
+    ~ SetFlag("campus_floor",true)
+    ~ Shift("Chamber",1)
+    “You have four minutes,” you tell her. She takes eleven. A deputy from the south stays behind to ask for a copy of her speech.
+    -> END
+
+=== summit ===
+The island delegation has patched a fishing boat into the summit by satellite. The deck rolls gently behind its captain. A mug slides out of view.
+Tarin Vale, your foreign minister, leans across. “He’s the one whose logbook Karsin took. He wanted to come ashore, but he’d lose a day’s catch.”
+The chair from Mera asks who will certify the cargo if the two countries disagree. The captain holds up an empty hand. “They’ve still got my book.”
++ [“Give a crew representative a seat on the inspections panel.”]
+    ~ SetFlag("summit_crew",true)
+    ~ Shift("Coast",1)
+    Tarin writes the amendment. “That gives us another point with Mera. The cargo agreement itself still needs a vote.”
+    The captain ducks below the camera and comes back with his mug.
+    -> END
++ [“Publish every disputed inspection for the Assembly to review.”]
+    ~ SetFlag("summit_public",true)
+    ~ Shift("Chamber",1)
+    The chair agrees to a public register. A deputy beside you puts down her phone. “Tell Tal he can count on me.”
+    -> END
+
+=== law_review ===
+The clerk brings the first letters about the laws you sponsored. Several came through the same district office, bundled into a single file.
+{GetVar("law_Sell") > 0:An ambulance driver sends a picture of three charging receipts for one trip. “Which one goes on my expenses?”}
+{GetVar("law_Buy") > 0:A night driver sends a picture of the national charging card. “I got to throw out the other three.”}
+{GetVar("law_Visas") > 0:A newly recognised engineer has attached a photograph of her first payslip and a rental application marked unsuccessful.}
+{GetVar("law_Return") > 0:A teacher asks for two more desks. A family has come home after nine years in Mera.}
+{GetVar("law_Privacy") > 0:A volunteer writes that she’s driving the night bus again. She can finally keep her home address off the shared roster.}
+{GetVar("law_Open") > 0:A local paper has started printing the names of winning bidders next to its council reports.}
+“We can take their evidence in public,” says Tal. “Or I can send the committee to the districts. If you want to replace a law, there’s still time for a winter vote.”
++ [“Let the witnesses question the ministers here.”]
+    ~ SetFlag("review_public",true)
+    ~ Shift("Chamber",1)
+    The clerk moves the microphones to the visitors’ side of the table.
+    -> END
++ [“Go to the inland districts. Pay the witnesses for their time out of my travel allowance.”]
+    ~ SetFlag("review_local",true)
+    ~ Shift("Inland",1)
+    The clerk crosses the royal motorcade off the booking and reserves twelve seats on the morning train.
     -> END

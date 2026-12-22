@@ -24,13 +24,13 @@ func talk(k:String,first:int,last:int)->void:
 func run()->void:
  var slot:="user://living_test_%d.json"%OS.get_process_id()
  var g=Crown.new()
- check(g.modern() and g.recovery()==3 and g.satisfaction()==48,"start")
+ check(g.modern() and g.recovery()==0 and g.satisfaction()==48,"start")
  check(g.trigger_decree("Foundry") and g.get_var("Inland")==1 and g.get_var("Engineering")==0,"support before production")
  check(not g.trigger_decree("Foundry") and g.get_var("Inland")==1,"no repetition")
- check(g.trigger_decree("Halls") and g.recovery()==4 and g.satisfaction()==53,"absolute faith support")
+ check(g.trigger_decree("Halls") and g.recovery()==2 and g.satisfaction()==53,"absolute faith support")
  check(g.trigger_decree("Battery") and not g.get_var("battery_ready"),"waiting")
- check(g.close_turn(1) and g.get_var("Authority")==5 and g.get_var("battery_ready"),"recovery and delivery")
- check(g.close_turn(2) and g.get_var("Engineering")==2 and g.get_var("Authority")==6,"completion and cap")
+ check(g.close_turn(1) and g.get_var("Authority")==8 and g.get_var("battery_ready"),"recovery and delivery")
+ check(g.close_turn(2) and g.get_var("Engineering")==2 and g.get_var("Authority")==8,"completion and cap")
  g=Crown.new()
  check(not g.revealed("Observers") and not g.revealed("Corridor"),"no premature deal")
  for k in ["Notes","Drives","Battery","Fuel","Bond"]:
@@ -117,6 +117,7 @@ func run()->void:
  check(g.save_game(slot) and g.read_save(slot)==g.s,"war replay")
  g=Crown.new()
  g.s.calibration="029"
+ g.s.pools.Authority=4
  check(g.recovery()==2 and not g.revealed("Battery"),"prior rules")
  check(g.trigger_decree("Foundry") and g.get_var("Inland")==0,"prior approval")
  check(g.close_turn(1) and g.save_game(slot) and g.read_save(slot)==g.s,"prior replay")

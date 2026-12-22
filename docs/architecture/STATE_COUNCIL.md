@@ -30,7 +30,7 @@ The military layer represents the ability to sustain one disputed shipping lane.
 Combine domestic, external and constitutional results so that a foreign victory can coincide with a fallen government. Each reads closing accounts and recorded choices, without random rolls.
 
 - An economic crash needs both cash below 900M and Q4 real output below 19,500M. An armed split plus that crash and fewer than 106 deputies escalates to civil war. A reserve breach alone is insufficient.
-- Economic powerhouse requires a peaceful year without Passage, at least 106 votes, 1,500M cash and any two of the following in 029 and 030 (all three in 023) — Q4 real output of 20,850M, exports of 5,080M and 7,750,000 jobs. Treasury shows progress. These are game balance thresholds, not real-world forecasts.
+- Economic powerhouse requires a peaceful year without Passage, at least 106 votes, 1,500M cash and any two of the following in 029, 030 and 031 (all three in 023) — Q4 real output of 20,850M, exports of 5,080M and 7,750,000 jobs. Treasury shows progress. These are game balance thresholds, not real-world forecasts.
 - The external result records the accord, standstill, victory, defeat or ceasefire. The constitutional result separately checks for a military coup, confidence loss or survival. Elin’s message remains available in every ending.
 
 ## Maintenance

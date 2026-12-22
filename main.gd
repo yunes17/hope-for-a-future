@@ -4,9 +4,9 @@ const Prologue=preload("res://sim/prologue.gd")
 const BODY=preload("res://assets/body.ttf")
 const TITLE=preload("res://assets/title.ttf")
 const ART=preload("res://assets/palace.png")
-const BG="0c1925"
-const PANEL="152a3a"
-const GOLD="eac487"
+const BG="0b1424"
+const PANEL="16283e"
+const GOLD="e8c587"
 const WHITE="f8f3e7"
 const MUTED="abc1cf"
 const GREEN="92d7bf"
@@ -30,7 +30,13 @@ func _ready():
 func style(color,pad=14):
  var s=StyleBoxFlat.new()
  s.bg_color=Color(color)
- s.set_corner_radius_all(5)
+ s.set_corner_radius_all(3)
+ if pad>0:
+  s.set_border_width_all(1)
+  s.border_color=Color("95774d" if color==GOLD else "46516a")
+  if pad==18:
+   s.border_width_left=3
+   s.border_color=Color("8a734f")
  s.set_content_margin_all(pad)
  return s
 
@@ -65,7 +71,7 @@ func line(parent,s,sz=19,c=WHITE,serif=false):
  n.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
  n.add_theme_color_override("font_color",Color(c))
  n.add_theme_font_size_override("font_size",sz)
- if serif: n.add_theme_font_override("font",TITLE)
+ if serif or sz>=23: n.add_theme_font_override("font",TITLE)
  parent.add_child(n)
  return n
 
@@ -81,6 +87,8 @@ func card(parent):
 func btn(parent,s,fn,primary=false,selected=false):
  var n=Button.new()
  n.text=s
+ n.add_theme_font_override("font",TITLE)
+ n.add_theme_font_size_override("font_size",22)
  n.alignment=HORIZONTAL_ALIGNMENT_LEFT
  n.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
  n.custom_minimum_size.y=48
@@ -195,7 +203,7 @@ func save_slot():
  desk()
 
 func money(n):
- return "%.1fM"%(float(n)/1000.0)
+ return String.num(float(n)/1000.0,3).trim_suffix(".0")+"M"
 
 func desk():
  clear()

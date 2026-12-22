@@ -21,7 +21,7 @@ func run():
      ink.choose_choice_index(i)
     ink.continue_story_maximally()
     expect(ink.current_choices.size()==2,"ward option")
-    expect(g.get_var("Authority")==4+int(job==1)+int(motive==1),"authority")
+    expect(g.get_var("Authority")==8+int(job==1)+int(motive==1),"authority")
     expect(g.get_var("Energy")==4+2*int(job==0),"energy")
     expect(g.get_var("Chamber")==int(job==2),"accountant")
     expect(g.get_var("Elin")==[2,-1,1][tie]+int(motive==2)+2,"family")

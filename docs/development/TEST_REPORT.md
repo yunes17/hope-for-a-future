@@ -1,4 +1,4 @@
-# Release verification · 0.3.0
+# Release verification · 0.3.1
 
 The test environment is Linux with Godot 4.8 standard, headless. This is a point-in-time report. Rerun [the test plan](TEST_PLAN.md) for a changed checkout.
 
@@ -31,3 +31,9 @@ The focused living suite contains 71 checks. It exercises early approval and del
 The existing state council suite independently plays the three prosperity paths and checks major failure states. Passing these selected routes does not estimate average difficulty for new players.
 
 The final Bash run passed all suites with no logged warnings or errors. Godot 4.8 headless reported 1,321 campaign checks, 27 backgrounds, 1,016 economic checks, 548 recovery checks, 75 family checks, 205 council checks, 151 briefing checks, 109 cabinet checks, 271 button checks, 23 dispatch checks, 78 development checks, 71 living kingdom checks and a successful audit of 29 policies. The historical suites passed as well. PowerShell and rendered Windows UI were not tested.
+
+## 0.3.1 evidence
+
+The 0.3.0 baseline and the revised Bash runner passed under Godot 4.8 standard on Linux. Coverage includes the 27 starting combinations and economic, constitutional, family and diplomatic routes. The runner reported 90 charter checks, 508 button bounds checks and a 39-policy manual audit. Charter coverage includes all ten laws, ownership reversal and monthly cash reconciliation, access to the audit, an alternative protection hearing, all four extra occasions, twelve calendar entries and the maximum earned authority cap. The first compact formatting test caught an unnecessary trailing decimal. The corrected formatter passed. Tests are headless. Desktop typography, Windows PowerShell and a first-time player’s reaction remain unverified.
+
+A separate import from tag v0.3.0 resumed at the August interruption with 2,729.508M, energy 1 and authority 6. It retained the 29-file table, closed December with 2,075.772M and resaved under the original calibration.
