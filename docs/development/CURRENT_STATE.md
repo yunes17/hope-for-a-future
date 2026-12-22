@@ -1,6 +1,6 @@
-# Current state · Hope for a Future 0.2.9
+# Current state · Hope for a Future 0.3.0
 
-**Resume here.** Release tag `v0.2.9` on `develop`. Parent release `v0.2.8` at `c47eea3`. Check the working tree for newer changes. This file is a replaceable snapshot. Older progress lives in [the changelog](../../CHANGELOG.md).
+**Resume here.** Release tag `v0.3.0` on `develop`. Parent release `v0.2.9` at `7459e82`. Check the working tree for newer changes. This file is a replaceable snapshot. Older progress lives in [the changelog](../../CHANGELOG.md).
 
 **Product boundary.** Offline Godot 4.8 standard project, authored Ink, one fictional country, four quarterly planning sessions and twelve monthly postings in 2050. January starts after Queen Mara’s funeral. December ends at the review. No second year, multiplayer, generated answers, autonomous world economy or general tactical combat. No packaged Windows executable.
 
@@ -9,14 +9,16 @@
 | Area | Current behaviour | Quick proof |
 |---|---|---|
 | Identity and story | Named king, 27 background combinations, name entry, Elin, Tomas, emergency rescheduling, callbacks | [Origins](../../tests/origins.gd), [loyalty](../../tests/loyalty.gd) |
-| Governance | Cabinet, four private meetings, minister memories, 106-vote Assembly, hearings, decrees, 25 timed files by portfolio | [Cabinet](../../tests/cabinet.gd), [briefing](../../tests/briefing.gd) |
+| Governance | Cabinet, four private meetings, minister memories, 106-vote Assembly, hearings, decrees, 29 timed files by portfolio | [Cabinet](../../tests/cabinet.gd), [briefing](../../tests/briefing.gd) |
 | Country | Four clickable operating districts group twelve provinces. Census and electoral seats are static. Shared political counters, jobs and production change | [District reconciliation](../../tests/briefing.gd) |
 | Economy | Nine sectors, nineteen industries, quarterly accounts, forecasts, credit, debt, prices and shortages | [Economy](../../tests/economy.gd), [recovery](../../tests/recovery.gd) |
 | Foreign affairs | East Sound dispute, Mera mediation, survey choices, war funding, supply checks and ceasefire. Dispatches follow those same facts | [Council](../../tests/state_council.gd), [dispatches](../../tests/dispatches.gd) |
-| Persistence | Manual `user://hope029.json` plus `.auto`. Earlier 2050 slots import separately. Schema 2050, politics 2, current economic calibration 029, archived 023 and 022 | [Persistence](../architecture/SAVE_SYSTEM.md) |
+| Persistence | Manual `user://hope030.json` plus `.auto`. Earlier 2050 slots import separately. Schema 2050, politics 2, current economic calibration 030, archived 029, 023 and 022 | [Persistence](../architecture/SAVE_SYSTEM.md) |
 | Endings | Economic, diplomatic and constitutional outcomes can coexist. Personal letters close the year | [Rules](../../GAME_RULES_AND_ENGINE.md) |
 
-**Latest increment.** The outdated 2027 handoff is archived. A common manual and tested reference tables replace scattered instructions. Briefing now shows dispatches from Karsin and Mera, including the signed ceasefire instead of a stale hostilities report. New reigns add three earned attributes, four construction files, the winter estimate and a two-of-three economic target. See [development tests](../../tests/development.gd) and manual section 8.
+**Latest increment.** Funding changes standing before delivery. New seasonal Ink scenes, public satisfaction, authority recovery, naval procurement, a mobile battery and a reputation-gated Mera agreement are covered by [living kingdom tests](../../tests/living.gd). Read manual sections 4 and 6.
+
+**Retained foundations.** The outdated 2027 handoff is archived. A common manual and tested reference tables replace scattered instructions. Briefing now shows dispatches from Karsin and Mera, including the signed ceasefire instead of a stale hostilities report. New reigns add three earned attributes, four construction files, the winter estimate and a two-of-three economic target. See [development tests](../../tests/development.gd) and manual section 8.
 
 **Next task.** Start with [B1](BACKLOG.md). Test whether a fresh player can follow Leda’s request from the kitchen to a lawful order and see the difference between funding and completion. Record the first point of confusion. There is no authorisation here to expand the timeline. Without a desktop, review the 103–105 vote path in [B3](BACKLOG.md) against the existing tests and document ambiguities. Leave the human playtest open. B2 is complete.
 

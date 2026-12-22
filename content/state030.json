@@ -1,0 +1,96 @@
+{
+  "Drives": {
+    "rule": [
+      "Order modular patrol drives",
+      "Cavo",
+      "Two electric patrol boats share one working drive. The shipyard can rebuild sealed modules locally instead of waiting for the overseas warranty team.",
+      "The modules replace a spring refit for readiness. They cannot add a second equipment point. A visible naval order costs one point of diplomatic standing with Mera.",
+      85,
+      0,
+      1,
+      2,
+      {
+        "Coast": 1
+      },
+      "Cavo hires a second shift to rebuild the drives. Mera requests independent cargo checks.",
+      "",
+      106
+    ],
+    "brief": [
+      "Defence",
+      "Adel Renn, your defence minister, shows you a maintenance video. The technician has drawn a smiley face on the surviving motor. “They move it between boats every Thursday.”",
+      "June is the last production slot. The repair berth in April is a separate route to the same readiness point.",
+      2,
+      "Coastal independents"
+    ]
+  },
+  "Battery": {
+    "rule": [
+      "Lease a mobile harbour battery",
+      "Cavo",
+      "Heat shuts down the ferry chargers just when the relief ships need shore power. A trailer can run a ramp and keep the medicine lockers cold.",
+      "The unit arrives next quarter for the August call. Dispatching it there gives one coastal point and supplies the fleet without consuming emergency stock. It cannot power the whole port.",
+      50,
+      1,
+      1,
+      2,
+      {
+        "Coast": 1,
+        "Inland": -1
+      },
+      "Cavo secures the mobile battery. Inland operators must make do with fixed chargers."
+    ],
+    "brief": [
+      "Defence",
+      "The harbour dispatcher sends you a photo of a dozen empty insulin boxes. “I can recharge a bus tomorrow. These can’t wait.”",
+      "Without a lease by June, restarting the harbour in August requires two reserve units."
+    ]
+  },
+  "Observers": {
+    "rule": [
+      "Admit independent cargo inspectors",
+      "Cavo",
+      "Mera’s insurers want access to encrypted cargo records before they guarantee any sailings. The port union wants passenger names kept private.",
+      "Allow inspectors to verify container weights and cargo seals only. Diplomatic standing rises by one. Local shippers object to longer checks.",
+      15,
+      1,
+      1,
+      3,
+      {
+        "Coast": -1
+      },
+      "Mera accepts a cargo-only inspection protocol. Drivers queue for the first checks."
+    ],
+    "brief": [
+      "Diplomacy",
+      "Tarin Vale, your foreign minister, turns her screen around. A manifest lists a shipment of dialysis filters as military equipment. “Same polymer, same supplier. Try explaining that from a moving ferry.”",
+      "Inspections can restore Mera’s confidence after a naval order. Once the summer sailing list closes there is no deal to insure."
+    ]
+  },
+  "Corridor": {
+    "rule": [
+      "Ratify the Mera freight agreement",
+      "Cavo",
+      "After a peaceful maritime settlement, Mera will guarantee refrigerated cargo slots in return for reciprocal access at Cavo.",
+      "July and August routes run at full capacity. Freight and ferry orders cover the same disruption and cannot lift capacity above normal. Reciprocal berths displace inland deliveries.",
+      25,
+      0,
+      1,
+      3,
+      {
+        "Coast": 2,
+        "Inland": -1
+      },
+      "Mera and Varenna exchange guaranteed berths. Karsin clears jointly certified containers.",
+      "",
+      106
+    ],
+    "brief": [
+      "Diplomacy",
+      "The first request is for a pallet of replacement heat pump compressors. The freight broker has attached forty-seven apartment numbers instead of a warehouse address.",
+      "This offer closes in September. Without another transport measure the summer route loses five percent of throughput.",
+      2,
+      "Coastal independents"
+    ]
+  }
+}

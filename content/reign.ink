@@ -180,7 +180,7 @@ Tal moves his sandwich off the order. “Forty million for delivery. It’s your
     -> END
 
 === spring ===
-The last week of March goes into a brown box marked WINTER ACCOUNTS. On the first morning of April a clerk wheels it into the Assembly. The Speaker has asked for the hospital’s delivery slip.
+At nine on the first morning of April, the Assembly publishes the winter accounts. Your phone lights up with a link from Elin. “Page 41. Zoom in on the signature.” The Speaker has asked for the hospital’s delivery slip.
 {GetVar("Port") > 0:The transformer has left the quay. The committee still wants to know who delayed it.|The transformer is still on the quay. The committee has asked the port to preserve the original records.}
 {GetVar("Tariff") > 0:Elin hands you a bill on the way into the chamber. “Leda’s. See the bit about energy support? She thought she’d filled something in wrong. I had to tell her we voted for it.”}
 {GetVar("Rebate") > 0:“The credit came through on Wednesday,” Leda writes. “I took my dad out for soup. He insisted on paying his half.”}
@@ -319,9 +319,10 @@ By the time you get back to the kitchen, the rolls are gone. There’s a note in
 -> END
 
 === august ===
-July ends with six days of unbroken heat. Shortly after midnight on the first of August the grid dispatcher sends a photograph of the harbour. Only the red navigation lights are on.
+July ends with six nights above thirty degrees. Shortly after midnight on the first of August the grid dispatcher sends a photograph of the harbour. Only the red navigation lights are on.
 {GetVar("Grid") > 0:The crews have a funded substation project. Tonight they still have to work with the lines already in service.|The inland team is holding what little capacity it has for Venn.}
 {GetVar("Energy") < 2:The reserve is too low for a full restart.}
+{GetVar("battery_ready") > 0:The mobile battery at Cavo can power a single ramp. The supply ship can leave, but passengers will have to wait.}
 + {GetVar("Energy") >= 2} [Spend two reserve units to restart the harbour.]
     ~ Shift("Energy",-2)
     ~ Shift("Coast",2)
@@ -332,6 +333,13 @@ July ends with six days of unbroken heat. Shortly after midnight on the first of
     ~ Shift("Coast",-1)
     ~ Shift("Chamber",-1)
     The harbour master opens the waiting room. At dawn the first paper carries a photograph of families asleep on benches.
+    -> END
+
++ {GetVar("battery_ready") > 0} [Dispatch the mobile battery. Keep national reserves intact and gain one Coast point.]
+    ~ SetFlag("battery_used",true)
+    ~ SetFlag("lit_port",true)
+    ~ Shift("Coast",1)
+    The battery can run one ramp and the refrigerated medicine lockers. It takes until sunrise to clear the queue, but the supply ship gets away on time.
     -> END
 
 === ministers ===
@@ -449,6 +457,7 @@ Rima Sol, the labour minister, has a different offer. “Three coast members wil
 Tarin Vale, your foreign minister, passes you a plastic bag. Inside is a child’s drawing of a fishing boat with seven enormous windows.
 “My niece drew this for her father. He keeps it above the radio. Yesterday a patrol from Karsin boarded his boat and took the logbook. They sent this back with the papers.”
 Karsin, our eastern neighbour, claims the waters around East Sound. Both countries have issued survey licences there since the border fighting in 1996. Now Karsin wants a share of the seabed royalties before it lets survey crews through.
+{GetVar("Drives") > 0:“We’ve already ordered replacement drives,” Tarin says. “A refit covers the same boats. It wouldn’t give us another patrol.”}
 “The island republic of Mera will host talks if we give the fishing crews a seat,” Tarin says. “Or we can use the repair berth for our patrol boats. We have to tell the yard today.”
 {GetVar("books_pact") > 0:Elena has already put the maintenance accounts on the table. “You can have the berth. The passenger launch waiting for its engine goes to the back of the queue.”}
 + [Send both crews to Mera. Secure a chance at a joint survey.]
@@ -462,9 +471,10 @@ Karsin, our eastern neighbour, claims the waters around East Sound. Both countri
     -> END
 
 === crossing ===
-In East Sound, our eastern neighbour Karsin has tied a chain of buoys across the survey lane. The passenger channel remains open. Tarin Vale, your foreign minister, puts a recording on the table. The captain of our survey ship is asking permission to turn around. You can hear a spoon rattling in a cup.
+In East Sound, our eastern neighbour Karsin has tied a chain of buoys across the survey lane. The passenger channel remains open. The automated ferries have already downloaded a new route. Tarin Vale, your foreign minister, puts a recording on the table. The captain of our survey ship is asking permission to turn around. You can hear a spoon rattling in a cup.
 {GetVar("mera") > 0:“We have a draft from Mera,” Tarin says. “Equal access, shared royalties if they find anything. The crews insisted that neither coast guard can board a fishing boat alone.”|“Their minister offered a six-month standstill,” Tarin says. “They’ll leave the buoys where they are. We’ll lose the rest of the survey season.”}
 {GetVar("refit") > 0:The patrols are back from the yard. Their crews have had eleven days together at sea.}
+{GetVar("equipment_ready") > 0:The new drive units have arrived. They cover the same patrols as a refit.}
 “An armed crossing means war,” Tal says. “I’ll need 106 votes, and 180 million this quarter and again in winter. Until the vote, the captain waits outside.”
 {GetVar("crew_terms") > 0:Tarin has a second sheet. “Both harbours have signed. We can suspend the survey and keep the fishing lane open. The seasonal survey crews will still be out of work.”}
 + {GetVar("mera") > 0} [Sign the joint survey. Reopen the lane and gain coastal support.]
@@ -492,8 +502,8 @@ In East Sound, our eastern neighbour Karsin has tied a chain of buoys across the
 Since the July vote, the patrols have been fighting to keep the survey lane open. The first letter from the patrol ship is addressed to the palace laundry. A sailor wants to know if there’s a way to get engine oil out of a baby blanket.
 Rima Sol, the labour minister, lays it beside the casualty list. “He was going home on leave. The other crew can’t get out to replace him.”
 {GetVar("lit_port") > 0:The August restart kept the supply pier open.|The blackout cost the fleet a resupply run in August.}
-{GetVar("refit") > 0:The refitted boats are still on station.|Two patrols are waiting for parts.}
-“Two of three things can carry us through,” the admiral says. “Refitted patrols, the August convoy, or a final lift from the emergency reserve. Otherwise we have to give up the lane.”
+{GetVar("equipment_ready") > 0:The replacement drives are in service. The fleet can rotate crews again.|{GetVar("refit") > 0:The refitted boats are still on station.|Two patrols are waiting for parts.}}
+“We need two things out of three,” the admiral says. “Serviceable boats, the August delivery, or a final lift from the emergency reserve. Otherwise we have to give up the lane.”
 + {GetVar("Energy") >= 2} [Send the final lift. Use two reserve units.]
     ~ Shift("Energy",-2)
     ~ SetFlag("convoy",true)
@@ -661,4 +671,100 @@ He sets a plate down again. “There’s a question about the yard. Finance and 
 + [“Let them both speak. Put the full disagreement on the record.”]
     ~ SetFlag("separate_record",true)
     “Fair enough.” Tal picks up the last plate. “I’ll have to move the transport debate. The two of them can go on for hours.”
+    -> END
+
+=== kitchen_table ===
+Elin has commandeered the kitchen table. A watermark floats over a video of your mother in the garden. She’s laughing so hard she can barely finish the sentence.
+“Someone’s selling a subscription,” Elin says. “You put in a birthday and she calls your child by name. Listen.”
+The woman on the screen pronounces your name perfectly. She even does the little whistle on the s.
+“First time I saw it I watched the whole thing. Then I paid for another one. I wanted to see if she’d say my name too.”
++ [“Did she?”]
+    “Yes. I wish I’d saved it. Isn’t that awful?”
+    “Show me where you found it.”
+    She slides the screen across the table. The search box still says Mum.
+    -> recording_rights
++ [“I still dial her when I’m driving home.”]
+    “Do you wait for the message?”
+    “Sometimes.”
+    “I recorded that for her. She kept saying goodbye before the tone.”
+    -> recording_rights
+
+=== recording_rights ===
+“The platform took it down this morning,” Elin says. “They’ve asked if we’ll give the public archive a real recording. Something people can check.”
+{GetVar("kept_voice") > 0:“The bins?” you ask. “Absolutely not. That one’s ours.”}
+She finds a clip from a school visit. Your mother is halfway through explaining how a tidal turbine works when a boy asks her if fish ever get dizzy.
+“This one would do. We can leave it with the archivist, or I can introduce it at the school in October. I’d like you there if you can make it.”
++ [“Let’s go together. You tell them about the fish.”]
+    ~ SetFlag("school_visit",true)
+    ~ Shift("Elin",1)
+    “I’m going to have to look up the answer first.”
+    -> END
++ [“Let the archivist release it. Can we keep October for ourselves?”]
+    ~ SetFlag("quiet_day",true)
+    ~ Shift("Elin",1)
+    “I know a place with no reception. It’s the laundry downstairs.”
+    -> END
+
+=== heat_network ===
+The heat alert on your phone goes off at the same time as everyone else’s. For a few seconds the council room sounds like a reversing van.
+A housing officer from Venn is still on the video wall. “It’s thirty-four degrees in my dad’s bedroom at midnight. The building charges him the peak rate to cool it. He sleeps on the bus instead.”
+{GetVar("Halls") > 0:“You opened the halls to both faiths. I’ve got the keys here. What I need is people who can stay all night.”|“We can keep the bus stations cool. What I need is drivers willing to change shifts.”}
++ [“Who’s already doing the rounds?”]
+    “River volunteers take the early shift. Lantern families have the vans. Neither group wants to hand over a list of vulnerable residents to the other.”
+    -> heat_terms
++ [“Can your father tell us which stops people use?”]
+    “I asked him. He’s got a list of the stops with working lifts. And a fairly long list of the ones the app says are working.”
+    -> heat_terms
+
+=== heat_terms ===
+The council has a single overnight crew to spare. Dispatching it to one region means a longer wait in the other.
+{GetVar("volunteers") > 0:Both congregations offer a second crew. Enough residents have signed up to keep both routes open. Two undecided deputies will back Tal if the routes run together.|The volunteer rota still has gaps. A joint route needs positive support from both faiths and public satisfaction of at least 50.}
++ {GetVar("volunteers") > 0} [Run both routes. Gain two votes and one point in each region.]
+    ~ SetFlag("joint_route",true)
+    ~ Shift("Chamber",2)
+    ~ Shift("Coast",1)
+    ~ Shift("Inland",1)
+    At dawn the officer sends a photo of her father asleep at home, his phone charging on the floor beside him.
+    -> END
++ [Cover inland estates. Inland +2, Coast −1.]
+    ~ SetFlag("estate_bus",true)
+    ~ Shift("Inland",2)
+    ~ Shift("Coast",-1)
+    The first driver turns off the recorded announcements. Half the passengers are asleep by the second stop.
+    -> END
++ [Cover coastal flats. Coast +2, Inland −1.]
+    ~ SetFlag("quay_bus",true)
+    ~ Shift("Coast",2)
+    ~ Shift("Inland",-1)
+    The fish market gives the drivers its overnight charging slots. In Venn the housing officer takes her father home with her.
+    -> END
+
+=== sunday_home ===
+{GetVar("school_visit") > 0:The school sends a message before breakfast. They’ve moved the visit online so the children on the islands can join. Elin has drawn a fish on the back of an electricity bill.|Elin finds you in the palace laundry, sitting on the worktop with two mugs of coffee. “I see you’ve discovered the only room in the building where the press office can’t reach us.”}
+{GetVar("quiet_day") > 0:“You remembered,” she says. “I thought I’d have to come and kidnap you.”}
+{GetVar("Passage") > 0:She keeps the coast guard’s family channel open on her phone. Every so often a name appears and she ticks it off against a list.}
+“I’ve been going through the messages people send after a cabinet meeting. You should see the ones that don’t make the official roundup.”
+{GetVar("Knowledge") > 0:She plays a voice note from a Daran student. “My daughter’s six. She thinks we’re in the same year because we both started school this year. Please don’t tell her I’m thirty-eight.”}
+{GetVar("Engineering") > 0:A machinist in Venn has sent a photograph of two halves of a pump. “Apparently one of these took nine weeks to arrive last year. You’ll have to tell me which one.”}
+{GetVar("Logistics") > 0:There’s a picture of twins standing at the fence by the new freight line. Behind it, a complaint about the twelve minutes the passenger train now spends at a signal. Both came from the same address.}
+{GetVar("Knowledge")+GetVar("Engineering")+GetVar("Logistics") == 0:She shows you a voice note from Leda at Venn hospital. It’s a minute of a baby hiccupping. “First grandchild,” Elin says. “She sent it to the whole cabinet by mistake.”}
++ [“How many of those did Mum actually answer?”]
+    “There’s a folder called Finished. I thought it meant she’d replied.” Elin takes your mug. “It’s people who’d finished treatment. She’d ring them a month later.”
+    -> sunday_reply
++ [“How long have you been reading them on your own?”]
+    “Since the funeral. I was trying to find the last thing she’d read.” She rubs a thumb along the edge of her phone. “I never did.”
+    -> sunday_reply
+
+=== sunday_reply ===
+“Can we do one together? I keep starting with ‘On behalf of my brother’ and then I sound like the tax office.”
++ [“Put it on speaker. You go first.”]
+    ~ SetFlag("shared_call",true)
+    ~ Shift("Elin",1)
+    The call goes to voicemail. Elin gets as far as “On behalf” and you both have to hang up. It takes three tries to leave a message.
+    -> END
++ [“I’ll write it. You tell me when I sound like Mum.”]
+    ~ SetFlag("shared_note",true)
+    ~ Shift("Elin",1)
+    “Dear…” you begin.
+    “There,” Elin says.
     -> END

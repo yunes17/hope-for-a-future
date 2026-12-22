@@ -1,4 +1,4 @@
-# Release verification · 0.2.9
+# Release verification · 0.3.0
 
 The test environment is Linux with Godot 4.8 standard, headless. This is a point-in-time report. Rerun [the test plan](TEST_PLAN.md) for a changed checkout.
 
@@ -21,3 +21,13 @@ See the changelog for release-specific evidence. Do not carry an earlier run for
 Clean baseline 0.2.8 and revised Bash runs passed under Godot 4.8. The revised run reported 1,209 campaign checks, 27 opening combinations, 1,016 economic checks, 548 recovery and narrative checks, 75 family and eligibility checks, 205 council checks, 143 briefing checks, 109 cabinet checks, 207 button bounds checks, 23 dispatch checks, 78 development checks and a 25-policy handoff audit. Legacy tests also passed. PowerShell was not executed.
 
 Five controlled plans using fuel, notes and a bond and skipping emergency draws gave 0, 1, 2, 3 and 3 growth marks respectively for no works, foundry, siding, campus plus lab, and foundry plus siding. This isolates the economic test. It does not measure the win rate. The separate Ink campaign suite reached prosperity with the old industry plan, with the siding and with university plus lab. Both new paths finished with 113 votes. The siding finished at 2,272.631M and campus at 2,115.772M. Both took the Mera accord. The suite also verifies crash, civil war, war victory, defeat and ceasefire.
+
+## 0.3.0 evidence
+
+The 0.2.9 baseline passed before the feature work. A separate v0.2.9 extraction produced an August checkpoint with university, foundry and laboratory funding, 2,734.508M cash and one energy unit. The new loader preserved the 25-file ruleset, two-point recovery and August pause. It closed December at 2,039.899M with Knowledge 3 and Engineering 3 and saved again.
+
+The focused living suite contains 71 checks. It exercises early approval and delayed effects, quarterly recovery, capped readiness, crew and survey trade alternatives, duplicate route protection, checkpoint restore, voluntary heat transport and both family conversations. It uses selected flags to set up isolated scenarios and the real Ink choices for August, the fleet and personal scenes. The naval path orders drives and a mobile battery, accepts the summer mandate, dispatches the battery and holds in October. It obtains two readiness conditions without a final lift. Its first unfunded political strategy did not secure a mandate. The winning test adds the existing tools bill and winter fuel to build support.
+
+The existing state council suite independently plays the three prosperity paths and checks major failure states. Passing these selected routes does not estimate average difficulty for new players.
+
+The final Bash run passed all suites with no logged warnings or errors. Godot 4.8 headless reported 1,321 campaign checks, 27 backgrounds, 1,016 economic checks, 548 recovery checks, 75 family checks, 205 council checks, 151 briefing checks, 109 cabinet checks, 271 button checks, 23 dispatch checks, 78 development checks, 71 living kingdom checks and a successful audit of 29 policies. The historical suites passed as well. PowerShell and rendered Windows UI were not tested.

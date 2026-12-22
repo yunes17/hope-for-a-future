@@ -6,7 +6,6 @@ Scope is one complete, readable year. These are recommendations. User direction 
 |---|---|---|---|
 | B1 | Ready for desktop playtest | Can a new player defer January fuel, find the hospital, identify who controls the shipment and explain the Q2 obligation? Follow the [test route](TEST_PLAN.md) without hints. | Record first hesitation and the player’s own prediction. If they understand, close the item without adding UI. |
 | B3 | Needs feedback | Learn whether the council’s vote explanation helps someone with 103–105 votes. Check if they distinguish public hearing, confidence and the final vote. | A player can explain the consequence of spending a hearing and find a remedy. Avoid adding currencies. |
-| B4 | Later | Trial a persistent foreign government response only if the current dispatches feel disconnected. Use a single named aim, a visible condition and a peaceful alternative. | A decision changes a later offer, the reason is visible before commitment and a reload preserves the response. |
 | B5 | Design before implementation | Beyond 2050. Decide what carries into January 2051, the authority of a replacement government and the status of unresolved agreements and repayments. | Written rollover examples for late bills, power, debt, cabinet and hard endings before changing month 12. |
 
 During B1 also ask whether the player can predict when a spring campus opens, why the lab stays hidden and which two growth targets they plan to reach. Record the actual route before tuning thresholds further.
@@ -14,3 +13,5 @@ During B1 also ask whether the player can predict when a spring campus opens, wh
 B2 closed with the October ceasefire correction. See [release evidence](TEST_REPORT.md) before reopening it.
 
 **Defer** extra sectors, full banking, a tactical front, a thirty-country simulation, a map replacement and procedural writing until there is a demonstrated need. An old V4 chapter is not an active ticket.
+
+B4 shipped as the conditional Mera agreement in 0.3.0. Ask players whether they understand how procurement changes inspection requirements before adding more treaties.

@@ -3,6 +3,7 @@
 | Status | What a developer should know | Safe verification |
 |---|---|---|
 | Unverified | Physical legibility, fullscreen, focus, mouse scrolling, DPI and Windows export. Headless checks operate on the logical canvas. | Run standalone at laptop size and on a scaled display. If exporting, include nested JSON files and confirm the Ink autoload. |
+| Scope | Mera and Karsin respond to specific decisions. Only one maritime theatre and one seasonal trade contract are modelled. | Use the two peaceful routes to check the offer and compare the no-agreement case. |
 | Forecast | Winter estimates assume no further orders or emergency draws. An intervention can change prices, production and taxes. | Compare the review with a run that makes no additional decisions. |
 | Design boundary | The calendar stops at December. An obligation whose duration crosses the boundary is never charged in a later year here. | Inspect a Q4 multi-quarter policy. Preserve the original receipt. Do not silently simulate 2051. |
 | Approximation | Local jobs follow sector assignments, sentiment is shared by bloc, elected seats and demographics are fixed. A project’s location can differ from the industry reporting its benefit. | Reconcile all districts to the national report before changing the allocation model. |

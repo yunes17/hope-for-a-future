@@ -1,3 +1,9 @@
+# Hope for a Future • 0.3.0
+
+New 2050 games use calibration 030 and hope030.json. Approval, delivery and activation are distinct. Immediate political reactions are previewed and recorded. Royal authority recovers by three, or four with both faiths supportive. State business now includes modular patrol equipment, a mobile harbour battery, cargo inspections and a Mera shipping agreement. Public satisfaction and faith support determine July volunteer availability. Three optional Ink conversations revisit family recordings, extreme heat and completed investments.
+
+Current data lives in content/state030.json and content/updates030.json alongside earlier immutable tables. Both runners include tests/living.gd. The 029 economy stays available for older saves. See GAME_RULES_AND_ENGINE.md sections 4 and 6 for the new rules.
+
 # Hope for a Future • 0.2.9
 
 New reigns use economic calibration 029 and hope029.json. Earlier slots import separately and retain their own rules. Added four buildable projects and derived Knowledge, Engineering and Logistics. Council and Treasury show timing, commitments, opening stories and a conditional winter projection. Peaceful prosperity requires two of three economic targets alongside cash, peace and a majority. The old thresholds remain for 023. No later year is simulated.

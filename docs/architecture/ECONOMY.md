@@ -4,7 +4,7 @@ Use [the common manual](../../GAME_RULES_AND_ENGINE.md) for the complete rules a
 
 The accounting unit is one thousand crowns. The UI divides by 1,000 for millions. Rates and index changes use basis points. Employment is stored in persons. The new engine is a deterministic 2050 scenario calibration with a twelve-month horizon. All parameters describe fictional Varenna.
 
-For 029, sim/development.gd extends the frozen 023 engine. Read manual section 8 for the monthly scaling, restore step and project effects. GetVar also exposes Knowledge, Engineering and Logistics.
+For 030, sim/living.gd supplies summer route coverage on a temporary plan for the Mera agreement. For 029, sim/development.gd extends the frozen 023 engine. Read manual section 8 for the monthly scaling, restore step and project effects. GetVar also exposes Knowledge, Engineering and Logistics.
 
 ## How to read a quarter
 

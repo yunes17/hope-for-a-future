@@ -1,0 +1,34 @@
+{
+  "Foundry": {
+    "8": {
+      "Inland": 1
+    },
+    "2": "The old gas furnace is gone. An electric induction line can turn scrap into certified parts for heat pumps and offshore turbines."
+  },
+  "Lab": {
+    "8": {
+      "Inland": 1
+    }
+  },
+  "University": {
+    "2": "Daran’s technical college has two empty floors. Local installers need engineers who can repair home batteries and manage neighbourhood grids. The nearest degree course is a three-hour commute."
+  },
+  "Siding": {
+    "2": "Reopen the Crown’s track for battery freight trains. A direct connection to the automated quay saves a cross-town truck trip but delays the inland commuter service."
+  },
+  "Tools": {
+    "2": "Venn’s workshops need a shared precision mill to make replacement parts for heat pumps. Right now a failed valve can leave a whole building waiting for an imported unit."
+  },
+  "Ice": {
+    "2": "The old cold store trips whenever the port hits its summer power limit. Insulated tanks can make ice overnight on cheaper wind power."
+  },
+  "Water": {
+    "2": "The Daran wells lose water faster than the aquifer refills. Leak sensors and solar-powered pumps would keep the farms supplied without taking the port’s full allocation."
+  },
+  "Clinics": {
+    "2": "The regional triage service can book a video consult in six minutes. The next nurse who can change a dressing in person is forty kilometres away."
+  },
+  "Passage": {
+    "3": "180M this quarter and again in winter, even after a ceasefire. Win with two of three — working patrols (refit or delivered drives), August supply and a winter convoy. Otherwise negotiate a ceasefire or risk defeat."
+  }
+}

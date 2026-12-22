@@ -1,9 +1,12 @@
 extends RefCounted
-const SLOT="user://hope029.json"
+const SLOT="user://hope030.json"
 const Economy=preload("res://sim/economy.gd")
 const Legacy=preload("res://sim/economy022.gd")
 const Development=preload("res://sim/development.gd")
-var current:=Development.new()
+const Living=preload("res://sim/living.gd")
+var current:=Living.new()
+var original:=Development.new()
+var original_rules:Dictionary
 var previous:=Economy.new()
 var previous_rules:Dictionary
 
@@ -12,6 +15,7 @@ var model:RefCounted:
  get:
   if s.calibration=="022": return prior
   if s.calibration=="023": return previous
+  if s.calibration=="029": return original
   return current
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"]
 const SEASONS=["January","April","July","October","December"]
@@ -21,10 +25,11 @@ var rules:Dictionary:
  get:
   if s.calibration=="022": return old_rules
   if s.calibration=="023": return previous_rules
+  if s.calibration=="029": return original_rules
   return current_rules
 var current_rules:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/council.json"))
 var unlocks:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/unlocks.json"))
-var s: Dictionary={"politics":2,"calibration":"029","months":[],"offset":0,"pending":"","schema":2050,"king":"Sam","turn":1,"flags":{},"opinions":{"River":0,"Lantern":0,"Tomas":0,"Elin":0,"Coast":0,"Inland":0,"Chamber":0},"pools":{"Energy":4,"Authority":4,"Cash":2800000},"signed":{},"news":[],"ledger":[],"debug":false}
+var s: Dictionary={"politics":2,"calibration":"030","months":[],"offset":0,"pending":"","schema":2050,"king":"Sam","turn":1,"flags":{},"opinions":{"River":0,"Lantern":0,"Tomas":0,"Elin":0,"Coast":0,"Inland":0,"Chamber":0},"pools":{"Energy":4,"Authority":4,"Cash":2800000},"signed":{},"news":[],"ledger":[],"debug":false}
 
 var cabinet:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/cabinet.json"))
 const VISITS=[["Elena","blind_review","recused"],["Rima","apprentice_chair","joint_minutes"],["Tarin","crew_line","official_line"],["Tal","shared_desk","tal_floor","separate_record"]]
@@ -69,6 +74,9 @@ func personal_post()->String:
  var lines:=PackedStringArray()
  if met("Tal") and coup(): return "The clerk slips you the last page of the chamber minutes. Tal has signed it in the margin, next to the vote the guard tried to erase."
  if met("Tal") and national_result().begins_with("Civil war"): return "Tal sends a list of schools with intact kitchens. Beside each address someone has written how many people can eat there tonight."
+ if modern() and not coup() and national_result()=="":
+  if get_var("shared_call"): lines.append("Elin forwards a voicemail. Two voices say ‘On behalf of’ and dissolve into laughter. Underneath she’s written, ‘I kept the first take.’")
+  elif get_var("shared_note"): lines.append("Elin has saved a copy of your joint reply in the family archive. She’s filed it under ‘Things Mum would have signed’." )
  if get_var("shared_desk"): lines.append("A photograph from Rima. Two women in their twenties carrying a green stool up a flight of stairs. On the back Elena has written, “Third floor. No lift.”")
  elif get_var("separate_record"): lines.append("Two envelopes from the cabinet. The ministers still disagree on the numbers. Both have underlined the same sentence about the early shift.")
  elif get_var("tal_floor"): lines.append("Tal sends you the crossword from the day of the debate. He’s filled in just one answer. Seven letters. Service.")
@@ -87,10 +95,57 @@ func _init()->void:
   briefs[k]=project.brief
   var parent:String=project.rule[10]
   if parent!="": unlocks[k]={"completed":parent,"quarters":current.projects[parent].rule[6]}
+ original_rules=current_rules.duplicate(true)
+ var additions:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/state030.json"))
+ for k in additions:
+  current_rules[k]=additions[k].rule
+  briefs[k]=additions[k].brief
+ var edits:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/updates030.json"))
+ for k in edits:
+  for field in edits[k]: current_rules[k][int(field)]=edits[k][field]
  s.econ=model.initial()
 
+func modern()->bool:
+ return s.calibration=="030"
+
+func recovery()->int:
+ if not modern(): return 2
+ return 3+int(get_var("River")>0 and get_var("Lantern")>0)
+
+func satisfaction()->int:
+ var regions:=get_var("Coast")+get_var("Inland")
+ var faith:=get_var("River")+get_var("Lantern")
+ return clampi(s.econ.confidence+regions+faith-friction("Coast","Inland")-friction("River","Lantern"),0,100)
+
+func reputation()->int:
+ return get_var("crew_line")+get_var("mera")+get_var("accord")+get_var("safe_return")+get_var("Observers")-get_var("Drives")-2*get_var("Passage")
+
+func delivered(k:String)->bool:
+ return modern() and k in s.signed and s.turn>s.signed[k]
+
+func reaction(k:String)->String:
+ var shifts:=PackedStringArray()
+ for key in rules[k][8]:
+  var amount:=int(rules[k][8][key])
+  if k not in s.signed: amount=clampi(get_var(key)+amount,-10,10)-get_var(key)
+  shifts.append("%s %+d"%[key,amount])
+ return "   •   ".join(shifts)
+
+func karsin_response()->String:
+ if get_var("Passage"): return "Mera has suspended freight talks for the rest of the year."
+ if get_var("Corridor"): return "Karsin accepts the shared cargo seal. Mera guarantees the summer slots."
+ if get_var("accord") or get_var("safe_return"):
+  if s.turn>3: return "The summer insurance window closed without a freight agreement."
+  if reputation()<2: return "Karsin wants cargo checks. Mera needs standing 2 to insure the route. Invite inspectors through Royal decrees → Diplomacy."
+  return "Karsin will recognise a shared cargo seal. Mera offers summer freight cover through Assembly → Diplomacy."
+ if get_var("standstill"): return "Karsin keeps the buoys in place. The ordinary standstill gives Mera no basis for freight insurance."
+ if get_var("war_motion"): return "Mera pauses talks while the Assembly considers the crossing."
+ if get_var("Observers"): return "Karsin accepts the inspection protocol. Mera still needs a joint survey or protected fishing passage."
+ if get_var("Drives"): return "Karsin asks for evidence that civilian cargo is separate from the naval order. Independent checks can recover one point with Mera."
+ return "Mera requires a joint survey or protected fishing passage and diplomatic standing of 2 for summer freight cover."
+
 func development()->Dictionary:
- if s.calibration!="029": return {}
+ if s.calibration not in ["029","030"]: return {}
  return current.levels(s.signed,mini(4,s.turn))
 
 func opens(k:String)->int:
@@ -111,9 +166,12 @@ func growth_count(report:Dictionary)->int:
  return int(report.real>=20850000)+int(report.exports>=5080000)+int(report.jobs>=7750000)
 
 func growth_goal()->int:
- return 2 if s.calibration=="029" else 3
+ return 2 if s.calibration in ["029","030"] else 3
 
 func get_var(key:String)->int:
+ if key=="equipment_ready": return int(delivered("Drives"))
+ if key=="battery_ready": return int(delivered("Battery") and not get_var("battery_used"))
+ if key=="volunteers": return int(modern() and satisfaction()>=50 and get_var("River")>0 and get_var("Lantern")>0)
  if key in Development.CHANNELS: return development().get(key,0)
  if cabinet.has(key): return rapport(key)
  if key=="joint_ready": return int(met("Elena") and met("Rima") and rapport("Elena")>=2 and rapport("Rima")>=2)
@@ -228,6 +286,9 @@ func revealed(k:String)->bool:
  if not rules.has(k): return false
  if s.signed.has(k): return true
  var row:Array=rules[k]
+ if k=="Corridor" and (s.turn!=3 or not (get_var("accord") or get_var("safe_return")) or get_var("Passage")): return false
+ if k=="Observers" and (get_var("war_motion") or s.turn<2 or get_var("Corridor") or get_var("Passage") or (get_var("standstill") and not get_var("safe_return"))): return false
+ if k=="Drives" and get_var("refit"): return false
  if k=="Stores" and (get_var("Energy")>=2 or "fleet" not in hearing_ids()): return false
  if s.turn>row[7]: return false
  if row.size()>10 and row[10]!="" and not s.signed.has(row[10]): return false
@@ -257,10 +318,11 @@ func blocked(k:String)->String:
  if s.turn>r[7]: return "The deadline has passed."
  if r.size()>10 and r[10]!="" and not s.signed.has(r[10]): return "First enact "+rules[r[10]][0]+"."
  if not revealed(k): return "This proposal is not yet available."
+ if k=="Corridor" and reputation()<2: return "Mera requires standing 2. Invite independent inspectors under Royal decrees → Diplomacy."
  if r.size()>11:
   var count:int=division(k).total
   if count<r[11]: return "%d votes secured. Find %d more for this bill."%[count,106-count]
- if get_var("Authority")<r[5]: return "Insufficient authority. Recover two next quarter."
+ if get_var("Authority")<r[5]: return "Insufficient authority. Next quarter restores %d, capped at six."%recovery()
  var after:int=forecast(k).close
  if after<1500000 and after<forecast().close: return "This would deepen a reserve shortfall. Raise cash or defer."
  return ""
@@ -271,12 +333,13 @@ func trigger_decree(k:String)->bool:
  if r.size()>11:
   var tally:=division(k)
   s.news.push_front(SEASONS[s.turn-1]+"   /   "+r[0]+" passed with %d votes, including %d bill-specific votes."%[tally.total,tally.total-tally.base])
+ var response:=reaction(k)
  s.signed[k]=s.turn
  if k=="Stores": shift("Energy",2)
  if k=="Extension": shift("Energy",1)
  s.pools.Authority-=int(r[5])
  for key in r[8]: shift(key,int(r[8][key]))
- s.news.push_front(SEASONS[s.turn-1]+"   /   "+r[9])
+ s.news.push_front(SEASONS[s.turn-1]+"   /   "+r[9]+("   •   "+response if modern() and response!="" else ""))
  return true
 
 func month_supply(m:int)->int:
@@ -302,7 +365,7 @@ func run_months(expected:int,answer:String="")->bool:
    if get_var("ward_answered"):
     s.news.push_front("February   /   "+("Leda confirms the ward has heat." if get_var("called") else "The coast lends Venn a generator. A sailing is cancelled."))
   else:
-   s.news.push_front("August   /   "+("Harbour lights restored." if get_var("lit_port") else "Hundreds stranded at Cavo overnight."))
+   s.news.push_front("August   /   "+("One ramp ran on mobile power. The supply ship got away." if get_var("battery_used") else ("Harbour lights restored." if get_var("lit_port") else "Hundreds stranded at Cavo overnight.")))
   s.pending=""
  var f:=forecast()
  var start:int=2800000 if s.ledger.is_empty() else s.ledger.back()[3]
@@ -355,12 +418,15 @@ func run_months(expected:int,answer:String="")->bool:
   s.news.push_front(headlines.ward)
  if get_var("Grid") and s.turn==s.signed.Grid+1: s.news.push_front(headlines.repair)
  if s.turn==3: s.news.push_front(headlines.divide if abs(get_var("River")-get_var("Lantern"))>1 else headlines.united)
- if s.calibration=="029":
+ if s.calibration in ["029","030"]:
   for k in current.projects:
    if k in s.signed and opens(k)==s.turn+1:
     s.news.push_front(SEASONS[s.turn]+"   /   "+current.projects[k].opening)
+ if modern():
+  if s.signed.get("Drives")==s.turn: s.news.push_front(SEASONS[s.turn]+"   /   Cavo returns two patrol boats to service. The engineer who used to swap the motor between them finally gets a weekend off.")
+  if s.signed.get("Battery")==s.turn: s.news.push_front(SEASONS[s.turn]+"   /   The mobile battery passes its ramp test. The dispatcher keeps a socket free for the medicine lockers.")
  s.turn+=1
- s.pools.Authority=mini(6,s.pools.Authority+2)
+ s.pools.Authority=mini(6,s.pools.Authority+recovery())
  return true
 
 func close_turn(expected:int)->bool:
@@ -384,8 +450,16 @@ func hearing_ids()->Array[String]:
    if get_var("Cash")<1500000 and votes()<106 and not (get_var("clearance") or get_var("relief_talks")): result.append("bread")
  return result
 
+func invitation()->String:
+ if not modern() or s.pending!="": return ""
+ if s.turn==2 and not (get_var("school_visit") or get_var("quiet_day")): return "kitchen_table"
+ if s.turn==3 and not (get_var("joint_route") or get_var("estate_bus") or get_var("quay_bus")): return "heat_network"
+ if s.turn==4 and not (get_var("shared_call") or get_var("shared_note")): return "sunday_home"
+ return ""
+
 func readiness()->int:
- return get_var("refit")+get_var("lit_port")+get_var("convoy")
+ var refitted:=get_var("refit") if not modern() or s.turn>=3 else 0
+ return maxi(refitted,get_var("equipment_ready"))+get_var("lit_port")+get_var("convoy")
 
 func minister_advice(k:String)->String:
  if k in s.signed or s.calibration=="022": return ""
@@ -394,7 +468,8 @@ func minister_advice(k:String)->String:
    if get_var("yard_pact") and s.turn<=2: return "Rima Sol   /   The tutors have until June. Funding now keeps three yard deputies with Tal."
    if get_var("yard_pact"): return "Rima Sol   /   The June vote has passed. Training can still help students, but the deputies are free to vote as they please."
   "Passage":
-   return "Tarin Vale   /   "+("The refit gives us a head start. Either supply run will do." if get_var("refit") else "We missed the refit. We need both the August pier and a winter convoy. Each takes two reserve units.")
+   if get_var("Battery"): return "Tarin Vale   /   The mobile battery can run the August ramp without drawing on the grid. Dispatch it when the harbour calls."
+   return "Tarin Vale   /   "+("Our patrols are ready. Either supply run will do." if get_var("refit") or get_var("equipment_ready") else "We lack working patrols. We need both the August pier and a winter convoy. Each takes two reserve units.")
   "Bond","Notes":
    if get_var("books_pact"): return "Elena Marović   /   I’ll publish the terms. Every crown we borrow goes on the books as debt."
   "Freight":
@@ -428,7 +503,7 @@ func crisis_note()->String:
  if s.calibration=="022": return ""
  if get_var("Passage"):
   if get_var("truce"): notes.append("Ceasefire signed. Winter demobilisation still costs 180M.")
-  else: notes.append("War with Karsin   •   %d/2 supply conditions met. Refits, August lights and the final convoy each count once. Fewer than two means defeat."%readiness())
+  else: notes.append("War with Karsin   •   %d/2 supply conditions met. Working patrols, August supply and the final convoy each count once. Fewer than two means defeat."%readiness())
  elif get_var("accord"): notes.append("Mera accord   •   Both survey crews have access.")
  elif get_var("standstill"): notes.append("East Sound   •   Survey suspended under the standstill.")
  elif s.turn==3: notes.append("East Sound   •   Without an agreement or a funded crossing the crews must withdraw. Coastal support will fall.")
@@ -490,11 +565,14 @@ func read_save(path:String)->Dictionary:
   if not v.get(k) is Array: return {}
  if not v.get("turn") is float or v.turn!=floor(v.turn) or v.turn<1 or v.turn>5 or v.ledger.size()!=v.turn-1: return {}
  v.calibration=v.get("calibration","022" if v.has("econ") else "023")
- if not v.calibration in ["022","023","029"]: return {}
+ if not v.calibration in ["022","023","029","030"]: return {}
  var archived:bool=v.calibration=="022"
  var tables:Dictionary=old_rules if archived else current_rules
  var engine:RefCounted=current
  if archived: engine=prior
+ if v.calibration=="029":
+  engine=original
+  tables=original_rules
  if v.calibration=="023":
   engine=previous
   tables=previous_rules
@@ -528,6 +606,18 @@ func read_save(path:String)->Dictionary:
  for k in v.signed:
   if not tables.has(k) or not v.signed[k] is float or v.signed[k]<1 or v.signed[k]>mini(v.turn,tables[k][7]) or v.signed[k]!=floor(v.signed[k]): return {}
   v.signed[k]=int(v.signed[k])
+ if v.calibration=="030":
+  for group in [["school_visit","quiet_day"],["shared_call","shared_note"],["joint_route","estate_bus","quay_bus"]]:
+   var taken:=0
+   for key in group: taken+=int(v.flags.get(key,false))
+   if taken>1: return {}
+  if v.signed.get("Observers",2)<2: return {}
+  if v.flags.get("battery_used",false) and (not v.signed.has("Battery") or not v.flags.get("lit_port",false) or v.turn<4): return {}
+  if v.signed.has("Corridor"):
+   var safe:bool=v.flags.get("safe_return",false)
+   var joint:bool=v.flags.get("accord",false)
+   var rep:=int(v.flags.get("crew_line",false))+int(v.flags.get("mera",false))+int(joint)+int(safe)+int(v.signed.has("Observers"))-int(v.signed.has("Drives"))
+   if v.signed.Corridor!=3 or not (safe or joint) or rep<2 or v.signed.has("Passage"): return {}
  if v.signed.has("Lab") and (not v.signed.has("University") or v.signed.Lab<v.signed.University+tables.University[6]): return {}
  if v.signed.has("Stores") and (not v.signed.has("Passage") or v.signed.Stores!=4): return {}
  if v.signed.has("Passage") and (v.signed.Passage!=3 or not v.flags.get("war_motion",false) or v.flags.get("accord",false) or v.flags.get("standstill",false)): return {}
@@ -594,7 +684,7 @@ func read_save(path:String)->Dictionary:
 
 ## Conditional projection. Never invent future audiences or emergency draws.
 func winter_plan(extra:String="")->Dictionary:
- if s.calibration!="029" or s.pending!="" or s.turn>4: return {}
+ if s.calibration not in ["029","030"] or s.pending!="" or s.turn>4: return {}
  var copy=get_script().new()
  copy.s=s.duplicate(true)
  if extra!="" and not copy.trigger_decree(extra): return {}

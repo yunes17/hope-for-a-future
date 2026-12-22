@@ -1,6 +1,6 @@
 # Hope for a Future · Game rules and engine
 
-**Playable release 0.2.9 · 2050 campaign · Godot 4.8 standard · economic calibration 029.** This manual contains spoilers. A player can stop after section 2. A writer should also read 3–6 and 10. A simulation developer should read 7–12. For assignments and test commands see [AGENTS.md](AGENTS.md).
+**Playable release 0.3.0 · 2050 campaign · Godot 4.8 standard · economic calibration 030.** This manual contains spoilers. A player can stop after section 2. A writer should also read 3–6 and 10. A simulation developer should read 7–12. For assignments and test commands see [AGENTS.md](AGENTS.md).
 
 1. [The role and the calendar](#1-the-role-and-the-calendar)
 2. [How to read a decision](#2-how-to-read-a-decision)
@@ -57,7 +57,7 @@ Familial loyalty is invariant. Trust affects wording, access and willingness to 
 
 ## 4. Council, Assembly and personal influence
 
-**Three kinds of state.** Boolean flags remember events. Integer opinions range from −10 to +10 for River, Lantern, Tomas, Elin, Coast, Inland and Chamber. Resource pools start at 4/8 emergency Energy, 4/6 Authority and 2,800M cash before memories. Authority recovers two after each quarter, capped at six. Cash can fall below the reserve. Signed IDs also store their enactment quarter.
+**Three kinds of state.** Boolean flags remember events. Integer opinions range from −10 to +10 for River, Lantern, Tomas, Elin, Coast, Inland and Chamber. Resource pools start at 4/8 emergency Energy, 4/6 Authority and 2,800M cash before memories. Authority recovers three after each quarter, plus one if both River and Lantern are positive at settlement, capped at six. Older imports recover two. A fresh bill hearing and a new minister invitation are available each quarter subject to eligibility. Unused meetings do not accumulate. Cash, relationships and emergency stock carry forward. Cash can fall below the reserve. Signed IDs also store their enactment quarter.
 
 **Confidence.** There are 210 seats, 112 coalition members and an opening whip’s count of 109. A majority is 106. The active calculation is
 
@@ -83,6 +83,14 @@ Use Coast versus Inland and River versus Lantern. Differences of 0–2, 3–4, 5
 | Q4 | Tal’s spare plate | Meeting both women privately and attaining rapport ≥2 with each unlocks a joint statement worth +2 Chamber. Tal answering alone or separate statements lead to different letters. |
 
 Read-only profiles never grant a meeting. A deputy recruited for one vote does not revise an earlier receipt. Private memories can alter the end letters even when the same national outcome occurs.
+
+### Public confidence and personal time in 030
+
+Signing a project applies support immediately, once, after its vote. The dossier previews the actual change after the ±10 cap and the Gazette records the response. For example the foundry and engineering laboratory each earn one Inland point on funding. Their production still waits for delivery. A public reaction never counts as a completed site.
+
+Public satisfaction equals household confidence plus Inland, Coast, River and Lantern, minus both division penalties, bounded to 0–100. This reads the existing state. It never pays a second automatic vote for household confidence. July’s overnight bus network can recruit a volunteer crew at 50 or more with both faiths positive. Choosing both routes earns +1 each region and +2 Chamber. Choosing either single route gives +2 locally and −1 to the other region. A player can build trust before opening this optional conversation.
+
+April’s optional conversation with Elin concerns an imitation of the late Queen’s voice. The school or private afternoon choice returns in October. Both add one Elin. The October conversation reflects completed projects or a hospital message. A joint call or written reply adds one Elin and can return in a quiet December. Skipping either is safe. These scenes and the July housing call are independent of the minister slot and never repeat after a decision.
 
 ## 5. Year of decisions
 
@@ -114,13 +122,22 @@ The relief-road audience appears while cash is below 1,500M and confidence below
 
 ## 6. Foreign affairs and final outcomes
 
+### Equipment and trade in 030
+
+The Assembly can order patrol drives through June for 85M. Coastal approval rises immediately. Delivery at the next quarter supplies the equipment condition. A spring refit supplies that same condition from July, never two. The Crown can lease a mobile harbour battery through June for 50M and one authority. Delivery makes a third choice available during August. Dispatching it keeps the ramp and medical refrigeration running, adds one Coast and satisfies August supply without drawing strategic stock. Approval alone cannot do so.
+
+Mera standing equals direct crew contact + mediation + survey accord + guaranteed fishing + independent inspectors − patrol drive procurement − twice a war mandate. Each term is a flag worth one before weighting. In July a survey accord or protected fishing opens a freight proposal. At standing 2 or above, 106 votes and with funding, spend 25M to exchange berths. Karsin accepts the shared seal. Lower standing can be repaired through independent cargo checks in Q2 or Q3 for 15M, one authority and one Coast point. War or an ordinary standstill closes the route.
+
+The agreement removes July and August’s 5% route reduction just like existing ferry protection. The monthly economic sample uses a temporary route plan. No ferry receipt, additional fee or second capacity bonus is created. Trade still depends on output. Karsin’s behaviour is scripted and responds to decisions. No foreign state runs an autonomous turn.
+
+
 Karsin claims the survey waters of East Sound. Mera can mediate for fishing crews. The national briefing displays a dated situation through the current session and one authored dispatch. It is a read-only interpretation of current choices. A motion, an authorised war and a ceasefire produce distinct messages. Karsin and Mera do not independently run economies or take hidden turns.
 
 1. Mera talks in April unlock a July joint survey (+2 Coast). Refit instead supplies one readiness condition.
 2. A regular standstill costs two Coast. Tarin’s crew agreement can reduce the loss to one and keep fishing passage. A motion simply reveals Passage. If July posts without a signed mandate or settlement, the regular standstill applies once.
 3. Passage requires 106 votes in July, 180M in Q3 and another 180M in Q4. Winter cost remains even after a ceasefire. The August harbour restart matters independently of April.
 4. In October, hold, spend two Energy on the last convoy or accept a ceasefire (−1 Coast). If no choice is made, only existing readiness counts. A depot transfer alone does not dispatch a convoy.
-5. A ceasefire overrides combat resolution. Otherwise two or three of refit, lit port and convoy win access. Zero or one means defeat. Peaceful outcomes distinguish a joint survey, protected fishing and ordinary standstill.
+5. A ceasefire overrides combat resolution. Otherwise two or three of operational patrols, lit port and convoy win access. Zero or one means defeat. Peaceful outcomes distinguish a joint survey, protected fishing and ordinary standstill.
 
 **December composes results in order.** A military victory can coexist with a confidence defeat. Fiscal stress alone cannot produce a war. The inequalities below use unrounded closing values. M denotes million crowns.
 
@@ -244,6 +261,8 @@ The following reference is checked against the loaded game tables. Edit the sour
 | `Freight` Prioritise freight sailings | Transport · Cavo | 15 × 1 | 1 | 3 | Coast -1 | — |
 | `Stores` Release naval depot stocks | Defence · Cavo | 45 × 1 | 1 | 4 | Coast -1, Energy +2 | — |
 | `Siding` Reconnect the royal freight siding | Transport · Cavo | 70 × 1 | 2 | 3 | Inland -1, Coast +1 | — |
+| `Battery` Lease a mobile harbour battery | Defence · Cavo | 50 × 1 | 1 | 2 | Coast +1, Inland -1 | — |
+| `Observers` Admit independent cargo inspectors | Diplomacy · Cavo | 15 × 1 | 1 | 3 | Coast -1 | — |
 
 ### Assembly
 
@@ -261,8 +280,10 @@ The following reference is checked against the loaded game tables. Edit the sour
 | `Extension` Connect the maternity wing | Health · Venn | 60 × 1 | 0 | 4 | Inland +1, Energy +1 | +2 |
 | `Passage` Authorise the armed crossing | Defence · Cavo | 180 × 2 | 0 | 3 | Chamber -1 | +0 |
 | `University` Open Daran Technical University | Education · Daran | 75 × 2 | 0 | 2 | Inland +1 | +2 |
-| `Lab` Fit out the engineering lab | Education · Daran | 55 × 1 | 0 | 3 | — | +2 |
-| `Foundry` Refit the Venn foundry | Industry · Venn | 65 × 2 | 0 | 2 | — | +2 |
+| `Lab` Fit out the engineering lab | Education · Daran | 55 × 1 | 0 | 3 | Inland +1 | +2 |
+| `Foundry` Refit the Venn foundry | Industry · Venn | 65 × 2 | 0 | 2 | Inland +1 | +2 |
+| `Drives` Order modular patrol drives | Defence · Cavo | 85 × 1 | 0 | 2 | Coast +1 | +2 |
+| `Corridor` Ratify the Mera freight agreement | Diplomacy · Cavo | 25 × 1 | 0 | 3 | Coast +2, Inland -1 | +2 |
 
 ### Cabinet memory weights
 
@@ -307,11 +328,11 @@ The following reference is checked against the loaded game tables. Edit the sour
 
 ## 11. Save compatibility and replay
 
-Current manual file is `user://hope029.json`. Automatic interruptions use `user://hope029.json.auto`. These are Godot user data paths, outside the project. Each slot replaces its own previous entry. Resume a checkpoint from the beginning of its urgent conversation. There is no mid-sentence save.
+Current manual file is `user://hope030.json`. Automatic interruptions use `user://hope030.json.auto`. These are Godot user data paths, outside the project. Each slot replaces its own previous entry. Resume a checkpoint from the beginning of its urgent conversation. There is no mid-sentence save.
 
 - save_game writes a temporary file, closes it, checks read_save and renames on success. A failed read leaves the active campaign unchanged. Use an isolated path for tests.
 - The loader validates structure, integer counts, legal chronology for selected special projects, month counts and arithmetic, bounded resource pools and quarterly receipts. It rebuilds the economy using the original calibration and signed quarters. Compare reports and cash changes exactly. An imported government history is not exhaustively re-simulated from every line of dialogue.
-- Schema 2050 is separate from release version. Current calibration 029 extends sim/economy.gd in sim/development.gd. Imports from 0.2.8 and earlier using 023 retain sim/economy.gd, 21 files, no new construction options and the requirement to meet all three growth targets. Earlier 022 games use sim/economy022.gd and content/v022, twelve proposals and the original vote rule. Older saves containing econ without a calibration are interpreted as 022. Pre-economic history keeps former receipts and starts the newer model at a full-quarter boundary. The original 2027 schema remains isolated.
+- Schema 2050 is separate from release version. Current calibration 030 extends 029 via sim/living.gd. The 0.2.9 slots retain 029, its 25 measures, original reactions and two-point refresh. The shared Ink text may change. New seasonal invitations and policies require a fresh 030 reign. Calibration 029 extends sim/economy.gd in sim/development.gd. Imports from 0.2.8 and earlier using 023 retain sim/economy.gd, 21 files, no new construction options and the requirement to meet all three growth targets. Earlier 022 games use sim/economy022.gd and content/v022, twelve proposals and the original vote rule. Older saves containing econ without a calibration are interpreted as 022. Pre-economic history keeps former receipts and starts the newer model at a full-quarter boundary. The original 2027 schema remains isolated.
 - Current politics version 2 applies to ongoing 023 imports. An earlier completed campaign keeps its historical confidence calculation. No meeting or promise is invented on migration. Earlier releases remain in their own slots. Back up copies before testing.
 
 ## 12. Worked checks and boundaries

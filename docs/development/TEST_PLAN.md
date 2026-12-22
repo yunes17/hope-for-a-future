@@ -27,6 +27,7 @@ godot --headless --script tests/ink_check.gd
 | foundation.gd, prologue.gd, run.gd | Frozen legacy campaign, order packages and 2027 UI. Never run capture_baseline.gd as ordinary verification. |
 | ink_check.gd, origins.gd | Opposite full-year paths with real Ink, name, navigation and interrupts. Opening combinations and older saves. |
 | economy.gd, recovery.gd | 32 policy combinations, pure forecast, prices, tax, power, jobs, sectors, recovery and calibration 022 replay. |
+| living.gd | Immediate reactions, faith support, equipment, both Mera routes, optional family scenes, August backup, non-stacking and legacy 029. |
 | development.gd | Phase dates, unchanged plan projection, sector arithmetic, old saves and economic qualification. |
 | loyalty.gd | Rescheduled family promise, Varo, project visibility, expansion payments and 023 history. |
 | state_council.gd | War, ceasefire, economic outcomes, confidence, political promises and diplomacy. Some routes use a simulation shortcut. |

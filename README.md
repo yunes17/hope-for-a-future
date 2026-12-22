@@ -1,12 +1,16 @@
-# Hope for a Future • 0.2.9
+# Hope for a Future • 0.3.0
 
 **Resuming development?** Start with [AGENTS.md](AGENTS.md), [current state](docs/development/CURRENT_STATE.md) and [the handoff](docs/development/HANDOFF.md). [Game rules and engine](GAME_RULES_AND_ENGINE.md) explains all active systems and contains spoilers.
 
 Extract to a fresh directory. Import project.godot in Godot 4.8 standard, let the editor finish importing, then press F5. Choose Begin a reign. All play is offline. The Ink source has already been compiled.
 
-## New in 0.2.9
+## New in 0.3.0
 
-Start a new reign for the development rules. Open **Council → National development** to compare the university, foundry and freight siding. Check the winter estimate before approving work. The engineering lab appears only after a January campus has opened in July. Treasury shows how to qualify for prosperity. Earlier reigns retain their own economic rules.
+Start a new reign for the latest rules. Projects change support on approval. The briefing shows the public mood, military readiness and Mera’s terms. Open Council → Assembly → Defence for patrol equipment or Royal decrees → Defence for harbour backup. In spring and autumn look for Elin on the map. July brings a community transport decision. Orders, family and political audiences are separate.
+
+## National development
+
+Open **Council → National development** to compare the university, foundry and freight siding. Check the winter estimate before approving work. The engineering lab appears only after a January campus has opened in July. Treasury shows how to qualify for prosperity. Earlier reigns retain their own economic rules.
 
 The national briefing now carries dispatches from Karsin and Mera. Their messages change after negotiations, mobilisation, resupply and a ceasefire. The developer guide includes a rules table check and a single active backlog.
 
@@ -22,7 +26,7 @@ In January open Council and choose **A committee afternoon**. Return to the Coun
 
 The Treasury tracks the peacetime growth target. The Gazette remembers political agreements. The December review combines the economy, foreign affairs and confidence vote. This release still covers one year. For exact outcome rules see docs/architecture/STATE_COUNCIL.md, which contains spoilers.
 
-The 25 proposals appear as circumstances change. Check the Cavo manifest, release the transformer and fund Venn early enough to finish both construction quarters. The maternity wing can then go to a vote. Elin helps during the February emergency. The autumn council offers a decision on Assembly security. You can continue a 0.2.8, 0.2.7, 0.2.6, 0.2.5, 0.2.4 or 0.2.3 save without overwriting it. In Council meet Elena and Rima during January or April. Return in July or October for their follow-up. Treasury → National economy → Explore 19 industries shows the breakdown. To resume an old campaign use the menu entry for 0.2.2. Those worlds keep their original economics and 12 proposals. Saving uses a separate 0.2.9 slot.
+The 29 proposals appear as circumstances change. Check the Cavo manifest, release the transformer and fund Venn early enough to finish both construction quarters. The maternity wing can then go to a vote. Elin helps during the February emergency. The autumn council offers a decision on Assembly security. You can continue a 0.2.9, 0.2.8, 0.2.7, 0.2.6, 0.2.5, 0.2.4 or 0.2.3 save without overwriting it. In Council meet Elena and Rima during January or April. Return in July or October for their follow-up. Treasury → National economy → Explore 19 industries shows the breakdown. To resume an old campaign use the menu entry for 0.2.2. Those worlds keep their original economics and 12 proposals. Saving uses a separate 0.3.0 slot.
 
 ## The economy
 

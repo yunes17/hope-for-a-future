@@ -25,6 +25,7 @@ try {
     Invoke-GodotCheck @("--headless", "--script", "tests/panel_bounds.gd")
     Invoke-GodotCheck @("--headless", "--script", "tests/dispatches.gd")
     Invoke-GodotCheck @("--headless", "--script", "tests/development.gd")
+    Invoke-GodotCheck @("--headless", "--script", "tests/living.gd")
     Invoke-GodotCheck @("--headless", "--script", "tools/check_handoff.gd")
 }
 finally {
