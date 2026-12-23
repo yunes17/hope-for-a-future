@@ -1,3 +1,7 @@
+# Hope for a Future • 0.3.5
+
+Adds a pre-oath call and a four-season Crown airfield story, a personal piano visit, conditional December agenda, nine new proposals, five additional cabinet profiles and two paintings. Separates air cargo, territorial engineers and sea logistics. Adds solar, district heat and battery investment. Reorganises financial reports and signing costs, high-contrast definitions, circular portraits, lower dialogue and urgent navigation. Retires pre-0.3 menu imports. Saves use hope035.json.
+
 # Hope for a Future • 0.3.4
 
 Splits Tal’s January audience, adds Nela Vos at Isel, and checks both the October document and the monarch’s question against the April release. Includes a 24-route continuity test. Adds a painted kitchen and atlas, speaker roles, quarter cards, dated letters, a parchment signature with wax animation, context sounds, a full-size title, clearer vote and Treasury figures and corner tools. The 032 economy and 39 proposals are unchanged. Writes hope034.json and imports prior slots separately.

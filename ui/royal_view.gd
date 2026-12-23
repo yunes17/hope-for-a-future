@@ -28,6 +28,12 @@ func _ready():
  theme=Theme.new()
  theme.default_font=BODY
  theme.default_font_size=18
+ theme.set_color("font_color","TooltipLabel",Color("fff6df"))
+ theme.set_font("font","TooltipLabel",BODY)
+ theme.set_font_size("font_size","TooltipLabel",18)
+ var tip:StyleBoxFlat=style("081627",12)
+ tip.border_color=Color(GOLD)
+ theme.set_stylebox("panel","TooltipPanel",tip)
  theme.set_stylebox("normal","Button",style(PANEL,9))
  theme.set_stylebox("hover","Button",style("2c475c",9))
  theme.set_color("font_color","Button",Color(GOLD))
@@ -118,7 +124,15 @@ func art(x,w):
  place(edge,x,0,2,820)
 
 func money(n):
- return String.num(float(n)/1000.0,3).trim_suffix(".0")+"M"
+ var value:=absi(int(n))
+ var parts:=String.num(value*0.001,1).split(".")
+ var whole:String=parts[0]
+ var i:=whole.length()-3
+ while i>0:
+  whole=whole.insert(i,",")
+  i-=3
+ if value>0 and value<50: return ("−" if n<0 else "")+"<0.1M"
+ return ("−" if n<0 else "")+whole+("."+parts[1] if parts.size()>1 and parts[1]!="0" else "")+"M"
 
 func confirm_leave():
  var d=ConfirmationDialog.new()
@@ -148,7 +162,7 @@ func centered(parent:Control,value:String,large:=false,tint:=WHITE)->Label:
  label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
  return label
 
-func frame_at(x:int,y:int,w:int,h:int,tint:=PANEL,edge:=GOLD)->void:
+func frame_at(x:int,y:int,w:int,h:int,tint:=PANEL,edge:=GOLD)->Panel:
  var panel:=Panel.new()
  var ink_style:StyleBoxFlat=style(tint,8)
  ink_style.border_color=Color(edge).darkened(0.45)
@@ -157,6 +171,7 @@ func frame_at(x:int,y:int,w:int,h:int,tint:=PANEL,edge:=GOLD)->void:
  panel.add_theme_stylebox_override("panel",ink_style)
  panel.mouse_filter=Control.MOUSE_FILTER_IGNORE
  place(panel,x,y,w,h)
+ return panel
 
 func stat_tile(x:int,y:int,w:int,label:String,value:String,tint:=GREEN)->void:
  frame_at(x,y,w,106,"122438",tint)
@@ -169,13 +184,7 @@ func speaker_card(parent:Control,who:String,pic:int)->VBoxContainer:
  row.add_theme_constant_override("separation",16)
  parent.add_child(row)
  if pic>=0:
-  var head:=TextureRect.new()
-  head.texture=portrait(pic)
-  head.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
-  head.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
-  head.custom_minimum_size=Vector2(48,60)
-  head.size_flags_vertical=SIZE_SHRINK_BEGIN
-  row.add_child(head)
+  row.add_child(preload("res://ui/face.gd").new(portrait(pic)))
  var words:=VBoxContainer.new()
  words.size_flags_horizontal=SIZE_EXPAND_FILL
  row.add_child(words)
@@ -183,7 +192,7 @@ func speaker_card(parent:Control,who:String,pic:int)->VBoxContainer:
  words.add_child(plate)
  var label:Label=line(plate,who,18,GREEN if who=="You" else GOLD)
  label.autowrap_mode=TextServer.AUTOWRAP_OFF
- var roles:={"Elin":"Your sister","Tomas":"Your uncle · Head of the household","Iven Tal":"Prime minister","Leda":"Night nurse at Venn","Nela Vos":"Ferry dispatcher at Isel","Marek":"Machinist from Keld","Elena Marović":"Finance minister","Rima Sol":"Labour minister","Tarin Vale":"Foreign minister"}
+ var roles:={"Sera Orr":"Aircraft mechanic","Davin Orr":"Workshop supervisor","Adel Renn":"Defence minister","Ina Ser":"Justice minister","Milo Arven":"Transport minister","Elin":"Your sister","Tomas":"Your uncle · Head of the household","Iven Tal":"Prime minister","Leda":"Night nurse at Venn","Nela Vos":"Ferry dispatcher at Isel","Marek":"Machinist from Keld","Elena Marović":"Finance minister","Rima Sol":"Labour minister","Tarin Vale":"Foreign minister"}
  if roles.has(who):
   var role:Label=line(plate,"   ·   "+roles[who],18,MUTED)
   role.size_flags_horizontal=SIZE_EXPAND_FILL

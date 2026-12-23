@@ -67,3 +67,7 @@ On desktop, listen before and after the reminder, then toggle mute. Confirm asse
 ## Card checks
 
 Run godot --headless --resolution 1920x1080 --script tests/cards.gd. Confirm that a standalone Windows launch fills the display, F11 returns to a resizable window, controls remain reachable, and the last line of each reply is visible. Try the map arrows, every briefing topic, a cancelled signature, Treasury after a loan, and both routes of the Venn visit. Check who is speaking on a multi-person exchange and whether a reader can state the issue before answering. Keep the source checkout stable during the suite.
+
+## 0.3.5 acceptance
+
+Run tests/estate.gd for payment timing, energy, defence, two leases, appeals, confidence, the coup and the price on the parchment. In an exported build start with the switchboard, defer Fuel, find Health, then compare closing cash before and after. Meet the Kes staff in all four quarters. Try an August flight and separately an evacuation. Verify that the terminal, Gazette and fleet report agree. Inspect a short scene after a long one and hover over Kes at both ends of a line. On Windows check F11, the header, the sound mix and high DPI. Record unprompted feedback separately.

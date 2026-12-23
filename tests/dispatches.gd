@@ -51,6 +51,9 @@ func _initialize()->void:
   game.set_flag("war_motion",true)
   if not game.trigger_decree("Passage"): failures+=1
   expect(game,"war")
+  game.set_flag("air_drop",true)
+  expect(game,"air")
+  game.set_flag("air_drop",false)
   game.run_months(3)
   if action!="truce":
    game.set_flag("lit_port",true)

@@ -48,6 +48,8 @@ func run()->void:
  verify(ui.find_children("*","Label",true,false).any(func(n):return n.text=="Hope for a Future" and n.get_theme_font_size("font_size")==52),"title size")
  button("Begin a reign    →").pressed.emit()
  await fits("accession")
+ button("Answer the switchboard").pressed.emit()
+ await fits("call")
  button("Go down to the kitchen").pressed.emit()
  await fits("kitchen")
  verify(ui.size==Vector2(1360,820) and absf(ui.position.x-48.5)<1 and absf(ui.position.y)<1,"16:9 stage "+str(ui.position))

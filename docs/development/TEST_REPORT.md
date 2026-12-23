@@ -1,13 +1,19 @@
-# Release verification · 0.3.4
+# Release verification · 0.3.5
 
 The test environment is Linux with Godot 4.8 standard, headless. This is a point-in-time report. Rerun [the test plan](TEST_PLAN.md) for a changed checkout.
 
 - The baseline game was exercised before the handoff revision. The updated suites cover the current campaign, the frozen 2027 prototype and saved fixtures. Counts measure assertions, not unique player paths.
-- The current dispatch suite covers 23 checks across 15 authored messages, an empty legacy or review response, and read-only lookup. It supplies selected flags directly for branch isolation. Independent campaign tests play Ink scenes.
+- The current dispatch suite covers the authored messages including the new air route, an empty legacy or review response, and read-only lookup. It supplies selected flags directly for branch isolation. Independent campaign tests play Ink scenes.
 - The handoff check compares generated values with the working rules. It cannot detect every stale sentence or judge the story.
 - Windows rendering, native launch, a real player’s save and unaided player comprehension remain unverified. The editor’s small embedded viewport may scale down a logically valid canvas.
 
 See the changelog for release-specific evidence. Do not carry an earlier run forward as proof of later behaviour.
+
+## 0.3.5 evidence
+
+The 0.3.4 baseline passed. During development the regression runner detected a detached conversation layout and later a stale generated policy table. The layout was fixed, the manual regenerated and the handoff check rerun. Clarity exercised 40 campaigns and 403 column views. Final separate checks passed for 24 continuity routes, 148 estate assertions and 48 policies in the manual.
+
+The exported Windows pack passed both campaign routes (1,209 checks) and 670 presentation checks in Linux headless Godot. A separate run advanced visible story controls through the switchboard, the four seasonal bridges and the December audience, using direct simulation calls for the desk orders and quarter transitions. Native Windows rendering, pointer hit testing, perceived pacing and the sound mix remain open.
 
 ## 0.3.4 evidence
 

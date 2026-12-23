@@ -12,6 +12,10 @@ You are resuming an existing, playable Godot project. The new monarch of Varenna
 
 **Authority.** Current user direction governs design. The source, executable tests and observed behaviour establish what ships. The manual describes those facts. Current state records what remains. [Design pillars](docs/vision/DESIGN_PILLARS.md) describe intent. The V4 specification, [archive](docs/archive/README.md) and old changelog entries are historical. Do not apply their 2027 schedules, “live” labels, constitutional limits or TODOs to 2050.
 
+## 0.3.5 handoff
+
+Start at [the new year test](tests/estate.gd). The live path begins with the switchboard. Tests calling start() directly enter the kitchen to preserve origin coverage. The visible Continue buttons use BRIDGES in court.gd to enter Kes and the piano scene before government business. Direct finish_chapter calls skip that transition. Check both the Ink branch and the visible route. No live 2027 or 0.2.x import links. Keep archived test fixtures separate. The December priority records intent without advancing the economic clock.
+
 ## Protect these decisions
 
 - Original fictional setting, optimistic and difficult. One unitary state. The elected prime minister and Assembly retain independent powers. Royal decrees have real executive force. Keep royal and Assembly business separate by subject, especially defence and finance. Distinguish confidence, individual bills and household sentiment.

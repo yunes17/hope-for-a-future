@@ -1,7 +1,7 @@
 extends RefCounted
 const Policy=preload("res://sim/policy.gd")
 const Annals=preload("res://sim/annals.gd")
-const SLOT="user://hope034.json"
+const SLOT="user://hope035.json"
 const Economy=preload("res://sim/economy.gd")
 const Legacy=preload("res://sim/economy022.gd")
 const Development=preload("res://sim/development.gd")
@@ -36,6 +36,7 @@ var rules:Dictionary:
   if s.calibration=="029": return original_rules
   if s.calibration=="030": return rules30
   return current_rules
+var estate:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/estate.json"))
 var current_rules:Dictionary={}
 var unlocks:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/unlocks.json"))
 var s: Dictionary={"politics":2,"calibration":"032","identity":0,"risk":0,"deals":{},"months":[],"offset":0,"pending":"","schema":2050,"king":"Sam","turn":1,"flags":{},"opinions":{"River":0,"Lantern":0,"Tomas":0,"Elin":0,"Coast":0,"Inland":0,"Chamber":0},"pools":{"Energy":4,"Authority":8,"Cash":2800000},"signed":{},"news":[],"ledger":[],"debug":false}
@@ -128,6 +129,9 @@ func _init()->void:
  for k in current.laws:
   current_rules[k]=current.laws[k].rule
   briefs[k]=current.laws[k].brief
+ for key in estate:
+  current_rules[key]=Policy.pack(estate[key])
+  briefs[key]=estate[key].brief
  s.econ=model.initial()
 
 func charter()->bool:
@@ -229,6 +233,8 @@ func get_var(key:String)->int:
  if key.begins_with("law_"):
   var id:=key.trim_prefix("law_")
   return int(id in current.laws and statute(briefs[id][0])==id)
+ if key=="air_ready": return int(s.turn>=3 and s.signed.has("Strip") and s.signed.has("Radar") and s.signed.Radar<s.turn)
+ if key=="engineers_ready": return int(s.signed.has("Reserve") and s.signed.Reserve<s.turn)
  if key=="equipment_ready": return int(delivered("Drives"))
  if key=="battery_ready": return int(delivered("Battery") and not get_var("battery_used"))
  if key=="volunteers": return int(modern() and satisfaction()>=volunteer_threshold() and get_var("River")>0 and get_var("Lantern")>0)
@@ -286,6 +292,7 @@ func division(k:String)->Dictionary:
  var hearing:=0
  if s.calibration!="022":
   extra=int(briefs[k][3])
+  if k=="Appeal" and get_var("appeal_backed"): extra+=2
   if (k=="Buy" and get_var("buy_hearing")) or (k=="Sell" and get_var("sale_hearing")): extra+=1
   if k in ["Notes","Bond","Tariff","Levy"] and forecast().close<1500000 and forecast(k).close>forecast().close: rescue=4
   if get_var("committee_"+k): hearing=3
@@ -377,6 +384,16 @@ func regional_response(report:Dictionary)->void:
   shift("Chamber",signi(net))
   s.news.push_front("Both regions moved together. Tal’s support changes by %+d."%signi(net))
 
+func obligations(q:int)->Dictionary:
+ var bills:Dictionary={}
+ if q<s.turn or q>4: return bills
+ for k in s.signed:
+  var r:=policy(k)
+  if r.cost>0 and (r.quarters==0 or q-s.signed[k]<r.quarters): bills[r.title]=r.cost*1000
+ if grant(s,q)>0: bills["Agreed travel grants"]=grant(s,q)
+ if q==3 and not s.signed.has("Bond"): bills["September principal"]=600000
+ return bills
+
 func forecast(extra:String="")->Dictionary:
  var plan:Dictionary=s.signed.duplicate()
  if extra!="" and extra in rules and not plan.has(extra): plan[extra]=s.turn
@@ -398,6 +415,9 @@ func revealed(k:String)->bool:
  if not rules.has(k): return false
  if s.signed.has(k): return true
  var row:=policy(k)
+ if k in estate and s.calibration!="032": return false
+ if k in ["Trust","Rent"] and (s.turn!=4 or not get_var("lease_heard") or get_var("Trust") or get_var("Rent")): return false
+ if k=="Appeal" and s.turn<2: return false
  if k=="Corridor" and (s.turn!=3 or not (get_var("accord") or get_var("safe_return")) or get_var("Passage")): return false
  if k=="Observers" and (get_var("war_motion") or s.turn<2 or get_var("Corridor") or get_var("Passage") or (get_var("standstill") and not get_var("safe_return"))): return false
  if k=="Drives" and get_var("refit"): return false
@@ -468,6 +488,7 @@ func month_supply(m:int)->int:
  return 1+int(get_var("Grid") and m>3*s.signed.Grid)+int(m<=3 and get_var("Fuel"))
 
 func month_demand(m:int)->int:
+ if m==12 and int(s.signed.get("Heat",99))+2<=4: return 1
  return 2 if m in [1,2,7,8,12] else 1
 
 func reserve_outlook()->Dictionary:
@@ -477,6 +498,7 @@ func reserve_outlook()->Dictionary:
   stock+=month_supply(month)-month_demand(month)
   if stock<0: cuts.append(MONTHS[month-1])
   stock=clampi(stock,0,8)
+ if s.signed.get("Cells")==s.turn: stock=mini(8,stock+2)
  return {"stock":stock,"cuts":cuts}
 
 func run_months(expected:int,answer:String="")->bool:
@@ -487,7 +509,9 @@ func run_months(expected:int,answer:String="")->bool:
    if get_var("ward_answered"):
     s.news.push_front("February   /   "+("Leda confirms the ward has heat." if get_var("called") else "The coast lends Venn a generator. A sailing is cancelled."))
   else:
-   s.news.push_front("August   /   "+("One ramp ran on mobile power. The supply ship got away." if get_var("battery_used") else ("Harbour lights restored." if get_var("lit_port") else "Hundreds stranded at Cavo overnight.")))
+   if get_var("air_drop"): s.news.push_front("August   ·   The air force flies stores from Kes. Ferry passengers wait until dawn.")
+   elif get_var("evac"): s.news.push_front("August   ·   The reserve restores the passenger ramp. Freight stays ashore.")
+   else: s.news.push_front("August   /   "+("One ramp ran on mobile power. The supply ship got away." if get_var("battery_used") else ("Harbour lights restored." if get_var("lit_port") else "Hundreds stranded at Cavo overnight.")))
   s.pending=""
  var f:=forecast()
  var start:int=2800000 if s.ledger.is_empty() else s.ledger.back()[3]
@@ -552,6 +576,10 @@ func run_months(expected:int,answer:String="")->bool:
  if modern():
   if s.signed.get("Drives")==s.turn: s.news.push_front(SEASONS[s.turn]+"   /   Cavo returns two patrol boats to service. The engineer who used to swap the motor between them finally gets a weekend off.")
   if s.signed.get("Battery")==s.turn: s.news.push_front(SEASONS[s.turn]+"   /   The mobile battery passes its ramp test. The dispatcher keeps a socket free for the medicine lockers.")
+ if s.signed.get("Cells")==s.turn:
+  var added:=shift("Energy",2)
+  s.news.push_front("Venn connects its new battery banks. Emergency stock now stands at %d of 8."%added)
+ if s.signed.get("Sun",99)+1==s.turn: s.news.push_front("The estates finish wiring the roofs. Next quarter the utility can cancel eight units of foreign power.")
  s.turn+=1
  s.pools.Authority=mini(authority_cap(),s.pools.Authority+recovery())
  return true
@@ -586,7 +614,7 @@ func invitation()->String:
 
 func readiness()->int:
  var refitted:=get_var("refit") if not modern() or s.turn>=3 else 0
- return maxi(refitted,get_var("equipment_ready"))+get_var("lit_port")+get_var("convoy")
+ return maxi(refitted,get_var("equipment_ready"))+maxi(get_var("lit_port"),get_var("air_drop"))+get_var("convoy")
 
 func minister_advice(k:String)->String:
  if k in s.signed or s.calibration=="022": return ""
@@ -595,6 +623,7 @@ func minister_advice(k:String)->String:
    if get_var("yard_pact") and s.turn<=2: return "Rima Sol   /   The tutors have until June. Funding now keeps three yard deputies with Tal."
    if get_var("yard_pact"): return "Rima Sol   /   The June vote has passed. Training can still help students, but the deputies are free to vote as they please."
   "Passage":
+   if get_var("air_ready"): return "Adel Renn   ·   Kes can cover the August shipment by air. We would still need serviceable patrols or a winter convoy."
    if get_var("Battery"): return "Tarin Vale   /   The mobile battery can run the August ramp without drawing on the grid. Dispatch it when the harbour calls."
    return "Tarin Vale   /   "+("Our patrols are ready. Either supply run will do." if get_var("refit") or get_var("equipment_ready") else "We lack working patrols. We need both the August pier and a winter convoy. Each takes two reserve units.")
   "Bond","Notes":
@@ -613,6 +642,7 @@ func dispatch_id()->String:
   if get_var("truce"): return "truce"
   if get_var("convoy"): return "lift"
   if get_var("hold_line"): return "hold"
+  if get_var("air_drop"): return "air"
   if s.turn==4: return "pier" if get_var("lit_port") else "missed"
   return "war"
  if get_var("accord"): return "accord"
@@ -660,6 +690,29 @@ func foreign_result()->String:
  if get_var("safe_return"): return "The survey is suspended. Both fishing fleets use the agreed check-in channel. The patrols leave their passage open."
  if get_var("standstill"): return "The survey season ends without a shot. Karsin still controls the lane."
  return ""
+
+func next_year()->String:
+ if s.turn!=5: return ""
+ if coup(): return "The guard has taken the chamber. The Speaker asks the district courts to preserve the roll call. No new royal orders can be issued."
+ if national_result().begins_with("Civil war"): return "The mayors offer a January meeting on safe routes for food deliveries. Neither side has agreed to disarm."
+ var lines:=PackedStringArray()
+ if national_result().begins_with("Economic crash"): lines.append("The banks will reopen only after a payroll guarantee. The first talks are set for 2 January.")
+ elif votes()<106: lines.append("The Speaker needs a new coalition. Until then, the cabinet can pay existing contracts but cannot propose a new budget.")
+ elif get_var("Passage"): lines.append("Tal wants a January vote on demobilisation. The crews are still waiting for their leave dates.")
+ elif get_var("accord"): lines.append("Mera wants an answer on the first joint survey revenues. Tal proposes a public dividend.")
+ else: lines.append("Tal has booked the first sitting in January for a debate on who sets rents on Crown land.")
+ if get_var("Trust"): lines.append("At Kes, the mechanics vote on their first manager next week. A bench by the south door has been cleared for trainees.")
+ elif get_var("Rent"): lines.append("The cargo operator has paid the first year in advance. The technicians need a new workshop. There is no second rent cheque in January.")
+ elif get_var("lease_heard"): lines.append("The south hangar opens on a monthly licence. The operator has put the spring intake on hold.")
+ if get_var("floor_heard") and get_var("Rent"): lines.append("The night shift has asked the carrier to put its bus guarantee in writing.")
+ if get_var("bench") and get_var("Rent"): lines.append("Rima has attached your promise of workshop space to the first question of the new session.")
+ if get_var("audit_bid") and get_var("Trust"): lines.append("The finance committee will ask why the published commercial bid lost to the cooperative.")
+ if get_var("next_estate"): lines.append("Your first request for 2051 is a workforce plan for each Crown lease. Kes will be the first case.")
+ elif get_var("next_budget"): lines.append("Your first request is a district hearing on the money already committed for 2051.")
+ elif get_var("next_leave"): lines.append("The defence ministry has been asked to publish a timetable for relief crews and leave.")
+ if get_var("duet"): lines.append("Elin sends you the rehearsal date. This time your name is printed alongside hers.")
+ elif get_var("back_row"): lines.append("Two seats in the back row are reserved under Elin’s surname. She says the smaller one is yours.")
+ return "\n\n".join(lines)
 
 func outcome()->String:
  var result:=PackedStringArray()
@@ -759,6 +812,11 @@ func read_save(path:String)->Dictionary:
  for k in v.signed:
   if not tables.has(k) or not v.signed[k] is float or v.signed[k]<1 or v.signed[k]>mini(v.turn,tables[k][7]) or v.signed[k]!=floor(v.signed[k]): return {}
   v.signed[k]=int(v.signed[k])
+ if v.signed.has("Trust") and v.signed.has("Rent"): return {}
+ for id in ["Trust","Rent"]:
+  if v.signed.has(id) and (v.signed[id]!=4 or not v.flags.get("lease_heard",false)): return {}
+ if v.flags.get("air_drop",false) and (v.turn<4 or not v.signed.has("Strip") or not v.signed.has("Radar") or v.flags.get("lit_port",false)): return {}
+ if v.flags.get("evac",false) and (v.turn<4 or not v.signed.has("Reserve") or v.flags.get("lit_port",false) or v.flags.get("air_drop",false)): return {}
  if v.calibration in ["031","032"]:
   var changed:Dictionary={}
   for k in v.signed:

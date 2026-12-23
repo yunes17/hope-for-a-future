@@ -1,55 +1,282 @@
 {
   "Elena": {
-    "name":"Elena Marović", "office":"Finance", "scene":"carbon", "title":"The carbon copy",
-    "invitation":"Elena has spotted a familiar address on a training application. She wants five minutes before the applications go to committee.",
-    "aim":"Publish a borrowing calendar that survives a change of government. Her son is an apprentice in Cavo. She wants him to get through the yard gate on his own merits.",
-    "memories":[
-      ["books_pact",1,"You gave her the committee afternoon to open the debt books."],
-      ["blind_review",2,"You asked the clerk to remove every applicant’s name, including her son’s."],
-      ["recused",1,"You honoured her request to step aside from the selection panel."],
-      ["shared_desk",1,"You brought the two ministers back to the same table."],
-      ["clearance",-1,"She objected to sending armed guards into relief queues."]
+    "name": "Elena Marović",
+    "office": "Finance",
+    "scene": "carbon",
+    "title": "The carbon copy",
+    "invitation": "Elena has spotted a familiar address on a training application. She wants five minutes before the applications go to committee.",
+    "aim": "Publish a borrowing calendar that survives a change of government. Her son is an apprentice in Cavo. She wants him to get through the yard gate on his own merits.",
+    "memories": [
+      [
+        "books_pact",
+        1,
+        "You gave her the committee afternoon to open the debt books."
+      ],
+      [
+        "blind_review",
+        2,
+        "You asked the clerk to remove every applicant’s name, including her son’s."
+      ],
+      [
+        "recused",
+        1,
+        "You honoured her request to step aside from the selection panel."
+      ],
+      [
+        "shared_desk",
+        1,
+        "You brought the two ministers back to the same table."
+      ],
+      [
+        "clearance",
+        -1,
+        "She objected to sending armed guards into relief queues."
+      ]
     ]
   },
   "Rima": {
-    "name":"Rima Sol", "office":"Labour", "scene":"stool", "title":"The green stool",
-    "invitation":"The yard has sent a photograph to the palace. Rima recognises a piece of furniture in the corner.",
-    "aim":"Give apprentices a say over their hours. She used to share a flat with Elena. Their oldest argument is about who gets to speak for the people on the early boat.",
-    "memories":[
-      ["students",1,"You gave the apprentices the floor."],
-      ["union_talk",1,"You asked her to speak directly to the ferry union."],
-      ["apprentice_chair",2,"You left the apprentices to choose their own representative."],
-      ["joint_minutes",1,"You asked her and Elena to record their disagreement together."],
-      ["Training",1,"You funded places at the technical college."],
-      ["Freight",-1,"The freight order displaced morning passengers."],
-      ["shared_desk",1,"She and Elena are writing the next timetable together."]
+    "name": "Rima Sol",
+    "office": "Labour",
+    "scene": "stool",
+    "title": "The green stool",
+    "invitation": "The yard has sent a photograph to the palace. Rima recognises a piece of furniture in the corner.",
+    "aim": "Give apprentices a say over their hours. She used to share a flat with Elena. Their oldest argument is about who gets to speak for the people on the early boat.",
+    "memories": [
+      [
+        "students",
+        1,
+        "You gave the apprentices the floor."
+      ],
+      [
+        "union_talk",
+        1,
+        "You asked her to speak directly to the ferry union."
+      ],
+      [
+        "apprentice_chair",
+        2,
+        "You left the apprentices to choose their own representative."
+      ],
+      [
+        "joint_minutes",
+        1,
+        "You asked her and Elena to record their disagreement together."
+      ],
+      [
+        "Training",
+        1,
+        "You funded places at the technical college."
+      ],
+      [
+        "Freight",
+        -1,
+        "The freight order displaced morning passengers."
+      ],
+      [
+        "shared_desk",
+        1,
+        "She and Elena are writing the next timetable together."
+      ]
     ]
   },
   "Tarin": {
-    "name":"Tarin Vale", "office":"Foreign affairs", "scene":"radio_hour", "title":"The shipping forecast",
-    "invitation":"Before the survey hearing, Tarin wants you to listen to a call from a fishing boat in East Sound.",
-    "aim":"Keep the fishing channel open even if talks on the seabed fail. Her family works those waters. She wants the crews to have a direct line to both coast guards.",
-    "memories":[
-      ["mera",1,"You invited fishing crews into the Mera talks."],
-      ["crew_line",2,"You let the crews negotiate their own check-in times."],
-      ["official_line",1,"You kept her family’s voices off the diplomatic record."],
-      ["safe_return",1,"The two coast guards accepted the crews’ check-in arrangement."],
-      ["Passage",-2,"She opposed the armed crossing. She continues to work for the crews’ return."],
-      ["truce",1,"You accepted the recall and ceasefire."]
+    "name": "Tarin Vale",
+    "office": "Foreign affairs",
+    "scene": "radio_hour",
+    "title": "The shipping forecast",
+    "invitation": "Before the survey hearing, Tarin wants you to listen to a call from a fishing boat in East Sound.",
+    "aim": "Keep the fishing channel open even if talks on the seabed fail. Her family works those waters. She wants the crews to have a direct line to both coast guards.",
+    "memories": [
+      [
+        "mera",
+        1,
+        "You invited fishing crews into the Mera talks."
+      ],
+      [
+        "crew_line",
+        2,
+        "You let the crews negotiate their own check-in times."
+      ],
+      [
+        "official_line",
+        1,
+        "You kept her family’s voices off the diplomatic record."
+      ],
+      [
+        "safe_return",
+        1,
+        "The two coast guards accepted the crews’ check-in arrangement."
+      ],
+      [
+        "Passage",
+        -2,
+        "She opposed the armed crossing. She continues to work for the crews’ return."
+      ],
+      [
+        "truce",
+        1,
+        "You accepted the recall and ceasefire."
+      ]
     ]
   },
   "Tal": {
-    "name":"Iven Tal", "office":"Prime minister", "scene":"spare_plate", "title":"One more place",
-    "invitation":"Tal has kept the dining room after the household meeting. He wants to discuss who will answer to the Assembly in December.",
-    "aim":"Keep an elected cabinet in office through the succession. He wants ministers to own their decisions in public, even when doing so costs him votes.",
-    "memories":[
-      ["register",1,"You gave the committee the freight register."],
-      ["witness",1,"You accepted Elin’s offer to testify."],
-      ["guard_mandate",-2,"He opposed giving the chamber keys to the guard."],
-      ["relief_talks",1,"You backed joint relief escorts."],
-      ["shared_desk",2,"You invited both ministers to present a common account."],
-      ["tal_floor",1,"You trusted him to answer the opposition himself."],
-      ["separate_record",1,"You insisted both ministers’ objections stay in the minutes."]
+    "name": "Iven Tal",
+    "office": "Prime minister",
+    "scene": "spare_plate",
+    "title": "One more place",
+    "invitation": "Tal has kept the dining room after the household meeting. He wants to discuss who will answer to the Assembly in December.",
+    "aim": "Keep an elected cabinet in office through the succession. He wants ministers to own their decisions in public, even when doing so costs him votes.",
+    "memories": [
+      [
+        "register",
+        1,
+        "You gave the committee the freight register."
+      ],
+      [
+        "witness",
+        1,
+        "You accepted Elin’s offer to testify."
+      ],
+      [
+        "guard_mandate",
+        -2,
+        "He opposed giving the chamber keys to the guard."
+      ],
+      [
+        "relief_talks",
+        1,
+        "You backed joint relief escorts."
+      ],
+      [
+        "shared_desk",
+        2,
+        "You invited both ministers to present a common account."
+      ],
+      [
+        "tal_floor",
+        1,
+        "You trusted him to answer the opposition himself."
+      ],
+      [
+        "separate_record",
+        1,
+        "You insisted both ministers’ objections stay in the minutes."
+      ]
+    ]
+  },
+  "Borel": {
+    "name": "Borel Kest",
+    "office": "Energy",
+    "aim": "Reduce the import bill without confusing household power with the national emergency stock. He used to run the winter control room.",
+    "scene": "",
+    "memories": [
+      [
+        "Sun",
+        2,
+        "You granted access to Crown roofs."
+      ],
+      [
+        "Cells",
+        1,
+        "He has storage sites at Venn."
+      ],
+      [
+        "Grid",
+        1,
+        "Permanent power at Venn has funding."
+      ]
+    ]
+  },
+  "Adel": {
+    "name": "Adel Renn",
+    "office": "Defence",
+    "aim": "Keep a supply route open even when a port goes dark. She started as a transport pilot and dislikes plans that depend on a single runway.",
+    "scene": "",
+    "memories": [
+      [
+        "Radar",
+        1,
+        "The controllers can train together."
+      ],
+      [
+        "Strip",
+        2,
+        "The army has access to Kes."
+      ],
+      [
+        "Reserve",
+        1,
+        "Engineering units have paid training."
+      ]
+    ]
+  },
+  "Ina": {
+    "name": "Ina Ser",
+    "office": "Justice",
+    "aim": "Make public decisions open to appeal. As a magistrate she handled licence cases that outlasted the jobs at stake.",
+    "scene": "",
+    "memories": [
+      [
+        "Appeal",
+        2,
+        "The duty reviewer can correct errors."
+      ],
+      [
+        "Radar",
+        -1,
+        "Civil flight histories now enter a military system."
+      ],
+      [
+        "register",
+        1,
+        "You released the freight register."
+      ]
+    ]
+  },
+  "Milo": {
+    "name": "Milo Arven",
+    "office": "Transport",
+    "aim": "Preserve civilian schedules during mobilisation. His first job was dispatching night freight from Kes.",
+    "scene": "",
+    "memories": [
+      [
+        "Strip",
+        1,
+        "A second runway will reduce congestion."
+      ],
+      [
+        "Reserve",
+        1,
+        "Passenger ramps have a fallback crew."
+      ],
+      [
+        "Rent",
+        -1,
+        "Exclusive access limits smaller operators."
+      ]
+    ]
+  },
+  "Nara": {
+    "name": "Nara Vey",
+    "office": "Health",
+    "aim": "Keep care within reach of rural households. She practised in Keld before joining the Assembly.",
+    "scene": "",
+    "memories": [
+      [
+        "Fuel",
+        1,
+        "Winter fuel went to the ward."
+      ],
+      [
+        "Clinics",
+        2,
+        "Night shifts received funding."
+      ],
+      [
+        "bus_local",
+        1,
+        "Tests can be arranged closer to home."
+      ]
     ]
   }
 }

@@ -10,6 +10,7 @@
  "safe":["Karsin · Harbour master","We have the list of fishing boats. Both harbours will answer at six. The survey vessel is to stay in port."],
  "pause":["Karsin · Harbour notice","Our patrols have acknowledged the withdrawal. The survey lane stays closed under the six-month standstill."],
  "war":["Mera · Emergency desk","We have received reports of fighting at the buoy line. We will keep a civilian radio watch. Neither delegation has agreed to a ceasefire."],
+ "air":["Mera · Flight desk","Your supply flight reached the forward base. We still have a channel open for a ceasefire."],
  "pier":["Mera · Harbour observers","The lights came back. The supply boats made the crossing. We can still carry a ceasefire proposal between the two crews."],
  "missed":["Mera · Harbour observers","The pier stayed dark and the supply run was missed. We can relay a ceasefire request before the crews go out again."],
  "lift":["Mera · Harbour observers","We have logged the final supply boats leaving Cavo. Families can leave messages for the crews at our consulate."],

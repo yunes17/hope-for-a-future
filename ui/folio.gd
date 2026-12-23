@@ -76,3 +76,24 @@ func show_sheet(number:int)->void:
   motion.tween_property(rows,"position:x",0.0,0.16).from(-22.0 if number<last else 22.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
  previous.disabled=index==0
  forward.disabled=index==sheets.size()-1
+
+var backdrop:Panel
+var heading_box:Control
+
+func fit_dialogue(panel:Panel,heading:Control)->void:
+ backdrop=panel
+ heading_box=heading
+ while is_inside_tree() and not settled:
+  await get_tree().process_frame
+  if not is_inside_tree(): return
+ resize_dialogue()
+
+func resize_dialogue()->void:
+ if not is_instance_valid(backdrop): return
+ var height:=548.0 if not sheets.is_empty() else clampf(rows.get_combined_minimum_size().y+20,210,548)
+ position.y=783-height
+ size.y=height
+ rows.size.y=height if sheets.is_empty() else height-62
+ backdrop.position.y=position.y-70
+ backdrop.size.y=height+89
+ heading_box.position.y=position.y-57

@@ -15,3 +15,5 @@
 | Presentation | Dispatches are selected from observed state. They explain a foreign position but do not advance time, create treaties or independently run another economy. | Compare current cable, active mandate, truce and ending. Never promise autonomous strategy. |
 
 A reproduced failure belongs here with an exact starting state, steps, expected and actual behaviour, and associated test. Retire it once the fix is covered. Historical warnings about static calls, enum casts, integer division, incompatible ternaries and inherited control names are not open tasks unless reproduced.
+
+0.3.5 has four established private cabinet visit chains. The five additional members do not each have a private campaign. The war model resolves a dispute over East Sound. It models army engineering and air support choices but no separate land campaign. Older 0.3.x checkpoints can skip earlier scenes. Fresh play gives the complete chronology. The January agenda is prospective.

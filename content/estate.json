@@ -1,0 +1,205 @@
+{
+  "Sun": {
+    "title": "Lease the royal roofs for solar power",
+    "district": "Daran",
+    "cost": 55,
+    "authority": 2,
+    "deadline": 2,
+    "quarters": 2,
+    "effects": {
+      "Inland": 2,
+      "Chamber": -1
+    },
+    "problem": "Crown depots have long roofs and guaranteed daytime demand. A cooperative will fit panels if the estate pays for the connections.",
+    "advice": "After two quarters, replace eight imported power units. The national import bill falls by 80M per quarter. The Treasury receives no cheque.",
+    "news": "The estate opens its roofs to district installers.",
+    "case_for": "Energy minister Borel Kest wants to replace imported electricity without taking farmland.",
+    "case_against": "Finance wants competitive bids. A two-quarter commitment leaves less room for September debt.",
+    "brief": [
+      "Energy",
+      "Crown depots have long roofs and guaranteed daytime demand. A cooperative will fit panels if the estate pays for the connections.",
+      "A later start means another summer buying power abroad."
+    ]
+  },
+  "Heat": {
+    "title": "Convert district heating to ground loops",
+    "district": "Lyr",
+    "cost": 70,
+    "authority": 1,
+    "deadline": 2,
+    "quarters": 2,
+    "effects": {
+      "Inland": 1,
+      "Chamber": 1
+    },
+    "problem": "Old apartment blocks still draw on emergency generators when the district boilers trip. Boreholes under the tram depot could carry the winter load.",
+    "advice": "After two quarters, December demand falls from two emergency units to one. No extra electricity is generated.",
+    "news": "The tram depot makes room for the heating crews.",
+    "case_for": "Housing associations want fewer shutdowns and a predictable heating schedule.",
+    "case_against": "Tram operators will lose the repair yard for two quarters.",
+    "brief": [
+      "Energy",
+      "Old apartment blocks still draw on emergency generators when the district boilers trip. Boreholes under the tram depot could carry the winter load.",
+      "The tram company needs a final plan by June.",
+      3,
+      "District sponsors"
+    ],
+    "votes": 106
+  },
+  "Cells": {
+    "title": "Commission neighbourhood battery banks",
+    "district": "Venn",
+    "cost": 65,
+    "authority": 2,
+    "deadline": 3,
+    "quarters": 1,
+    "effects": {
+      "Inland": 1
+    },
+    "problem": "The grid has spare power overnight but no local storage for the morning peak.",
+    "advice": "After one quarter, add two emergency units once, up to eight. The banks remain available for local backup in 2051.",
+    "news": "Venn reserves five former tram substations for batteries.",
+    "case_for": "The Venn utility wants to charge batteries from off-peak generation.",
+    "case_against": "The fire service wants its own inspection team before accepting the sites. The price includes that team.",
+    "brief": [
+      "Energy",
+      "The grid has spare power overnight but no local storage for the morning peak.",
+      "The units cannot cover an outage in the signing quarter."
+    ]
+  },
+  "Radar": {
+    "title": "Connect civilian and air force radar",
+    "district": "Lyr",
+    "cost": 45,
+    "authority": 2,
+    "deadline": 2,
+    "quarters": 1,
+    "effects": {
+      "Chamber": -1,
+      "Coast": 1
+    },
+    "problem": "Small aircraft disappear between the airport and military tracking systems. A shared flight picture could keep cargo routes open during an outage.",
+    "advice": "Ready next quarter. With a prepared runway at Kes, enables August air supply. Radar alone cannot move freight.",
+    "news": "Civil controllers enter a joint training rotation.",
+    "case_for": "Air command wants pilots to use a second approach when the harbour loses power.",
+    "case_against": "Justice minister Ina Ser objects to retaining civilian flight logs on a military network.",
+    "brief": [
+      "Defence",
+      "Small aircraft disappear between the airport and military tracking systems. A shared flight picture could keep cargo routes open during an outage.",
+      "July is too late to train controllers before the summer flying season."
+    ]
+  },
+  "Strip": {
+    "title": "Restore the north runway at Kes",
+    "district": "Daran",
+    "cost": 60,
+    "authority": 2,
+    "deadline": 1,
+    "quarters": 2,
+    "effects": {
+      "Inland": 1,
+      "Chamber": -1
+    },
+    "problem": "The old rescue strip belongs to the Crown. The army engineers can restore it before August if they start in January.",
+    "advice": "Two instalments. With operational radar, August airlift can replace a missed sea delivery. It cannot count twice.",
+    "news": "Army engineers survey the north runway.",
+    "case_for": "Defence minister Adel Renn wants a second route for medical and military supplies.",
+    "case_against": "The flying school would have to move its summer training flights.",
+    "brief": [
+      "Defence",
+      "The old rescue strip belongs to the Crown. The army engineers can restore it before August if they start in January.",
+      "If the engineers miss the dry season, the runway will stay closed this year."
+    ]
+  },
+  "Reserve": {
+    "title": "Train a territorial engineering reserve",
+    "district": "Venn",
+    "cost": 35,
+    "authority": 1,
+    "deadline": 2,
+    "quarters": 1,
+    "effects": {
+      "Inland": 1,
+      "Coast": -1
+    },
+    "problem": "The army relies on the same private electrical crews as the freight terminals. The reserve can train its own field repair teams.",
+    "advice": "Training takes one quarter. Opens a civilian evacuation option during the August blackout.",
+    "news": "The first reservists receive paid training leave.",
+    "case_for": "Army engineers can restore one passenger ramp without consuming national reserves.",
+    "case_against": "Cavo employers will lose experienced staff to training days. The ramp is too small for a supply ship.",
+    "brief": [
+      "Defence",
+      "The army relies on the same private electrical crews as the freight terminals. The reserve can train its own field repair teams.",
+      "The last training intake closes in June."
+    ]
+  },
+  "Trust": {
+    "title": "Grant a long lease to the Kes cooperative",
+    "district": "Daran",
+    "cost": 25,
+    "authority": 2,
+    "deadline": 4,
+    "quarters": 1,
+    "effects": {
+      "Inland": 2,
+      "Chamber": -1
+    },
+    "problem": "The south hangar lease expires at midnight on 31 December. Its machinists want to bid together for the next ten years.",
+    "advice": "The cooperative takes the keys in January 2051. This closes the commercial offer. The north runway remains separate.",
+    "news": "The south hangar will transfer to its workers in January.",
+    "case_for": "Labour minister Rima Sol backs local ownership. The cooperative guarantees workshop access for apprentices.",
+    "case_against": "Finance gives up a commercial rent offer. The Crown must also cover the survey and insurance deposit.",
+    "brief": [
+      "Government",
+      "The south hangar lease expires at midnight on 31 December. Its machinists want to bid together for the next ten years.",
+      "Without a signature the current operator can only renew month to month."
+    ]
+  },
+  "Rent": {
+    "title": "Auction a ten-year hangar lease",
+    "district": "Daran",
+    "cost": 0,
+    "authority": 2,
+    "deadline": 4,
+    "quarters": 1,
+    "effects": {
+      "Inland": -2,
+      "Chamber": 1
+    },
+    "problem": "Two cargo operators will pay an advance for exclusive use of the south hangar at Kes. Neither will guarantee apprentices a bench.",
+    "advice": "One 120M receipt this quarter. The first year of rent is already paid. No second payment in January.",
+    "news": "The winning carrier pays a year of rent in advance.",
+    "case_for": "Finance can collect 120M in advance rent in December without new debt.",
+    "case_against": "Labour wants trainees protected before the keys change hands. The cooperative cannot match the deposit.",
+    "brief": [
+      "Government",
+      "Two cargo operators will pay an advance for exclusive use of the south hangar at Kes. Neither will guarantee apprentices a bench.",
+      "Bids lapse in December. The existing operator then stays on a rolling contract."
+    ]
+  },
+  "Appeal": {
+    "title": "Guarantee a human review of automated decisions",
+    "district": "Lyr",
+    "cost": 15,
+    "authority": 1,
+    "deadline": 3,
+    "quarters": 0,
+    "effects": {
+      "Chamber": 1,
+      "Coast": 1
+    },
+    "problem": "An automated licence check can suspend a pilot before an employer has a chance to correct a mistaken identity.",
+    "advice": "A reviewer can reverse licensing errors. Safety holds remain in force. Costs 15M every quarter through December and earns support for the government.",
+    "news": "A duty reviewer begins taking licence appeals.",
+    "case_for": "Justice wants an independent reviewer who can restore a licence before a shift is lost.",
+    "case_against": "Finance must pay staff every quarter. Air command wants urgent safety suspensions to remain in force during review.",
+    "brief": [
+      "Liberties",
+      "An automated licence check can suspend a pilot before an employer has a chance to correct a mistaken identity.",
+      "Without review, seasonal workers must wait for the ordinary appeals board.",
+      2,
+      "District sponsors"
+    ],
+    "votes": 106
+  }
+}

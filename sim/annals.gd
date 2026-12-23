@@ -16,5 +16,7 @@ static func entry(g:RefCounted,m:int,cut:bool)->String:
   10: note="The Speaker’s new protection officers walk the route to the chamber in plain clothes." if g.statute("Security")=="Civil" else "The Speaker sends a map of safe routes to the chamber to every deputy."
   11: note="A district reporter finds the contract for her own street in the public register. She rings the contractor about a missing ramp." if g.statute("Liberties")=="Open" else "A local paper prints the names of the volunteers who kept the heat shelters open."
   12: note="At midnight the staff put a second chair at the kitchen table. Elin brings down the good cups."
+ if m==8 and g.get_var("air_drop"): note="A cargo crew at Kes unloads the first empty pallets. The ferry terminal stays open overnight."
+ if m==8 and g.get_var("evac"): note="Engineers wave the last foot passengers aboard. The cargo ramp stays shut."
  if cut: note+=" Rolling power cuts interrupt the evening shift."
  return note

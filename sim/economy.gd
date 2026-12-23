@@ -65,7 +65,7 @@ func month(e:Dictionary,plan:Dictionary,m:int,shortage:int,draw:int)->void:
  var route:=1.0 if active(plan,"Ferries",q,1) or active(plan,"Freight",q,1) else (0.95 if m in [7,8] else 1.0)
  # Commercial energy contracts are included in the import bill. Strategic
  # reserves on the board only cover emergency loads.
- var imported_power:=60-(10 if grid else 0)
+ var imported_power:=60-(10 if grid else 0)-8*int(active(plan,"Sun",q-2))
  var domestic_power:=100-imported_power
  var pressure:float=(e.fx-10000)*0.00001
  var old:Array=e.prices

@@ -18,7 +18,7 @@ func stake(plan:Dictionary,q:int)->int:
  return 1
 
 func transfer(plan:Dictionary,q:int)->int:
- return (stake(plan,q-1)-stake(plan,q))*120000
+ return (stake(plan,q-1)-stake(plan,q))*120000+120000*int(plan.get("Rent",0)==q)
 
 func month(e:Dictionary,plan:Dictionary,m:int,shortage:int,draw:int)->void:
  var q:=ceili(m/3.0)

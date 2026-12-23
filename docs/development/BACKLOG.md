@@ -17,3 +17,5 @@ B2 closed with the October ceasefire correction. See [release evidence](TEST_REP
 **Defer** extra sectors, full banking, a tactical front, a thirty-country simulation, a map replacement and procedural writing until there is a demonstrated need. An old V4 chapter is not an active ticket.
 
 B4 shipped as the conditional Mera agreement in 0.3.0. Ask players whether they understand how procurement changes inspection requirements before adding more treaties.
+
+The first desktop playtest should also ask whether a player remembers the reason for the winter call by October. Before adding 2051, reconcile the advance rent and the next government’s authority with December’s agenda flags. Determine which old 0.3.x campaigns lack the lease hearing.
