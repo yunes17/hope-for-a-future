@@ -44,6 +44,17 @@ func paginate()->void:
    used=0
   sheets.back().append(item)
   used+=height+10
+ # Move the question with its answers, even when the preceding card is full.
+ if bottom_replies and sheets.size()>1:
+  var tail:Array=sheets.back()
+  var prior:Array=sheets[-2]
+  var remaining:float=limit-used
+  while prior.size()>1:
+   var candidate:Control=prior.back()
+   var needed:=ceilf(candidate.size.y)+10
+   if needed>remaining or (tail.size()>1 and prior.size()<=3): break
+   tail.push_front(prior.pop_back())
+   remaining-=needed
  previous=Button.new()
  forward=Button.new()
  counter=Label.new()
@@ -59,6 +70,8 @@ func paginate()->void:
  previous.tooltip_text="Previous card"
  forward.text="→"
  forward.tooltip_text="Next card"
+ previous.accessibility_name=previous.tooltip_text
+ forward.accessibility_name=forward.tooltip_text
  previous.pressed.connect(func(): show_sheet(index-1))
  forward.pressed.connect(func(): show_sheet(index+1))
  show_sheet(0)

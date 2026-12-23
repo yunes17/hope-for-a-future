@@ -68,7 +68,7 @@ func run()->void:
  if not legacy.is_empty():
   old.s=legacy
   check(old.get_var("Cash")==2569945 and old.run_months(3,"august") and old.close_turn(4) and old.save_game(file),"031 continuation")
- for seed_value in [1,2]:
+ for seed_value in range(1,13):
   var g=Crown.new()
   g.s.risk=seed_value
   g.shift("Chamber",-6)
@@ -77,7 +77,7 @@ func run()->void:
   check(g.save_game(file),"pact save")
   var loaded:=g.read_save(file)
   if not loaded.is_empty(): g.s=loaded
-  check(g.close_turn(1) and g.grant(g.s,2)==(45000 if seed_value==1 else 20000),"delayed cost")
+  check(g.close_turn(1) and g.grant(g.s,2)==(45000 if seed_value%3==1 else 20000),"delayed cost")
   check(g.close_turn(2) and g.save_game(file) and g.grant(g.s,3)==0,"pay once")
  var example=Crown.new()
  example.s.pools.Authority=0

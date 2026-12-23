@@ -1,5 +1,11 @@
 # Verification playbook
 
+### Release gate
+
+With Python 3, Godot 4.8 and matching Windows x64 template, run `python tools/verify_release.py path/to/source.zip` from the project root. Source zip must contain HopeForAFuture/project.godot. Optionally pass an empty destination directory for the checked exe and pck. With no arguments it tests the workspace. Runs the platform runner, checks the JSON filter, compares every JSON digest from inside an isolated pack, and runs two scripted UI suites from the exported package. The launcher itself still needs a Windows machine.
+
+Manual pass — test Esc, G, Tab and choice numbers at both reading sizes. Confirm that Kes shows a question beside the replies, including after a reload. Compare the two January rulings, answer the July press office invitation and look for the October correction. Pass Tools, see its receipt, reopen under Passed bills, and compare the result with In force. Try an expensive file before and after borrowing.
+
 Run from the directory containing project.godot using Godot 4.8 standard. No editor plugin or online service is needed to play. Substitute an absolute Godot path or set GODOT in Bash. On Windows pass the console binary to the PowerShell runner.
 
 ~~~sh

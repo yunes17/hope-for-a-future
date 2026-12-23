@@ -41,23 +41,61 @@ func menu():
  line(v,"\nThe flags above the harbour are at half-mast. Before the day is over, the royal seal will be yours.\n",21)
  btn(v,"Begin a reign    →",turn_card.bind(0),true)
  if FileAccess.file_exists(save_path): btn(v,"Continue  •  2050",resume)
- if FileAccess.file_exists(save_path+".auto"): btn(v,"Resume autosave",resume.bind(save_path+".auto"))
+ if not checkpoints().is_empty(): btn(v,"Resume latest",recover)
  btn(v,"Turn sound on" if muted else "Mute sound",toggle_sound)
- for suffix in ["",".auto"]:
-  var previous_slot="user://hope034.json"+suffix
-  if FileAccess.file_exists(previous_slot): btn(v,"Continue 0.3.4 "+("checkpoint" if suffix else "reign"),resume.bind(previous_slot))
-  var prior_atlas="user://hope033.json"+suffix
-  if FileAccess.file_exists(prior_atlas): btn(v,"Continue 0.3.3 "+("checkpoint" if suffix else "reign"),resume.bind(prior_atlas))
-  var prior_cards="user://hope032.json"+suffix
-  if FileAccess.file_exists(prior_cards): btn(v,"Continue 0.3.2 "+("checkpoint" if suffix else "reign"),resume.bind(prior_cards))
-  var previous_game="user://hope031.json"+suffix
-  if FileAccess.file_exists(previous_game): btn(v,"Continue 0.3.1 "+("checkpoint" if suffix else "reign"),resume.bind(previous_game))
-  var old_build="user://hope030.json"+suffix
-  if FileAccess.file_exists(old_build): btn(v,"Continue 0.3.0 "+("checkpoint" if suffix else "reign"),resume.bind(old_build))
-
+ btn(v,"Standard reading text" if reading_size>18 else "Larger reading text",func():
+  reading_size=18 if reading_size>18 else 21
+  menu())
+ if not imports().is_empty() or checkpoints().size()>1: btn(v,"Other saves and older reigns",picker)
  btn(v,"Exit",get_tree().quit)
- line(v,notice if notice else "0.3.5    /    F11 toggles full screen in a separate window",17,MUTED)
+ line(v,notice if notice else "0.3.6    ·    F11 toggles full screen in a separate window",17,MUTED)
 
+
+func checkpoints()->Array[String]:
+ var paths:Array[String]=[]
+ for suffix in [".auto",".auto.1",".auto.2"]:
+  if FileAccess.file_exists(save_path+suffix): paths.append(save_path+suffix)
+ return paths
+
+func recover()->void:
+ for path in checkpoints():
+  if not realm.read_save(path).is_empty():
+   resume(path)
+   return
+ notice="No readable checkpoint. Try a manual save."
+ menu()
+
+func imports()->Array[String]:
+ var paths:Array[String]=[]
+ for ver in range(35,29,-1):
+  for suffix in ["",".auto"]:
+   var path:String="user://hope0%d.json"%ver+suffix
+   if FileAccess.file_exists(path): paths.append(path)
+ return paths
+
+func picker()->void:
+ clear()
+ var v=column(310,98,740,650)
+ centered(v,"Saved reigns",true,GOLD)
+ btn(v,"Back to menu",menu)
+ for path in checkpoints()+imports():
+  var data:=realm.read_save(path)
+  if data.is_empty(): continue
+  var source:String=path.get_file().replace("hope03","0.3.").replace(".json","")
+  var label:String=source+"    ·    "+data.king+"    ·    "+realm.SEASONS[int(data.turn)-1]+" 2050"
+  btn(v,label,import_note.bind(path,data))
+
+func import_note(path:String,data:Dictionary)->void:
+ clear()
+ var v=column(310,130,740,550)
+ var preview:=Crown.new()
+ preview.s=data
+ centered(v,preview.SEASONS[int(data.turn)-1]+" 2050    ·    "+data.king,true,GOLD)
+ line(v,"Economic rules "+data.calibration+" stay in effect. Your original file is kept. Manual saves go to the current slot.")
+ line(v,"Kes leases and licence appeals depend on the season and your meetings." if data.calibration=="032" else "Earlier rules keep their original choices. Start a new reign for the Kes contracts.")
+ if preview.invitation()!="": line(v,"Invitation    ·    "+INVITES[preview.invitation()])
+ btn(v,"Continue reign",resume.bind(path),true)
+ btn(v,"Back",picker)
 
 func opening_call()->void:
  last_values=[]
@@ -73,7 +111,7 @@ func start():
  notice=""
  begin("winter")
 
-const EVENTS={"last_bus":"Leda   ·   The last bus home","last_bus_return":"Leda   ·   Six months later","cabinet_law":"Cabinet   /   Who owns the grid?","summit":"Mera   /   The freight summit","inauguration":"Daran   /   Opening day","law_review":"Cabinet   /   Letters from the districts"}
+const EVENTS={"photograph":"Palace press office   ·   The hangar photograph","last_bus":"Leda   ·   The last bus home","last_bus_return":"Leda   ·   Six months later","cabinet_law":"Cabinet   /   Who owns the grid?","summit":"Mera   /   The freight summit","inauguration":"Daran   /   Opening day","law_review":"Cabinet   /   Letters from the districts"}
 const INVITES={"kitchen_table":"Elin   /   The paper fish","heat_network":"Housing office   /   The night bus","sunday_home":"Elin   /   Sunday messages"}
 
 func begin(k:String):
@@ -139,6 +177,11 @@ func show_definition(term:String)->void:
  var y:=pointer.y+24 if pointer.y+24+bounds.y<815 else pointer.y-bounds.y-16
  definition_card.position=Vector2(clampf(pointer.x-36,8,1352-bounds.x),maxf(6,y))
 
+var terms_rx:=RegEx.create_from_string("\\b("+"|".join(lex.keys())+")\\b")
+var cases:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/debate.json"))
+var owners:Dictionary={}
+var scenes:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/scenes.json"))
+
 func prose(v,body:String):
  if body.contains("\n"):
   for part in body.split("\n",false): prose(v,part)
@@ -155,11 +198,10 @@ func prose(v,body:String):
  l.visibility_changed.connect(hide_definition)
  l.scroll_active=false
  l.add_theme_font_override("normal_font",BODY)
- l.add_theme_font_size_override("normal_font_size",18)
+ l.add_theme_font_size_override("normal_font_size",reading_size)
  l.add_theme_constant_override("line_separation",5)
  v.add_child(l)
- var rx=RegEx.new()
- rx.compile("\\b("+"|".join(lex.keys())+")\\b")
+ var rx=terms_rx
  var pos=0
  for hit in rx.search_all(body):
   l.add_text(body.substr(pos,hit.get_start()-pos))
@@ -173,51 +215,19 @@ func prose(v,body:String):
  l.add_text(body.substr(pos))
 
 func season_letters(parent_control):
- var entries:=PackedStringArray()
- for item in realm.s.news:
-  if item.contains("   ·   2050     "): entries.append(item)
-  if entries.size()==3: break
+ var entries:=realm.news_for_year(2050).slice(0,3)
  if entries.is_empty(): return
  entries.reverse()
  var book=card(parent_control)
  line(book,"The royal calendar",27,GOLD,true)
- for item in entries:
-  var pair=item.split("   ·   2050     ",true,1)
+ for pair in entries:
   line(book,pair[0].to_upper(),16,GOLD)
   line(book,pair[1],18)
   book.add_child(HSeparator.new())
 
 const FACES={"Elin":0,"Leda":1,"Tomas":2,"Iven Tal":3}
-const CONTEXT={
- "winter":"Lyr Palace   ·   The morning after your mother’s funeral",
- "study":"Your first day as monarch   ·   A hospital shipment is on hold",
- "spring":"The spring accounts will be public. Tal needs to show how the Crown handles its contracts.",
- "summer":"The heat wave has forced the government to ration power.",
- "autumn":"Before you decide the Kes lease, the household must account for its last disputed contract.",
- "last_bus":"Venn Hospital   ·   A problem with the regional bus timetable",
- "last_bus_return":"Venn Hospital   ·   A follow-up to your April visit",
- "caucus":"Only one group can speak before the budget committee today.",
- "shoal":"East Sound   ·   A dispute over fishing and mineral rights",
- "crossing":"The survey ship needs instructions before it enters disputed waters.",
- "fleet":"The Navy needs supplies to stay in East Sound through winter.",
- "whip":"The second relief delivery may decide whether Tal keeps his majority.",
- "safeguards":"Deputies have received threats ahead of the December vote.",
- "heat_network":"Venn   ·   People need transport to cooling centres overnight.",
- "cabinet_law":"The Assembly can change who owns the national charging network.",
- "tal_check":"The prime minister wants to prevent another delay like the one at Venn.",
- "bedside":"Venn Hospital   ·   The nurses are keeping the ward open on backup power.",
- "quay":"Cavo   ·   The port is holding a transformer needed by Venn Hospital.",
- "return_visit":"Cavo   ·   The apprentices have sent news about their early shifts.",
- "inauguration":"Daran   ·   The new university has opened its doors.",
- "bread":"The main relief road is blocked. Food trucks cannot reach the towns beyond it.",
- "kitchen_table":"Lyr Palace   ·   Sunday with your sister",
- "sunday_home":"Lyr Palace   ·   Reading the letters people send to the Crown",
- "february":"Venn Hospital   ·   The heating has failed during the night.",
- "august":"Cavo   ·   A power cut has stopped the harbour ramps.",
- "ministers":"A timetable change has put the shipyard apprentices at risk of losing work.",
- "summit":"Mera is hosting talks about a shared shipping route.",
- "law_review":"The committee is checking how new laws affect daily life."
-}
+var CONTEXT:Dictionary:
+ get: return scenes.contexts
 
 func dialogue(v:Control,text:String)->void:
  var previous_speaker:=""
@@ -237,9 +247,9 @@ func dialogue(v:Control,text:String)->void:
 func read_page():
  clear()
  var kitchen:bool=chapter=="winter" and not (realm.get_var("listen") or realm.get_var("command") or realm.get_var("family_first"))
- var home:=kitchen or chapter in ["february","kitchen_table","sunday_home"]
- var hearing:=chapter in ["spring","whip","caucus","law_review","cabinet_law","safeguards"]
- var harbour:=chapter in ["quay","august","fleet","shoal","crossing","summit","return_visit"]
+ var home:bool=kitchen or chapter in scenes.home
+ var hearing:bool=chapter in scenes.hearing
+ var harbour:bool=chapter in scenes.harbour
  var early:bool=kitchen and not (realm.get_var("engineer") or realm.get_var("depot") or realm.get_var("accounts"))
  var quiet:bool=early and (realm.get_var("kept_voice") or ink.current_choices.size()==2)
  soundscape("" if quiet else ("kettle" if home else ("assembly" if hearing else ("harbour" if harbour else ""))))
@@ -255,20 +265,18 @@ func read_page():
    scene.add_theme_stylebox_override("panel",skin)
    place(scene,x,0,455,820)
  else: scenery(ART)
- var seasonal:bool=realm.charter() and chapter in ["spring","summer","autumn"] and realm.s.news.any(func(entry):return entry.contains("   ·   2050     "))
+ var seasonal:bool=realm.charter() and chapter in ["spring","summer","autumn"] and not realm.news_for_year(2050).is_empty()
  var sheet:=frame_at(223,165,914,637,"091524f5","94764a")
  var v=column(256,235,848,548)
  v.get_parent().bottom_replies=true
  var person:=private_name(chapter)
- var titles:Dictionary={"december_call":"After the count","phone":"Before the oath","kes_winter":"The unanswered call","kes_spring":"Two applications","kes_summer":"Sunday at home","kes_autumn":"The south hangar","tal_check":"Ten minutes with Tal","safeguards":"Who holds the keys?","ministers":"The early crossing","return_visit":"Sixteen signatures","february":"The ward phone","august":"The last ferry","quay":"The freight office","bedside":"The night shift","winter":"Wednesday morning","study":"The royal seal","spring":"The hearing","summer":"The heat wave","autumn":"The family accounts"}
+ var titles:Dictionary=scenes.titles
  var heading:String=titles.get(chapter,EVENTS.get(chapter,INVITES.get(chapter,HEARINGS.get(chapter,""))))
  if person!="": heading=realm.cabinet[person].title
  var cap=column(254,178,852,54)
  centered(cap,heading+"   ·   "+date(),true,GOLD)
  v.get_parent().fit_dialogue(sheet,cap.get_parent())
  var context:String=CONTEXT.get(chapter,"")
- if chapter=="kes_spring": context="A licence dispute has put one of the hangar bids in doubt."
- if chapter=="kes_autumn": context="Both bids expire in December. You will decide by royal decree."
  if chapter=="winter" and not kitchen: context="Lyr Palace    ·    The memorial breakfast"
  if chapter=="study" and (realm.get_var("copy") or realm.get_var("private")): context="The prime minister’s first audience    ·    Winter fuel"
  if person!="": context=realm.cabinet[person].name+"   ·   "+realm.cabinet[person].office
@@ -294,7 +302,9 @@ func read_page():
    get_node("CalendarToggle").text="Quarter letters" if v.get_parent().visible else "Back to conversation"
    letters.process_mode=Node.PROCESS_MODE_DISABLED if v.get_parent().visible else Node.PROCESS_MODE_INHERIT)
   switcher.name="CalendarToggle"
+ v.get_parent().name="Conversation"
  var replies:=VBoxContainer.new()
+ replies.name="Replies"
  replies.size_flags_vertical=SIZE_EXPAND_FILL
  replies.alignment=BoxContainer.ALIGNMENT_END
  v.add_child(replies)
@@ -362,11 +372,15 @@ func finish_chapter():
   line(v,"The proclamation",44,WHITE,true)
   prose(v,"The clerk has left one line blank. “Your mother kept her own name when she took the throne. Write yours here as you want it read before the Assembly.”")
   var field=LineEdit.new()
+  field.accessibility_name="Your name on the proclamation"
+  field.tooltip_text=field.accessibility_name
   field.max_length=40
   field.text=realm.s.king
   field.custom_minimum_size.y=56
   v.add_child(field)
   var title_choice=OptionButton.new()
+  title_choice.accessibility_name="Royal title and pronouns"
+  title_choice.tooltip_text=title_choice.accessibility_name
   for option in ["King   ·   he and him","Queen   ·   she and her","Sovereign   ·   they and them"]: title_choice.add_item(option)
   title_choice.custom_minimum_size.y=52
   v.add_child(title_choice)
@@ -415,9 +429,10 @@ func shell(title:String):
  var tabs=["Kingdom","Council","Treasury","Briefing","Gazette"]
  for i in tabs.size():
   var tab:Button=fixed(38+i*190,749,177,52,tabs[i],[board,council,treasury_view,briefing,gazette][i])
-  if i==1 and fuel_pending():
+  if i==1 and not pending_items().is_empty():
    tab.text="Council   !"
-   tab.tooltip_text="Health    ·    Before January closes"
+   tab.tooltip_text="\n".join(pending_items())
+   tab.accessibility_name="Council. "+tab.tooltip_text
   if title.contains(tabs[i]) or (i==3 and title=="National briefing"):
    tab.add_theme_stylebox_override("normal",style("24524f",9))
  for i in 3:
@@ -462,6 +477,8 @@ func board():
   line(v,"The year in review",32,GOLD,true)
   btn(v,"Looking ahead to 2051",horizon)
   for paragraph in realm.outcome().split("\n\n",false): line(v,paragraph,21)
+  line(v,"What people remember",25,GOLD,true)
+  line(v,"Nela kept the cancelled sailing on the ferry timetable in pencil. That was the night Venn borrowed her generator." if realm.get_var("generator") else ("Leda remembers the night the reserve came on. The ferry still ran." if realm.get_var("called") else "The workshop at Kes still keeps a copy of Mara’s last order."))
   line(v,"A message from Elin",25,GOLD,true)
   if realm.coup():
    line(v,"“I’m with Uncle Tomas. We’ve got the record of the vote. If you can hear this, please just ring once.”",20)
@@ -507,6 +524,11 @@ func horizon()->void:
  var panel=card(column(215,132,930,565))
  centered(panel,"At the turn of the year",true,GOLD)
  for item in realm.next_year().split("\n\n",false): line(panel,item)
+ if realm.s.calibration=="032" and realm.s.turn==5:
+  var outlook:=realm.forecast()
+  centered(panel,"January to March    ·    Illustrative only",true,GOLD)
+  line(panel,"Cash "+money(outlook.close)+" assuming unchanged receipts and rates, existing payments and no new orders.")
+  line(panel,"Emergency stock %d after two winter draws and any grid supply. Household confidence held at %d."%[clampi(realm.get_var("Energy")-2+3*realm.get_var("Grid"),0,8),realm.s.econ.confidence])
  centered(panel,"End of the playable year    ·    No new orders have been posted.",false,MUTED)
  btn(panel,"Return to December",board)
 
@@ -694,13 +716,20 @@ func statutes(tab:String="Proposals")->void:
  shell("Laws of the realm")
  var nav=column(40,110,310,605)
  var list=column(385,110,925,605)
- for name_of_tab in ["Proposals","In force","Replaced"]:
+ for name_of_tab in ["Proposals","Passed bills","In force","Replaced"]:
   btn(nav,name_of_tab,statutes.bind(name_of_tab),false,name_of_tab==tab)
  btn(nav,"Return to council",council)
  line(list,tab,28,GOLD,true)
- line(list,{"Proposals":"You sponsor a bill. It needs 106 votes. A new law on the same subject ends the old one.","In force":"These laws govern Varenna today. Select one to read its effects.","Replaced":"These laws no longer apply. Past payments stay on the books."}[tab])
+ line(list,{"Passed bills":"All Assembly votes won, including spending bills and past laws. In force lists the current law on each subject.","Proposals":"You sponsor a bill. It needs 106 votes. A new law on the same subject ends the old one.","In force":"These laws govern Varenna today. Select one to read its effects.","Replaced":"These laws no longer apply. Past payments stay on the books."}[tab])
  var count:=0
- for k in realm.current.laws:
+ for k in realm.rules:
+  if realm.house(k)!="Assembly": continue
+  if tab=="Passed bills":
+   if k in realm.s.signed:
+    count+=1
+    btn(list,"Q%d    ·    "%realm.s.signed[k]+realm.policy(k).title,dossier.bind(k))
+   continue
+  if k not in realm.current.laws: continue
   var subject:String=realm.briefs[k][0]
   var status:="Proposals"
   if k in realm.s.signed: status="In force" if realm.statute(subject)==k else "Replaced"
@@ -712,12 +741,12 @@ func statutes(tab:String="Proposals")->void:
  if count==0: line(list,"No laws in this section yet.",18,MUTED)
 
 func digits(amount:int)->String:
- var txt:=str(amount)
+ var txt:=str(absi(amount))
  var i:=txt.length()-3
  while i>0:
   txt=txt.insert(i,",")
   i-=3
- return txt
+ return ("-" if amount<0 else "")+txt
 
 func mood(score:int)->String:
  if score<0: return "dissatisfied"
@@ -726,14 +755,16 @@ func mood(score:int)->String:
 
 func topics(body:String,town:String)->Array[String]:
  var result:Array[String]=[]
- for category in ["Ownership","Migration","Security","Liberties","Finance","Industry","Education","Energy","Transport","Health","Relief","Government","Diplomacy","Defence"]:
+ for category in scenes.category:
   if not realm.docket(body,category,town).is_empty(): result.append(category)
  return result
 
 func private_name(k:String)->String:
- for person in realm.cabinet:
-  if k!="" and realm.cabinet[person].scene==k: return person
- return ""
+ if owners.is_empty():
+  for person in realm.cabinet:
+   var key:String=realm.cabinet[person].scene
+   if key!="": owners[key]=person
+ return owners.get(k,"")
 
 func private_invitation(parent_control):
  var person:=realm.private_visit()
@@ -771,6 +802,18 @@ func cabinet_view(person:String=""):
  if notes.is_empty(): line(notes_panel,"No decisions recorded together yet.",18,MUTED)
  for item in notes:
   line(notes_panel,("Concern    /    " if item[1]<0 else "Remembered    /    ")+item[2],18,MUTED if item[1]<0 else WHITE)
+
+func pending_items()->PackedStringArray:
+ var items:=PackedStringArray()
+ if realm.s.turn>4: return items
+ if fuel_pending(): items.append("Health    ·    Before January closes")
+ if realm.s.calibration=="032" and not realm.get_var("tal_q%d"%realm.s.turn): items.append("Prime minister")
+ if realm.invitation()!="": items.append(INVITES[realm.invitation()])
+ if "photograph" in realm.occasions(): items.append("The hangar photograph")
+ for id in realm.hearing_ids(): items.append(HEARINGS[id])
+ if realm.revealed("Trust") and not realm.get_var("Trust") and not realm.get_var("Rent"): items.append("Kes lease")
+ if realm.s.turn==4 and not realm.get_var("security_set"): items.append("Protection of deputies")
+ return items
 
 func fuel_pending()->bool:
  return realm.s.turn==1 and not realm.get_var("Fuel") and realm.s.pending==""
@@ -832,7 +875,7 @@ func council(body:String="Council",topic:String="",town:String=""):
  heading.size_flags_horizontal=SIZE_EXPAND_FILL
  agenda.add_child(HSeparator.new())
  if body=="Assembly":
-  if realm.charter(): btn(agenda,"View enacted laws",statutes.bind("In force"))
+  btn(agenda,"View enacted laws",statutes.bind("Passed bills"))
   line(agenda,"Tal has %d confidence votes. "%realm.votes()+("A bill can win independent support even when his government falls short of 106." if realm.s.calibration!="022" else "The original campaign uses this tally for every bill."),19)
   if realm.s.calibration!="022": line(agenda,"Each quarter, one close bill can receive a public hearing. Three independent deputies will back that bill alone.",18,GREEN)
  else:
@@ -853,7 +896,6 @@ func council(body:String="Council",topic:String="",town:String=""):
 
 func arguments(v:Control,k:String)->void:
  var opinion:Dictionary=realm.estate.get(k,{})
- var cases:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/debate.json"))
  var voices:Array=cases.get(k,[opinion.get("case_for",""),opinion.get("case_against","")])
  if voices[0]!="":
   line(v,"In favour",18,GREEN)
@@ -908,6 +950,7 @@ func dossier(k:String,terms:bool=false,town:String=""):
  btn(v,"Read the "+r.district+" district report",district.bind(r.district))
  var panel=card(column(798,110,515,600))
  if k in realm.s.signed:
+  if body=="Assembly": btn(panel,"All passed bills",statutes.bind("Passed bills"))
   line(panel,"Enacted in Q%d"%realm.s.signed[k],24,GOLD,true)
   line(panel,r.news,20)
   line(panel,r.advice,19)
@@ -924,6 +967,7 @@ func dossier(k:String,terms:bool=false,town:String=""):
  var change:int=forecast.close-realm.forecast().close
  line(panel,"Change in cash this quarter   "+("+" if change>0 else "")+money(change),22,GOLD)
  line(panel,"Cash at quarter end    "+money(forecast.close),19)
+ if forecast.close<1500000: line(panel,"Below the 1,500M target. If this holds at quarter close, Tal loses three votes.",18,GOLD)
  if k in realm.current.laws:
   line(panel,"Royal sponsorship   •   %d authority"%int(r.authority),18,GOLD)
   if k in ["Buy","Sell"]: line(panel,"Asset transfer   "+money(forecast.assets)+"   /   legal fee 10M",18)
@@ -973,6 +1017,8 @@ func signing(k:String,town:String="")->void:
  centered(parchment,"C R O W N    O F    V A R E N N A",false,"715128")
  centered(parchment,"Royal decree    ·    "+date(),true,ink_color)
  parchment.add_child(HSeparator.new())
+ if not realm.s.signed.keys().any(func(id):return realm.house(id)=="Royal decrees"):
+  centered(parchment,"The clerk sets out Mara’s seal. There is still wax in the hinge.",false,"59421f")
  centered(parchment,order.title,true,ink_color)
  line(parchment,order.problem,18,ink_color)
  line(parchment,order.advice,18,ink_color)
@@ -1058,7 +1104,7 @@ func offer(k:String,town:String)->void:
  btn(content,"Keep the original terms",dossier.bind(k,true,town))
 
 func accept_offer(k:String,town:String)->void:
- if realm.negotiate(k): gazette()
+ if realm.negotiate(k): dossier(k)
  else: dossier(k,true,town)
 
 func hold_hearing(k:String,town:String):
@@ -1068,6 +1114,9 @@ func hold_hearing(k:String,town:String):
 func enact(k:String):
  var changes:=realm.reaction(k) if realm.modern() else ""
  if realm.trigger_decree(k):
+  if realm.house(k)=="Assembly":
+   dossier(k)
+   return
   region=realm.policy(k).district
   notice="Approved   •   "+(changes if changes!="" else realm.policy(k).title)
  board()
@@ -1154,6 +1203,19 @@ func statement(parent:Control,label:String,value:String,extra:String)->void:
 func gazette():
  shell("The Lyr Gazette")
  line(content,royal_title()+" "+realm.s.king+"   /   Year of accession",25,GOLD,true)
+ var paper=card(content)
+ line(paper,["Rain at Lyr. The upper quay closes at dusk.","Light winds. Ferry repairs at Isel on Sunday.","Heat warning. Night buses stop at the cooling halls.","Gale warning. Small craft remain in port.","Frost overnight. The winter timetable starts on Monday."][realm.s.turn-1],18,MUTED)
+ line(paper,"Anet Vos    ·    Palace correspondent",18,GOLD)
+ if realm.get_var("clip_public"): line(paper,"Correction    ·    The estate photograph shows an emergency access survey. No cargo lease was approved that day.")
+ elif realm.get_var("clip_private"): line(paper,"The Speaker confirms receipt of the original survey image. The faces of workers will stay out of the record.")
+ if realm.get_var("trustee_named"):
+  line(paper,"The contractor who sent crews to Kes also billed Venn twice. Opposition leader Lio Dane wants every estate tender heard in committee.")
+ elif realm.get_var("register"):
+  line(paper,"The clip of the hearing ends before the register is handed over. The full recording shows the clerk accepting it.")
+ elif realm.get_var("stay_work") or realm.get_var("split_work"):
+  line(paper,"The palace confirms that rescue crews still have access to the south hangar. No long lease has been signed there this morning.")
+ else: line(paper,"Estate workers have asked the new sovereign to retain Mara’s monthly open morning.")
+ if realm.s.turn>=3: line(paper,"Letters    ·    Ona at the River chapel offers its basement as a cooling room. Vik at Lantern Hall asks who will pay the night staff.")
  for item in realm.s.news: line(card(content),item,20)
  line(content,"January    /    "+realm.headlines.funeral,20)
  if realm.get_var("manifest"): line(content,"Cavo    /    Two seals found on the freight paperwork.",19)
@@ -1177,6 +1239,14 @@ func gazette():
 
 func review2050():
  shell("Quarterly review")
+ var bills:=PackedStringArray()
+ for id in realm.visible_orders():
+  if realm.house(id)=="Assembly" and id not in realm.s.signed and realm.policy(id).deadline==realm.s.turn: bills.append(realm.policy(id).title)
+ var summary=card(content)
+ line(summary,"%d unspent authority    ·    Unused points will expire"%realm.get_var("Authority"),20,GOLD)
+ if not pending_items().is_empty(): line(summary,"Still open    ·    "+", ".join(pending_items()))
+ if not bills.is_empty(): line(summary,"Bills expiring this quarter    ·    "+", ".join(bills))
+ btn(summary,"Return to council",council)
  for k in realm.occasions(): btn(content,EVENTS[k],begin.bind(k))
  if realm.private_visit()!="":
   var invitation:Dictionary=realm.cabinet[realm.private_visit()]
@@ -1209,7 +1279,6 @@ func review2050():
 func close2050(t:int):
  if not realm.run_months(t): return
  if realm.s.pending!="":
-  if not realm.save_game(save_path+".auto"): notice="Checkpoint failed."
   begin(realm.s.pending)
  else: next_audience(t)
 
@@ -1285,6 +1354,32 @@ func ink_paths()->Array:
  return ["december_call","phone","kes_winter","kes_spring","kes_summer","kes_autumn","winter","study","spring","summer","autumn","quay","bedside","ministers","return_visit","safeguards","tal_check"]+EVENTS.keys()+INVITES.keys()+HEARINGS.keys()+realm.cabinet.values().map(func(entry):return entry.scene).filter(func(k):return k!="")
 
 func _unhandled_key_input(event):
+ if not event is InputEventKey or not event.pressed or event.echo: return
+ if get_viewport().gui_get_focus_owner() is LineEdit: return
+ var sheet=get_node_or_null("Conversation")
+ if event.keycode==KEY_ESCAPE and (board_open or sheet):
+  get_viewport().set_input_as_handled()
+  confirm_leave()
+  return
+ if event.keycode==KEY_G and (board_open or sheet):
+  get_viewport().set_input_as_handled()
+  glossary()
+  return
+ if sheet and sheet.visible and sheet.settled:
+  var enter:bool=event.keycode in [KEY_ENTER,KEY_KP_ENTER]
+  if event.keycode==KEY_LEFT and sheet.index>0:
+   sheet.show_sheet(sheet.index-1)
+  elif (enter or event.keycode==KEY_RIGHT) and sheet.index+1<sheet.sheets.size():
+   sheet.show_sheet(sheet.index+1)
+  else:
+   var replies=sheet.rows.get_node("Replies")
+   if not replies.is_visible_in_tree(): return
+   var buttons=replies.find_children("*","Button",true,false)
+   var pick:int=0 if enter and buttons.size()==1 else int(event.keycode)-KEY_1
+   if pick<0 or pick>=buttons.size(): return
+   buttons[pick].pressed.emit()
+  get_viewport().set_input_as_handled()
+  return
  if event.pressed and not event.echo and event.keycode==KEY_F11:
   if get_window().mode==Window.MODE_FULLSCREEN: get_window().mode=Window.MODE_WINDOWED
   else: get_window().mode=Window.MODE_FULLSCREEN

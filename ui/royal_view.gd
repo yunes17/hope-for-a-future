@@ -15,6 +15,7 @@ const Mark=preload("res://ui/insignia.gd")
 const KITCHEN=preload("res://assets/kitchen.png")
 const SOUNDS={"harbour":preload("res://assets/harbour.wav"),"kettle":preload("res://assets/kettle.wav"),"assembly":preload("res://assets/assembly.wav")}
 var muted:=false
+var reading_size:=18
 var content
 var last_art:TextureRect
 
@@ -82,7 +83,7 @@ func line(parent,s,sz=19,c=WHITE,serif=false):
  n.text=clean(s)
  n.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
  n.add_theme_color_override("font_color",Color(c))
- n.add_theme_font_size_override("font_size",sz if sz>=40 else (28 if sz>=23 else 18))
+ n.add_theme_font_size_override("font_size",sz if sz>=40 else (28 if sz>=23 else reading_size))
  if serif and sz>=23: n.add_theme_font_override("font",TITLE)
  parent.add_child(n)
  return n
@@ -99,6 +100,8 @@ func card(parent):
 func btn(parent,s,fn,primary=false,selected=false):
  var n=Button.new()
  n.text=clean(s)
+ n.accessibility_name=n.text
+ n.tooltip_text=n.text
  n.alignment=HORIZONTAL_ALIGNMENT_CENTER
  n.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
  n.custom_minimum_size.y=48
@@ -185,6 +188,11 @@ func speaker_card(parent:Control,who:String,pic:int)->VBoxContainer:
  parent.add_child(row)
  if pic>=0:
   row.add_child(preload("res://ui/face.gd").new(portrait(pic)))
+ else:
+  var spacer:=Control.new()
+  spacer.custom_minimum_size.x=44
+  spacer.mouse_filter=Control.MOUSE_FILTER_IGNORE
+  row.add_child(spacer)
  var words:=VBoxContainer.new()
  words.size_flags_horizontal=SIZE_EXPAND_FILL
  row.add_child(words)
@@ -192,7 +200,7 @@ func speaker_card(parent:Control,who:String,pic:int)->VBoxContainer:
  words.add_child(plate)
  var label:Label=line(plate,who,18,GREEN if who=="You" else GOLD)
  label.autowrap_mode=TextServer.AUTOWRAP_OFF
- var roles:={"Sera Orr":"Aircraft mechanic","Davin Orr":"Workshop supervisor","Adel Renn":"Defence minister","Ina Ser":"Justice minister","Milo Arven":"Transport minister","Elin":"Your sister","Tomas":"Your uncle · Head of the household","Iven Tal":"Prime minister","Leda":"Night nurse at Venn","Nela Vos":"Ferry dispatcher at Isel","Marek":"Machinist from Keld","Elena Marović":"Finance minister","Rima Sol":"Labour minister","Tarin Vale":"Foreign minister"}
+ var roles:={"Nara Vey":"Private secretary","Irsa Dalen":"President of Karsin","Sera Orr":"Aircraft mechanic","Davin Orr":"Workshop supervisor","Adel Renn":"Defence minister","Ina Ser":"Justice minister","Milo Arven":"Transport minister","Elin":"Your sister","Tomas":"Your uncle · Head of the household","Iven Tal":"Prime minister","Leda":"Night nurse at Venn","Nela Vos":"Ferry dispatcher at Isel","Marek":"Machinist from Keld","Elena Marović":"Finance minister","Rima Sol":"Labour minister","Tarin Vale":"Foreign minister"}
  if roles.has(who):
   var role:Label=line(plate,"   ·   "+roles[who],18,MUTED)
   role.size_flags_horizontal=SIZE_EXPAND_FILL

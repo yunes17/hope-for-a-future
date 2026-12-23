@@ -26,7 +26,7 @@
     "points": {
       "Knowledge": 2
     },
-    "opening": "Daran’s first evening class is full. Rima sends a photo of the timetable. Someone has pencilled the last bus home beside every lecture."
+    "opening": "Daran’s first evening class is full. Mina, an evening student, sends the timetable. Someone has pencilled the last bus home beside every lecture."
   },
   "Lab": {
     "rule": [
@@ -54,7 +54,7 @@
       "Knowledge": 1,
       "Engineering": 1
     },
-    "opening": "The replacement housing passes its pressure test. The forewoman turns it over and finds the students have stamped their initials inside."
+    "opening": "The replacement housing passes its pressure test. Lab technician Rian turns it over and finds the students have stamped their initials inside."
   },
   "Foundry": {
     "rule": [
@@ -81,7 +81,7 @@
     "points": {
       "Engineering": 2
     },
-    "opening": "Venn pours its first batch of pump housings. The retired foreman comes in to watch. By noon he has borrowed a pair of gloves."
+    "opening": "Venn pours its first batch of pump housings. Olek, the retired foreman, comes in to watch. By noon he has borrowed a pair of gloves."
   },
   "Siding": {
     "rule": [

@@ -1,5 +1,7 @@
 # Hope for a Future · start here
 
+**0.3.6** · Begin a reign, rule on access to Kes, then follow the paperwork through July and October. Assembly → View enacted laws includes every successful bill. The reserve target is 1,500M. New 032 spending that worsens a forecast under 900M is refused. Resume latest uses three checkpoints. Earlier 0.3.x saves are in the picker. Use 1–9 on visible replies, Enter for a single reply, arrows for conversation cards, G for the glossary, Esc for menu confirmation.
+
 You are resuming an existing, playable Godot project. The new monarch of Varenna has just lost his mother. What the player does with the powers of a semi-constitutional Crown should matter both to the people around him and to the country. The current campaign covers 2050. The eventual aim is an open-ended reign.
 
 ## Restore context in five minutes
@@ -12,7 +14,7 @@ You are resuming an existing, playable Godot project. The new monarch of Varenna
 
 **Authority.** Current user direction governs design. The source, executable tests and observed behaviour establish what ships. The manual describes those facts. Current state records what remains. [Design pillars](docs/vision/DESIGN_PILLARS.md) describe intent. The V4 specification, [archive](docs/archive/README.md) and old changelog entries are historical. Do not apply their 2027 schedules, “live” labels, constitutional limits or TODOs to 2050.
 
-## 0.3.5 handoff
+## 0.3.6 handoff
 
 Start at [the new year test](tests/estate.gd). The live path begins with the switchboard. Tests calling start() directly enter the kitchen to preserve origin coverage. The visible Continue buttons use BRIDGES in court.gd to enter Kes and the piano scene before government business. Direct finish_chapter calls skip that transition. Check both the Ink branch and the visible route. No live 2027 or 0.2.x import links. Keep archived test fixtures separate. The December priority records intent without advancing the economic clock.
 

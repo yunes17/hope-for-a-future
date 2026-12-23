@@ -1,6 +1,6 @@
 # Hope for a Future · Game rules and engine
 
-**Playable release 0.3.5 · 2050 campaign · Godot 4.8 standard · economic calibration 032.** This manual contains spoilers. A player can stop after section 2. A writer should also read 3–6 and 10. A simulation developer should read 7–12. For assignments and test commands see [AGENTS.md](AGENTS.md).
+**Playable release 0.3.6 · 2050 campaign · Godot 4.8 standard · economic calibration 032.** This manual contains spoilers. A player can stop after section 2. A writer should also read 3–6 and 10. A simulation developer should read 7–12. For assignments and test commands see [AGENTS.md](AGENTS.md).
 
 1. [The role and the calendar](#1-the-role-and-the-calendar)
 2. [How to read a decision](#2-how-to-read-a-decision)
@@ -41,7 +41,7 @@ If a file is missing, check its season, prerequisite, prior decision, completion
 
 **Example.** A hospital can have diesel for winter, lose heat in February and still need a permanent substation. The first decision protects January patients. The second concerns heating. The third is an infrastructure project requiring delivery, funding and two settlement dates. They solve different problems.
 
-### Card layout and responsibility in 0.3.5
+### Card layout and responsibility in 0.3.6
 
 The map is a geographic index. Arrow buttons change district focus. Its profile shows population, employment, output and local news. Invitations live in Council. Briefing displays Parliament, Households, Power, Foreign affairs, Defence or Treasury. A fleet mandate or ceasefire opens Foreign affairs. Otherwise a projected cash shortfall opens Treasury and Parliament is the default. No display change advances time. The Treasury presents signed cash flows with separate monthly balances. A royal order must go through review, then the seal. Leaving the signing card spends nothing. Assembly votes and direct choices inside Ink follow their own rules.
 
@@ -53,7 +53,7 @@ The top figures are authority, energy, government confidence against the 106 thr
 
 After each quarter a dated note reflects Fuel, Port, the August response or the October audit. The next season’s scene has already been prepared. Continuing or reading the monthly reports posts nothing. An audience checkpoint returns to the conversation. A signed royal document applies once before the wax animation. The immediate fuel order during Tal’s call remains a direct Ink choice.
 
-### The Crown estate in 0.3.5
+### The Crown estate in 0.3.6
 
 Kes has two separate sites. The army can repair the north runway. The south workshop is leased until December. January’s choice between a trainee promise and a published bid shifts Inland or Chamber by one. In April the public appeal route adds two independent votes to Appeal. Private review changes Sera’s account without enacting the bill. July’s piano choice returns in correspondence. October inspection makes the two competing leases available under Government. Leaving both unsigned keeps a rolling licence. The commercial offer advances 120M once in the asset ledger. The cooperative requires 25M. A previous promise or published tender changes scrutiny next year.
 
@@ -67,7 +67,7 @@ Kes has two separate sites. The army can repair the north runway. The south work
 | Territorial engineers | 35 once | From the following quarter, can move August passengers without moving cargo. |
 | Licence review | 15 each quarter through December | A separate Assembly programme. Sera’s licence is corrected if approved before October. |
 
-The reserve floor of 1,500M is included in Treasury cash. Forecast fees include outstanding instalments and travel grants. September principal is separate. Committed payments lists these future outflows by quarter. On a fresh desk the no-order forecast is 2,389.8M. Fuel costs 40M and changes it to 2,349.8M. The opening 2,800M also funds the ordinary deficit. Cash displays round to tenths of a million. Settlement and replay use integer thousands.
+The political reserve target of 1,500M is included in Treasury cash. Forecast fees include outstanding instalments and travel grants. September principal is separate. Committed payments lists these future outflows by quarter. On a fresh desk the no-order forecast is 2,389.8M. Fuel costs 40M and changes it to 2,349.8M. The opening 2,800M also funds the ordinary deficit. Cash displays round to tenths of a million. Settlement and replay use integer thousands.
 
 The new cabinet has nine profiles. The original four private visits still have their own eligibility windows. Five additional portfolios use memories and policy arguments. A cabinet opinion is narrative unless a specific vote or response rule is documented. The closing discussion with Tal distinguishes an outgoing ministry from a surviving government. A coup, civil war or crash skips ordinary agenda setting. The horizon screen derives consequences from existing flags without paying or renewing any contract.
 
@@ -232,7 +232,7 @@ The winter accord’s faith threshold differs from the voting tolerance. Elin al
 
 Preview copies the signed plan and can add one hypothetical file. It is not an eligibility check. If a month is already posted at an interruption, its signed cost is added back in the remaining-close calculation to avoid double posting. Divide ordinary net into three monthly entries using floor for months one and two, and the exact remainder for month three. For −410,200 these are −136,734, −136,734 and −136,732. Fees, borrowing proceeds and maturity post on the third month. A ledger row records opening cash, fees, principal due and close. A monthly row records month, signed cost, close, opening stock, supply, demand and closing stock. Cash subtracts signed cost.
 
-**Availability.** Reject a new file for money only if its forecast is both below 1,500M and worse than the existing close. This allows recovery during a shortfall. It is a current-quarter check, not a guarantee for later fees. At every close below 1,500M, lose three Chamber points. This can recur. Debt principal is a balance-sheet payment, never an operating expense.
+**Availability.** For calibration 032, reject a new expense only when its projection falls under 900M and worsens the current forecast. Older calibrations use 1,500M. Below 1,500M the three-vote penalty and prosperity condition still apply. Emergency energy limits physical dispatches, never Assembly votes. This allows recovery during a shortfall. It is a current-quarter check, not a guarantee for later fees. At every close below 1,500M, lose three Chamber points. This can recur. Debt principal is a balance-sheet payment, never an operating expense.
 
 - Notes issues 1,200M once. Coupon starts next quarter at issue × (opening policy rate + spread) / 40,000. At opening that is 33.6M. Exclude this principal from the ordinary domestic interest base once issued. Do not double-charge it.
 - Without Bond, September redeems 600M, reducing debt and cash once. Bond keeps principal outstanding and costs 15M each quarter from signature through December. Its incremental September benefit if signed then is 585M.
@@ -360,6 +360,10 @@ The following reference is checked against the loaded game tables. Edit the sour
 | `Heat` Convert district heating to ground loops | Energy · Lyr | 70 × 2 | 1 | 2 | Inland +1, Chamber +1 | +3 |
 | `Appeal` Guarantee a human review of automated decisions | Liberties · Lyr | 15 × through Q4 | 1 | 3 | Chamber +1, Coast +1 | +2 |
 
+### District travel grant
+
+Next quarter, ordinary claims cost 20M and high claims cost 45M.
+
 ### Cabinet memory weights
 
 - **Elena Marović** — books_pact +1, blind_review +2, recused +1, shared_desk +1, clearance -1.
@@ -390,7 +394,7 @@ The following reference is checked against the loaded game tables. Edit the sour
 
 ### Reading a decision in 032
 
-The Council lists unsigned proposals only. A legal replacement stays hidden until its prerequisites are real. Open the law register for proposals, current law and replaced texts. Non-law measures remain in the Gazette. Development separates investment options from construction and operating sites. The December estimate assumes no further orders, votes or emergency draws. It can change when a call is answered.
+The Council lists unsigned proposals only. A legal replacement stays hidden until its prerequisites are real. Open the law register for proposals, current law and replaced texts. Every successful Assembly measure also appears under Passed bills. Non-law measures remain in the Gazette. Development separates investment options from construction and operating sites. The December estimate assumes no further orders, votes or emergency draws. It can change when a call is answered.
 
 **Compare.** The two columns settle separate copies of the same quarter with and without the proposed order. A blocked proposal is hypothetical. Only the preview bypasses permission checks. The engine computes cash, employment, annual inflation, household confidence, government votes and remaining energy. The term sheet separately lists support on signing, timing and the bill’s own vote. The model never credits jobs directly on approval.
 
@@ -427,11 +431,11 @@ The Council lists unsigned proposals only. A legal replacement stays hidden unti
 
 ## 11. Save compatibility and replay
 
-Current manual file is `user://hope035.json`. Automatic interruptions use `user://hope035.json.auto`. These are Godot user data paths, outside the project. Each slot replaces its own previous entry. Resume an audience from the beginning of its conversation. Before a scene the automatic slot stores resume_scene. Loading removes the marker before entering Ink. A pending monthly call takes priority. At a quarter close, the next seasonal scene or the December board is saved. Starting another reign replaces the automatic slot. There is no mid-sentence save.
+Current manual file is `user://hope036.json`. Automatic interruptions use `user://hope036.json.auto`. These are Godot user data paths, outside the project. A validated automatic save rotates the prior two copies into .auto.1 and .auto.2. Resume latest tries each in order. Manual saves replace only the manual slot. Resume an audience from the beginning of its conversation. Before a scene the automatic slot stores resume_scene. Loading removes the marker before entering Ink. A pending monthly call takes priority. At a quarter close, the next seasonal scene or the December board is saved. Starting another reign replaces the automatic slot. There is no mid-sentence save.
 
 - save_game writes a temporary file, closes it, checks read_save and renames on success. A failed read leaves the active campaign unchanged. Use an isolated path for tests.
 - The loader validates structure, integer counts, legal chronology for selected special projects, month counts and arithmetic, bounded resource pools and quarterly receipts. It rebuilds the economy using the original calibration and signed quarters. Compare reports and cash changes exactly. An imported government history is not exhaustively re-simulated from every line of dialogue.
-- Schema 2050 is separate from release version. Current calibration 032 uses new math, district responses and travel agreements. The original hope034.json, hope033.json, hope032.json, hope031.json and .auto are still offered in the menu. Calibration 031 extends 030 in sim/charter.gd. Version 0.3.0 imports keep 29 measures, a six-point cap and three or four recovery. Calibration 030 extends 029 via sim/living.gd. For internal regression tests only, 0.2.9 slots retain 029, its 25 measures, original reactions and two-point refresh. The shared Ink text may change. New seasonal invitations and policies require a fresh 030 reign. Calibration 029 extends sim/economy.gd in sim/development.gd. Imports from 0.2.8 and earlier using 023 retain sim/economy.gd, 21 files, no new construction options and the requirement to meet all three growth targets. Earlier 022 games use sim/economy022.gd and content/v022, twelve proposals and the original vote rule. Older saves containing econ without a calibration are interpreted as 022. Pre-economic history keeps former receipts and starts the newer model at a full-quarter boundary. The original 2027 schema remains isolated.
+- Schema 2050 is separate from release version. Current calibration 032 uses new math, district responses and travel agreements. The older reign picker includes manual and automatic slots from 0.3.0 through 0.3.5. Calibration 031 extends 030 in sim/charter.gd. Version 0.3.0 imports keep 29 measures, a six-point cap and three or four recovery. Calibration 030 extends 029 via sim/living.gd. For internal regression tests only, 0.2.9 slots retain 029, its 25 measures, original reactions and two-point refresh. The shared Ink text may change. New seasonal invitations and policies require a fresh 030 reign. Calibration 029 extends sim/economy.gd in sim/development.gd. Imports from 0.2.8 and earlier using 023 retain sim/economy.gd, 21 files, no new construction options and the requirement to meet all three growth targets. Earlier 022 games use sim/economy022.gd and content/v022, twelve proposals and the original vote rule. Older saves containing econ without a calibration are interpreted as 022. Pre-economic history keeps former receipts and starts the newer model at a full-quarter boundary. The original 2027 schema remains isolated.
 - Current politics version 2 applies to ongoing 023 imports. An earlier completed campaign keeps its historical confidence calculation. No meeting or promise is invented on migration. Earlier releases remain in their own slots. Back up copies before testing.
 
 ## 12. Worked checks and boundaries
@@ -440,5 +444,13 @@ Current manual file is `user://hope035.json`. Automatic interruptions use `user:
 2. **Hospital.** Sign Port then Grid on a fresh simulation. Q1 fees are 205M and Q1 close is 2,184.8M. Q2 has a second 140M instalment. The expansion is still hidden at the Q2 start. The date gate opens in Q3. Money and support still apply.
 3. **War.** A signed Bond and Passage alone cost 195M in Q4. The ceasefire changes the outcome but does not cancel that fee. Activating Stores adds 45M and two Energy without a readiness point. A separate convoy order uses those two units and adds readiness.
 4. **Resumption.** Save between meetings, reopen and compare the ledger, signed dates, next invitation and next legal action. Reopening a file, glossary or profile must not advance time. Never alter the save to force a passing result.
+
+5. **Appeal.** Sponsor in Q2 for one authority. Three instalments of 15M total 45M. Q3 sponsorship costs 30M in total. Q4 is too late to introduce the bill. This stand-alone right appears under Passed bills alongside appropriations. In force and Replaced only track mutually exclusive laws.
+6. **District travel.** A Q1 bargain with seed 1 costs 45M in Q2 since (1 + 2) is divisible by three. Seeds 2 and 3 each cost 20M. The four votes apply to one bill and the expense posts once.
+7. **Security.** Civil in force before the Speaker’s meeting removes the Guard choice. Guard legislation alone never hands Varo the keys. Assigning protection locks further changes to security laws.
+8. **Faith.** River +2 and Lantern 0 cost no votes. Their gap of two misses the winter accord, which requires Grid and a gap at most one alongside the ordinary confidence outcome.
+9. **January and July.** Stopping the crew creates stay_work. Limited access creates split_work. July explains the expense or access in prose. Neither creates a separate public charge. The estate contractor also carried Venn freight. See October for the reconciliation.
+10. **Press office.** Either opening ruling makes the disputed photograph available in the July Council. Publishing a redacted correction adds one Chamber point. Giving the evidence to the Speaker privately adds one Inland point. Either closes the invitation, changes Gazette coverage and returns in October. It does not alter the April register decision.
+11. **December.** The illustrative Q5 figure reuses forecast with outstanding payments, unchanged rates, no new orders and no additional maturity. It holds confidence steady and simulates only seasonal emergency draws and Grid. No thirteenth month posts.
 
 The user’s durable design constraints are recorded in [AGENTS.md](AGENTS.md). [Tests](docs/development/TEST_PLAN.md) distinguish real interactive runs from isolated checks. [Current state](docs/development/CURRENT_STATE.md) distinguishes implemented features from future work.

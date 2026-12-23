@@ -1,7 +1,7 @@
 extends RefCounted
 const Policy=preload("res://sim/policy.gd")
 const Annals=preload("res://sim/annals.gd")
-const SLOT="user://hope035.json"
+const SLOT="user://hope036.json"
 const Economy=preload("res://sim/economy.gd")
 const Legacy=preload("res://sim/economy022.gd")
 const Development=preload("res://sim/development.gd")
@@ -151,6 +151,7 @@ func occasions()->Array[String]:
  var items:Array[String]=[]
  if not charter() or s.turn>4 or s.pending!="": return items
  if s.calibration=="032":
+  if s.turn==3 and (get_var("stay_work") or get_var("split_work")) and not (get_var("clip_public") or get_var("clip_private")): items.append("photograph")
   if s.turn==2 and not (get_var("bus_local") or get_var("bus_swap")): items.append("last_bus")
   if s.turn==4 and (get_var("bus_local") or get_var("bus_swap")) and not (get_var("bus_trial") or get_var("bus_evidence")): items.append("last_bus_return")
  if s.turn==1 and statute("Ownership")=="" and not (get_var("sale_hearing") or get_var("buy_hearing")): items.append("cabinet_law")
@@ -463,7 +464,11 @@ func blocked(k:String)->String:
   if count<r.votes: reasons.append("%d votes secured. Find %d more for this bill."%[count,106-count])
  if get_var("Authority")<r.authority: reasons.append("Insufficient authority. Next quarter restores %d, capped at %d."%[recovery(),authority_cap()])
  var after:int=forecast(k).close
- if after<1500000 and after<forecast().close: reasons.append("This would deepen a reserve shortfall. Raise cash or defer.")
+ var floor_cash:=900000 if s.calibration=="032" else 1500000
+ var baseline:int=forecast().close
+ if after<floor_cash and after<baseline:
+  var gap:int=mini(floor_cash,baseline)-after
+  reasons.append("Cash reserve. Raise at least %d thousand crowns first. Check domestic notes, refinancing or revenue bills."%gap)
  return " ".join(reasons)
 
 func trigger_decree(k:String)->bool:
@@ -744,7 +749,26 @@ func save_game(path:String=SLOT)->bool:
  file.store_string(JSON.stringify(s))
  file.close()
  if read_save(path+".tmp").is_empty(): return false
+ if path.ends_with(".auto"):
+  # Preserve the live file until the verified replacement is ready.
+  if not read_save(path).is_empty():
+   if not backup(path+".1",path+".2") or not backup(path,path+".1"): return false
  return DirAccess.rename_absolute(ProjectSettings.globalize_path(path+".tmp"),ProjectSettings.globalize_path(path))==OK
+
+func backup(source:String,dest:String)->bool:
+ if read_save(source).is_empty(): return true
+ var target:=ProjectSettings.globalize_path(dest)
+ if DirAccess.copy_absolute(ProjectSettings.globalize_path(source),target+".part")!=OK: return false
+ return DirAccess.rename_absolute(target+".part",target)==OK
+
+func news_for_year(year:int)->Array[Array]:
+ var entries:Array[Array]=[]
+ var pattern:=RegEx.new()
+ pattern.compile("^([A-Za-z]+) +[·/] +%d +(.+)"%year)
+ for item in s.news:
+  var found:=pattern.search(item)
+  if found: entries.append([found.get_string(1),found.get_string(2)])
+ return entries
 
 func read_save(path:String)->Dictionary:
  if not FileAccess.file_exists(path): return {}

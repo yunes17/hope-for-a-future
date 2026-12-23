@@ -5,12 +5,20 @@ EXTERNAL Shift(key, amount)
 -> winter
 
 === phone ===
-At five forty, the palace switchboard rings. The operator sounds relieved when you answer.
-Palace clerk::“Your Majesty, there’s a man at Kes airfield asking for permission to cut down two doors. He has your mother’s written instructions. We have a second set saying he mustn’t touch them.”
-You::“Put him through.”
-Davin Orr::“I’m sorry about your mother. She was here in November. She held one end of the tape for me.”
-He runs the aircraft workshop. A contractor is due at six to widen the doors for the new freight pods. The men who work there have been told their lease runs until December.
-You::“Leave the doors alone for today. Give me your number. I’ll call you back after the oath.”
+The first thing anyone asks you to do as sovereign is to stop a demolition. You are still in the black suit you wore to your mother’s funeral yesterday.
+Nara Vey::“It’s Kes, Your Majesty. The contractor has a warrant to widen the hangar doors. The workshop has an order protecting the lease. Queen Mara signed both.”
+Your private secretary holds the line open. In the background, someone is reversing a truck.
+Davin Orr::“I run the workshop, Your Majesty. They’ve taken the first hinge out. If they take the second, I can’t lock up the rescue aircraft tonight.”
++ [“Stop work. Put the hinge back. I want both orders on my desk after the oath.”]
+    ~ SetFlag("stay_work",true)
+    Davin Orr::“Thank you. I’ll put the crew on the day shift. We’ll have to pay them for coming out.”
+    -> callback
++ [“They can work on the empty bay. Keep the repair shop secure. Send me both orders.”]
+    ~ SetFlag("split_work",true)
+    Davin Orr::“I’ll mark the dividing line myself. The rescue crews can use the north entrance.”
+    -> callback
+=== callback ===
+Nara Vey::“The estate office will want a ruling in writing. I’ll bring the file when you see the prime minister.”
 + [Go down to the kitchen] -> END
 
 === winter ===
@@ -152,7 +160,7 @@ Elin::{GetVar("carers") > 0:“Dad wants the first signed copy. Apparently he’
 + [Knock on your uncle’s door.] -> office
 
 === office ===
-Tomas is trying to work the little brass catch on his briefcase. He used to open it one-handed, usually with a grandchild hanging off the other arm.
+Your uncle Tomas ran the Guard’s transport service before he took charge of the royal household. He is trying to work the little brass catch on his briefcase. He used to open it one-handed, usually with a grandchild hanging off the other arm.
 You::“Give it here.” You push the lid down until the catch gives. Inside, on top of the invoices, is yesterday’s order of service.
 Tomas::“I nearly rang her about this on Monday. Got as far as picking up the phone.”
 Tomas::He lays the dispatch sheet beside yours. “A trustee of our family foundation owns the carrier. If I’d let that truck leave without a review, we’d have been accused of paying our own people twice.”
@@ -238,7 +246,7 @@ In June, the clerks stop bringing you the reservoir figures each Friday. By the 
 {GetVar("accounts") > 0:The cooperative has sent its summer accounts. You recognise the treasurer’s habit of drawing a little sun beside every bill paid on time. This month the margin is blank.}
 {GetVar("depot") > 0:Your old shift supervisor sends the loading rota. Your name has finally come off the emergency contact list. In its place someone has written “Try the palace.”}
 Elin::{GetVar("engineer") > 0:Your old grid crew sends you a photograph of a scorched relay. Elin replies to the group before you can. “Lunch is still on. Can we have one day without a service call?”}
-A heat wave brings the coastal pumps and inland clinics close to their limit. At the palace, the two faith councils bring rival plans for using their halls as cooling centres.
+The coastal pumps and inland clinics are drawing more power than the grid can supply. Ona from the River chapel in Venn and Vik from Lantern Hall in Isel both offer to open their halls. There’s only one crew to install the cooling units.
 {GetVar("River") < GetVar("Lantern"):The River delegates have brought a petition about the two separate breakfasts in January.|The Lantern delegation asks for guarantees that coastal families will still have places.}
 + [Give the first delivery to the inland congregations.]
     ~ Shift("River", 2)
@@ -262,9 +270,12 @@ Elin::{GetVar("family_first") > 0:{GetVar("breakfast") > 0:Elin sets two places 
 {GetVar("listen") > 0:{GetVar("called") > 0:Leda’s handwritten note begins “Dear KINGNAME”. She’s crossed out “Your Majesty”.|{GetVar("generator") > 0:Leda’s note ends with a thank-you for the loan of the generator.|Elin asks if you’ve heard from the ward lately.}}}
 Tomas::{GetVar("command") > 0:{GetVar("Port") > 0:Tomas has framed your first release order. He hung it where the old household warrants used to be.|Tomas has brought the unsigned freight release. “You wanted to open the door yourself,” he says.}}
 
+{GetVar("carers") > 0:Dad rings from his flat. He wants to know who moved the spare key. You and Elin both say “I didn’t” at the same time.}
+{GetVar("clip_public") > 0:Anet Vos has printed the full photograph alongside the lease bids. The apprentices’ names are blacked out.|{GetVar("clip_private") > 0:The Speaker returns the uncropped image in a committee envelope. Both bidders have signed the correction.}}
 The annual council meets in the dining room. This time you sit in your mother’s chair.
 {GetVar("copy") > 0:Elin places the original delivery slip on the table.|{GetVar("register") > 0:Elin lays a print of her photograph beside the committee’s copy of the register. The clerk has marked the page in pencil.|Elin lays a print of her photograph beside the sealed register.}}
 ~ SetFlag("trustee_named",true)
+Nara has attached the Kes site plan to the invoices. The company seeking the south hangar signed all three.
 The transformer for Venn hospital was held at Cavo in January. The carrier’s bills have finally been checked against the hospital’s bank records.
 Tomas turns the last invoice over. On the back, in blue ink, someone has written “Credit agreed, 29 September.”
 Tomas::“Mira Senn. She’s the trustee who owns the carrier. Her company billed the port for unloading and billed the hospital again. The third invoice is for storage. That one we owe.”
@@ -454,9 +465,9 @@ Rima Sol::“Elena’s boy is the tall one at the back,” says Rima. “She’s
 
 
 === safeguards ===
-As the autumn session opens, the Speaker phones from the Assembly. Several deputies have been threatened on their way to work. Two are considering staying home.
+As the autumn session opens, Speaker Ada Ren phones from the Assembly. Her security team has found the route of your motorcade on a public feed. Several deputies have been threatened on their way to work. Two are considering staying home.
 {GetVar("law_Civil") > 0:Under the new civilian protection law, the Speaker alone controls entry. The two deputies will attend with a trained escort.|General Varo, the commander of the national guard, wants sole control of access to the chamber until the result is announced. The two deputies say they’ll attend if he gets it.}
-Tomas::{GetVar("law_Civil") == 0:“I served with Varo,” your uncle Tomas says. “He’ll keep the door safe. I’m less sure he’ll give the keys back if Tal loses.”}
+Tomas::{GetVar("law_Civil") == 0:“Varo asked me to bring his old driver to the funeral. I served with Varo,” your uncle Tomas says. “He’ll keep the door safe. I’m less sure he’ll give the keys back if Tal loses.”}
 Elin::Elin puts the Speaker on the other line. “She’s offered parliamentary escorts. The chamber would keep its own keys.”
 + [Keep the Speaker in charge. Offer parliamentary escorts.]
     ~ SetFlag("security_set",true)
@@ -525,6 +536,9 @@ In East Sound, our eastern neighbour Karsin has tied a chain of buoys across the
 Tarin Vale::{GetVar("mera") > 0:“We have a draft from Mera. Equal access, shared royalties if they find anything. The crews insisted that neither coast guard can board a fishing boat alone.”|“Their minister offered a six-month standstill. They’ll leave the buoys where they are. We’ll lose the rest of the survey season.”}
 {GetVar("refit") > 0:The patrols are back from the yard. Their crews have had eleven days together at sea.}
 {GetVar("equipment_ready") > 0:The new drive units have arrived. They cover the same patrols as a refit.}
+The direct line lights up. President Irsa Dalen of Karsin negotiated the old channel treaty with your mother.
+Irsa Dalen::“Your Majesty, I can keep the passenger lane clear. I need to tell my captains whether your survey ship will cross.”
+You::“It will hold while we speak. Our foreign ministers will confirm the position in writing.”
 Iven Tal::“An armed crossing means war. I’ll need 106 votes, and 180 million this quarter and again in winter. Until the vote, the captain waits outside.”
 Tarin Vale::{GetVar("crew_terms") > 0:Tarin has a second sheet. “Both harbours have signed. We can suspend the survey and keep the fishing lane open. The seasonal survey crews will still be out of work.”}
 + {GetVar("mera") > 0} [Sign the joint survey. Reopen the lane and gain coastal support.]
@@ -835,7 +849,7 @@ Transport minister::The minister touches one of the grey dots. “My father runs
     -> END
 
 === inauguration ===
-At Daran Technical University the student who’s meant to cut the ribbon has a sleeping baby strapped to her chest. The dean is whispering instructions into a microphone that is very much on.
+At Daran Technical University, Mina, the first student admitted from the evening school, has a sleeping baby strapped to her chest. The dean is whispering instructions into a microphone that is very much on.
 Student::“Can you hold this?” she asks you.
 For one alarming second you think she means the baby. She hands you a pair of scissors.
 Student::{GetVar("law_Tuition") > 0:“Last year my deposit was more than two months’ rent. This year I bought a laptop.”}
@@ -852,8 +866,8 @@ Student::{GetVar("law_Dual") > 0:“My placement starts at six. The nursery open
     -> END
 
 === summit ===
-The island delegation has patched a fishing boat into the summit by satellite. The deck rolls gently behind its captain. A mug slides out of view.
-Tarin Vale::Tarin Vale, your foreign minister, leans across. “He’s the one whose logbook Karsin took. He wanted to come ashore, but he’d lose a day’s catch.”
+Mera wants its port to certify disputed loads. Each inspection would earn the island a fee. The island delegation has patched a fishing boat into the summit by satellite. The deck rolls gently behind its captain. A mug slides out of view.
+Tarin Vale::Tarin Vale, your foreign minister, leans across. “That’s skipper Jan Orri. He’s the one whose logbook Karsin took. He wanted to come ashore, but he’d lose a day’s catch.”
 Fishing captain::The chair from Mera asks who will certify the cargo if the two countries disagree. The captain holds up an empty hand. “They’ve still got my book.”
 + [“Give a crew representative a seat on the inspections panel.”]
     ~ SetFlag("summit_crew",true)
@@ -934,7 +948,7 @@ Iven Tal::“Let me try it on the next load before we change every form in the c
 
 === last_bus ===
 The second Thursday of April. You’re downstairs at Venn hospital waiting for the lift when Leda asks if you’ve got a minute.
-Leda::“Do you remember the father who wanted a seat in the ambulance? He’s been coming back on the bus for follow-up appointments. He’s happy to tell you about the journey, if you have a minute.”
+Leda::{GetVar("Fuel") > 0:“Your Majesty, one of the families who stayed here in January has been back for follow-up appointments. The father asked to speak to you about the bus.”|“Your Majesty, the father who wanted a seat in the ambulance is back for a follow-up. He’d like to tell you about the journey.”}
 She introduces him as Marek, a machinist from Keld. He takes a paper ticket out of his wallet. It reads 05:40. His appointment was at two.
 Marek::“If I take the next one, I miss the connection at Keld. I’m usually back in time to put my daughter to bed. Yesterday I wasn’t.”
 Leda::“I can move six appointments a week. The early slots are full of people who live across the street. Nobody ever thought to ask how far the others had come.”
@@ -972,12 +986,10 @@ The inland mayors want the results published now. The Assembly committee chair h
 
 
 === kes_winter ===
-It’s nearly five when you find the airfield number in your pocket. The order on your desk has made it clear why he called. Nobody wants to move Crown property without a signature. The man who rang you is still at his desk. His name is Davin Orr. He runs the repair shop at Kes.
-You::“Mr Orr, I owe you an answer about those doors.”
-Davin Orr::“We measured them anyway, Your Majesty. The new freight pods fit. Our benches don’t, once the pods are in.”
-The estate director brings up the lease. It expires in December. A carrier wants the entire south hangar for automated cargo. The people who service the rescue aircraft want to buy their own tools and run the shop together.
-Iven Tal::“The building is yours to let. The apprentices are on my department’s payroll. If we leave it until December, they’ll have accepted placements elsewhere.”
-You can ask for terms now. Neither side will get a lease until you sign one.
+At five you call Kes back. Nara has put the two orders side by side. One is missing its second page.
+Nara Vey::“Your mother approved a wider entrance for emergency freight. The contractor sent the crew a plan for a commercial depot instead. Look at the account number.”
+{GetVar("depot") > 0:You recognise Cavo’s dispatch prefix.|{GetVar("accounts") > 0:You match the last six digits to the hospital invoice.|{GetVar("engineer") > 0:The drawing puts a loading rail straight through the service benches.|The number matches the hospital carrier’s account.}}}
+Iven Tal::“It’s the firm holding Venn’s transformer. They’ve bid for a ten-year lease. If they win, the repair shop moves out. Twelve apprentices need to know whether to enrol.”
 + [“Mr Orr, I’ll make sure the trainees have a bench. Bring me your figures in April.”]
     ~ SetFlag("bench",true)
     ~ Shift("Inland",1)
@@ -990,10 +1002,10 @@ You can ask for terms now. Neither side will get a lease until you sign one.
     -> END
 
 === kes_spring ===
-The morning after the April hearing, the first two tenders arrive from Kes. Both include the same name on the staff list.
+The morning after the April hearing, the first two tenders arrive from Kes. The carrier has listed the workshop’s staff as available for hire. Labour minister Rima Sol has checked the names.
 Rima Sol::“Sera Orr. She’s a licensed aircraft mechanic. Her father runs the workshop. She wrote the cooperative bid for him.”
 Sera Orr::“I also applied for the cargo job, Your Majesty. My father knows. He drove me to the interview.”
-{GetVar("bench") > 0:Sera has brought your January letter about the trainees. She wants to know whether it covers people who change employers.|{GetVar("audit_bid") > 0:The published rent has brought six more mechanics into the cooperative. Sera is the only one with a second offer.|The carrier wants exclusive use. The workshop wants a ten-year lease.}}
+{GetVar("bench") > 0:Sera has brought your January letter about the trainees. She wants to know whether it covers people who change employers.|{GetVar("audit_bid") > 0:The published rent has brought six more mechanics into the cooperative. Sera has applied to both.|The carrier wants exclusive use. The workshop wants a ten-year lease.}}
 Sera Orr::“The freight company turned me down at midnight. Their system thinks my licence expired. I renewed it in February. I can’t find a person to tell.”
 Ina Ser::“The same service checks pilots and port workers. I could bring a right of appeal to the Assembly. Your office could also ask for this one file back.”
 + [“Send me the bill. Leave her name out of the debate.”]
@@ -1006,9 +1018,12 @@ Ina Ser::“The same service checks pilots and port workers. I could bring a rig
     -> END
 
 === kes_summer ===
+On Friday the estate surveyor sends the missing page. Mara authorised access for hospital cargo only, with the repair bays protected until December. The carrier priced the job as if it already had the lease.
+{GetVar("split_work") > 0:The empty bay you opened in January now takes urgent deliveries. The carrier wants its commercial rate for each one.|{GetVar("stay_work") > 0:Your stop order kept both bays intact. The crew’s call-out charge appears on the same account as the hospital freight.|The estate lawyer asks for both plans to be filed with the bids.}}
+{GetVar("register") > 0:The Assembly can now compare the account with the public freight register.|Nara sends the account to the household lawyers for comparison with the Cavo invoices.}
 On the first Sunday in July you go looking for a quiet place to read the drought report. Halfway down the east corridor somebody is playing the same four bars, very slowly, on the piano.
 Elin::“You can come in. I can see your shoes under the door.”
-There’s an invitation to the winter concert on the music stand. Elin has crossed out the words “in memory of” and written “music chosen by” above them.
+Elin teaches piano in Lyr. Her pupils are giving the winter concert. On the invitation, she has crossed out the words “in memory of” and written “music chosen by” above them.
 Elin::“Mum picked the whole programme last year. She even circled the interval. Twenty minutes, underlined twice.”
 You::“She thought they poured the drinks too slowly.”
 Elin::“They do. Will you try the left hand? I can’t tell if it’s me or the piano.”
@@ -1023,11 +1038,29 @@ Elin::“They do. Will you try the left hand? I can’t tell if it’s me or the
     She gets through the difficult passage on the first try. You stay for the rest of the morning.
     -> END
 
+=== photograph ===
+Anet Vos has covered the palace for twenty years. She sends Nara a photograph before the evening edition closes. It shows your mother outside the workshop with a sign behind her that reads “Cargo concession approved”.
+Nara Vey::“That was the November survey. Look at the reflection in the hangar window. The sign in the glass says ‘Rescue access’.”
+{GetVar("split_work") > 0:The carrier has attached your permission to use the empty bay as evidence of a deal.|{GetVar("stay_work") > 0:The caption says you cancelled a contract in January. All you stopped was work on the doors.|The paper wants to know whether the Queen awarded a lease.}}
+Ina Ser::{GetVar("law_Open") > 0:“The bids are public under the new law. We can link the original to the file tonight.”|{GetVar("law_Privacy") > 0:“The trainees are identifiable in the original. We have to mask their faces and passes before release.”|“The estate camera signed the original. The Speaker will accept it, even in a closed hearing.”}}
+Nara Vey::“The crew want their names kept out of it. The deputies want the correction before the tenders close.”
++ [“Give Vos the original with the crew masked. Put my January instruction beside it.”]
+    ~ SetFlag("clip_public",true)
+    ~ Shift("Chamber",1)
+    Nara Vey::“She’ll run both. She also wants to know who gave the contractor our survey drawings. I’ll put that to the director.”
+    -> END
++ [“Send it to the Speaker in confidence. Have both bidders correct the record.”]
+    ~ SetFlag("clip_private",true)
+    ~ Shift("Inland",1)
+    Ina Ser::“The mechanics will give evidence in private. The newspaper goes to print at six. I’ll tell them what we can confirm.”
+    -> END
+
 === kes_autumn ===
 At the October inspection of Kes, Davin Orr has marked the outline of a freight pod on the hangar floor. You have to step across it to reach his desk.
 {GetVar("Strip") > 0:{GetVar("air_drop") > 0:The north runway is still marked with the tyre tracks from the August relief flights.|The engineers have reopened the north runway. Its use is separate from the lease.}|The north strip is still closed. The cargo bid uses the main runway.}
 Sera Orr::{GetVar("Appeal") > 0:“The new reviewer found my certificate under my old address. I’ve been offered the job now.”|{GetVar("case_review") > 0:“They let me see the file. It had my old address. They’re still waiting for someone to authorise the change.”|“I’m still waiting on the licence. I took a temporary job in dispatch.”}}
 Elena Marović::“The carrier will advance 120 million for next year. The cooperative needs 25 million to take possession. Both bids expire in December.”
+Twenty-six mechanics would have to reapply for cargo jobs. Ivo, nineteen, has a place on the next repair course if the benches stay.
 Davin Orr::“I’ve worked here thirty-one years. I’d like my daughter to take the other job if she wants it. I’d also like to finish a shift without wondering who owns the lathe.”
 {GetVar("bench") > 0:Your letter promising space for trainees is pinned to the tool board. The cargo offer has no such guarantee.}
 + [“Let me hear the staff before I send the offers to Council.”]
@@ -1043,6 +1076,10 @@ Davin Orr::“I’ve worked here thirty-one years. I’d like my daughter to tak
     -> END
 
 === december_call ===
+Nara returns the two January orders to you for filing. Your mother wrote “keep the workshop until December” on the reverse in green ink.
+{GetVar("bench") > 0:{GetVar("Trust") > 0:Ivo has a bench for spring, as you promised.|The college has asked you where to place Ivo. Your January guarantee is still on file.}}
+{GetVar("audit_bid") > 0:Both lease offers are in the public record. The Assembly has asked for the same terms at the next estate auction.}
+{GetVar("summit_public") > 0:Karsin’s embassy sends the inspection figures to every newspaper at once.|{GetVar("summit_crew") > 0:Jan Orri’s signature is on the first inspection note from Mera.}}
 The count takes eleven minutes. You listen from the little room behind the Speaker’s chair, where the sound comes through the wall a moment before it reaches the television.
 {GetVar("Votes") >= 106:Tal has kept his majority. He finds you in the corridor with the first draft of his January programme.|Tal has lost the vote. He gives the Speaker his resignation and waits for you by the stairs.}
 Iven Tal::{GetVar("Votes") >= 106:“Your Majesty, I can get one item heard before the budget. I’d like to agree on it tonight.”|“The Speaker will start looking for a new majority tomorrow. You’ll see the party leaders before I do. What will you ask them for?”}

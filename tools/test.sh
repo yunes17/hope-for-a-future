@@ -37,4 +37,5 @@ run_check --headless --script tests/clarity.gd
 run_check --headless --resolution 1920x1080 --script tests/cards.gd
 run_check --headless --script tests/continuity.gd
 run_check --headless --script tests/estate.gd
+run_check --headless --script tests/mandate.gd
 run_check --headless --script tools/check_handoff.gd

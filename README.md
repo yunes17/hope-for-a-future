@@ -1,4 +1,6 @@
-# Hope for a Future • 0.3.5
+# Hope for a Future • 0.3.6
+
+**0.3.6** · Begin a reign, rule on access to Kes, then follow the paperwork through July and October. Assembly → View enacted laws includes every successful bill. The reserve target is 1,500M. New 032 spending that worsens a forecast under 900M is refused. Resume latest uses three checkpoints. Earlier 0.3.x saves are in the picker. Use 1–9 on visible replies, Enter for a single reply, arrows for conversation cards, G for the glossary, Esc for menu confirmation.
 
 **Resuming development?** Start with [AGENTS.md](AGENTS.md), [current state](docs/development/CURRENT_STATE.md) and [the handoff](docs/development/HANDOFF.md). [Game rules and engine](GAME_RULES_AND_ENGINE.md) explains all active systems and contains spoilers.
 
@@ -16,7 +18,7 @@ Start a fresh reign for the full story. The palace switchboard connects you to K
 
 ## Saves and launch
 
-Extract the Windows folder and keep Hope.exe beside Hope.pck. The build is unsigned. The game offers 0.3.x imports and writes hope035.json plus a separate autosave. Starting a new reign replaces the automatic checkpoint. Returning to an audience starts at its first line. The 2027 and 0.2.x launch options have been retired. No old file is deleted. Use a new reign to see the airfield story from the beginning.
+Extract the Windows folder and keep Hope.exe beside Hope.pck. The build is unsigned. The game offers 0.3.x imports and writes hope036.json plus three rotating checkpoints. Starting a new reign will eventually replace all three checkpoints. Returning to an audience starts at its first line. The 2027 and 0.2.x launch options have been retired. No old file is deleted. Use a new reign to see the airfield story from the beginning.
 
 ## Development
 

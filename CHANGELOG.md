@@ -1,3 +1,10 @@
+# Hope for a Future • 0.3.6
+
+- The player rules on the hangar work. Nara finds the missing schedule. The contractor handling Venn is bidding at Kes. July adds a disputed photograph with public and private corrections that return at the autumn inquiry.
+- Passed bills includes all Assembly enactments. Ordinary and negotiated votes lead to a receipt. Current and replaced statutes stay separate. Emergency stock is for dispatches. The 032 cash brake now protects 900M while the political target remains 1,500M.
+- Conversation pagination pulls context forward with the replies. Unpictured speakers have the same indent. The menu offers larger body text, older saves, import summaries and a three-checkpoint recovery path. Keyboard shortcuts are listed in README.
+- Added scene metadata, named characters, district letters, access labels, quarter reminders, a static winter illustration, a chapter exercise, live brief checks, a twelve-seed agreement test and extracted Windows pack verification. Native Windows remains unverified.
+
 # Hope for a Future • 0.3.5
 
 Adds a pre-oath call and a four-season Crown airfield story, a personal piano visit, conditional December agenda, nine new proposals, five additional cabinet profiles and two paintings. Separates air cargo, territorial engineers and sea logistics. Adds solar, district heat and battery investment. Reorganises financial reports and signing costs, high-contrast definitions, circular portraits, lower dialogue and urgent navigation. Retires pre-0.3 menu imports. Saves use hope035.json.

@@ -1,5 +1,7 @@
 # Ordered work queue
 
+For the next desktop session check the large reading size, default keyboard focus, January call, July press correction, import notes and rotated recovery. A separate art pass can replace the deliberate 44-unit speaker indent with commissioned portraits. A real Windows playtest remains open.
+
 Scope is one complete, readable year. These are recommendations. User direction takes priority. Move completed items to CHANGELOG.md instead of accumulating parallel plans.
 
 | ID | Status | Player problem and smallest next step | Completion evidence |

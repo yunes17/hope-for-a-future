@@ -1,5 +1,11 @@
 # Engineering handoff
 
+### 0.3.6 resumption
+
+The first interactive knot is phone. The ruling persists as stay_work or split_work, then callback leads to winter. Do not move the choice into the origin loop. In Q3, photograph is optional and exclusive. The October document rule still depends on register. See [mandate tests](../../tests/mandate.gd) and [metadata](../../content/scenes.json). Entries in indent_only deliberately reserve the same space as a portrait. Use the existing four paintings only for their owners.
+
+Assembly history is derived from s.signed and house, not the smaller set of exclusive statutes. Use court.statutes("Passed bills") for the complete list. New checkpoints rotate only after validation. Avoid calling save on both sides of a monthly interruption. The read-only year-end example only calls forecast and never closes a fifth turn.
+
 Read [AGENTS.md](../../AGENTS.md) and [current state](CURRENT_STATE.md) first. Open the [manual](../../GAME_RULES_AND_ENGINE.md) for rules. Use this page to find the one path you need. All code paths below start at the directory containing project.godot.
 
 The 032 policy adapter is [sim/policy.gd](../../sim/policy.gd). Change named council or extensions fields at the source. Inspect the 030 overrides before changing story text. Never edit released financial values in place. The UI, projections, blockers and enactment consume typed policy views. Check the historical replay in tests/clarity.gd after changing this boundary.

@@ -34,6 +34,8 @@ func tables()->String:
    var bonus:="+%d"%brief[3] if r.size()>11 else "—"
    rows.append("| `%s` %s | %s · %s | %d × %s | %d | %d | %s | %s |"%[key,r[0],brief[0],r[1],r[4],units,r[5],r[7],signed_changes(extras),bonus])
   rows.append("")
+ rows.append("### District travel grant\n")
+ rows.append("Next quarter, ordinary claims cost %dM and high claims cost %dM.\n"%[game.grant({"calibration":"032","deals":{"Tools":1},"risk":2},2)*0.001,game.grant({"calibration":"032","deals":{"Tools":1},"risk":1},2)*0.001])
  rows.append("### Cabinet memory weights\n")
  for id in game.cabinet:
   var bio:Dictionary=game.cabinet[id]
@@ -82,6 +84,8 @@ func _initialize()->void:
    var target:=match_link.get_string(1).get_slice("#",0)
    if target.is_empty() or target.contains("://"): continue
    verify(FileAccess.file_exists(source.get_base_dir().path_join(target).simplify_path()),path+" → "+target)
+ for id in game.briefs:
+  verify(id in game.rules and tables().count("| `"+id+"` ")==1,"brief coverage "+id)
  for k in game.unlocks:
   verify(game.rules.has(k),"unknown gate "+k)
  for k in game.rules:

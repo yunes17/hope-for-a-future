@@ -1,4 +1,4 @@
-# Release verification · 0.3.5
+# Release verification · 0.3.6
 
 The test environment is Linux with Godot 4.8 standard, headless. This is a point-in-time report. Rerun [the test plan](TEST_PLAN.md) for a changed checkout.
 
@@ -8,6 +8,16 @@ The test environment is Linux with Godot 4.8 standard, headless. This is a point
 - Windows rendering, native launch, a real player’s save and unaided player comprehension remain unverified. The editor’s small embedded viewport may scale down a logically valid canvas.
 
 See the changelog for release-specific evidence. Do not carry an earlier run forward as proof of later behaviour.
+
+## 0.3.6 evidence
+
+The full suite passed from a clean extraction, including 40 randomized campaigns, 24 continuity paths, 148 estate assertions and 399 mandate assertions. The 48-policy reference matched. All 23 JSON digests matched the unpacked Windows export. The exported PCK passed 1,209 campaign and 681 card checks under Linux Godot 4.8. Its SHA-256 is 52bcf316639647c76234510c89d0ec5ee48688bda7a4bd14c7b6cfbad479d824.
+
+The unchanged 0.3.5 baseline passed. The new mandate suite covers both initial rulings and both responses to the disputed photograph, the October reference, guarded chapter entry, speaker coverage, the complete bill register, blocked previews, signed numbers and fallback after a damaged checkpoint. Eligibility fixtures isolate individual scenes. They are separate from end-to-end playthroughs.
+
+An additional local check created a 0.3.5 Q2 save with Tools and Notes. The exported 0.3.6 data loaded 3,494.8M and both signed dates. After passing Appeal and closing Q2, a new save reloaded in July with all three bills in Passed bills. The original file digest stayed unchanged. This is a generated fixture, not an external player save.
+
+Two scripted paths through the exported opening, study and Kes chain examined 72 cards at body sizes 18 and 21. No reply-only card or out-of-bounds row was found in this sample. Measurement uses the logical viewport. The host could not start a graphical X display. Fullscreen, sound and physical text quality remain open.
 
 ## 0.3.5 evidence
 
