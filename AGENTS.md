@@ -1,5 +1,13 @@
 # Hope for a Future · start here
 
+## Working alongside another agent
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and check active issue ownership, open PRs and shared file reservations before edits. Work from develop in an isolated checkout. One owner per ticket. Never overwrite another agent’s work. When offline, report the intended reservation and avoid claiming it is recorded remotely. Release integration owns the shared changelog and status snapshot.
+
+- For mechanics consult [generated state index](docs/simulation/VARIABLE_REGISTRY.md), [decision log](docs/development/DECISION_LOG.md) and the live manual. Use python tools/registry.py and python tools/check_agents.py before a PR.
+- For writing consult [world](docs/narrative/WORLD_BIBLE.md), [characters](docs/narrative/CHARACTER_BIBLE.md), [timeline](docs/narrative/STORY_TIMELINE.md) and [writing rules](docs/narrative/WRITING_RULES.md). Resolve B6 before extending Nara’s role.
+- End with base and head commits, files changed, tests actually run, known limits, dependent tickets and the next reproducible step. A task does not authorize changing visibility, merging, publishing or running additional agents.
+
 **0.3.6** · Begin a reign, rule on access to Kes, then follow the paperwork through July and October. Assembly → View enacted laws includes every successful bill. The reserve target is 1,500M. New 032 spending that worsens a forecast under 900M is refused. Resume latest uses three checkpoints. Earlier 0.3.x saves are in the picker. Use 1–9 on visible replies, Enter for a single reply, arrows for conversation cards, G for the glossary, Esc for menu confirmation.
 
 You are resuming an existing, playable Godot project. The new monarch of Varenna has just lost his mother. What the player does with the powers of a semi-constitutional Crown should matter both to the people around him and to the country. The current campaign covers 2050. The eventual aim is an open-ended reign.

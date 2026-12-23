@@ -15,3 +15,18 @@ test-output/
 # OS metadata
 .DS_Store
 Thumbs.db
+
+# Local agents, credentials and packages
+.env
+.env.*
+!.env.example
+.godot-editor/
+.worktrees/
+node_modules/
+__pycache__/
+*.pyc
+*.pck
+*.exe
+*.zip
+*.bundle
+export_credentials.cfg

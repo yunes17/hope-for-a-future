@@ -7,3 +7,8 @@
 *.sh text eol=lf
 *.png binary
 *.ttf binary
+*.ink text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.ps1 text eol=lf
+*.wav binary

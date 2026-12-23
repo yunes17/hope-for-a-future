@@ -1,5 +1,7 @@
 # Current state · Hope for a Future 0.3.6
 
+**Repository preparation.** The playable baseline is tag v0.3.6. Repository documentation, continuous integration and tools sit above the tag. Inspect the actual remote and Actions before reporting publication. [Agent workflow](../../CONTRIBUTING.md) explains how to divide work. B6 records a conflicting role for Nara Vey. Start independent work with B1, B7 or B8.
+
 **0.3.6** · Begin a reign, rule on access to Kes, then follow the paperwork through July and October. Assembly → View enacted laws includes every successful bill. The reserve target is 1,500M. New 032 spending that worsens a forecast under 900M is refused. Resume latest uses three checkpoints. Earlier 0.3.x saves are in the picker. Use 1–9 on visible replies, Enter for a single reply, arrows for conversation cards, G for the glossary, Esc for menu confirmation.
 
 **Resume here.** Release tag `v0.3.6` on `develop`. Parent release `v0.3.5` at `82fd0ed`. Check the working tree for newer changes. This file is a replaceable snapshot. Older progress lives in [the changelog](../../CHANGELOG.md).
